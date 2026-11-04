@@ -10,6 +10,7 @@ connection.env
 projects/
 logs/
 results/
+# tmp/ is the assistant's scratch folder for helper scripts: it may write and run there without asking (README, safe mode)
 tmp/
 STATE.md
 .DS_Store

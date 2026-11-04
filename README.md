@@ -57,7 +57,7 @@ the counterpart to the toolkit: the toolkit holds the knowledge (skills), this r
 | `scripts/check-connection.py` | Checks the connection file: readable by you only, complete, no placeholder, `FS_STAGE` is development, the project answers. Warns when the file lies in a Git repository that does not ignore it, or is already tracked there (the fix is one line in that repository's `.gitignore`). Prints no value |
 | `skills.lock`, `scripts/check-skills.py` | The toolkit skills this repository expects, and a scan of what is installed: every FirstSpirit skill found where the assistants install the toolkit (Claude Code skills and plugin folders, Gemini CLI extensions, Cursor, Codex, Copilot), with the version from its stamp (a published skill carries `toolkit-version`, `source-commit` and `published` in its frontmatter), its location, and whether `skills.lock` names it. Then the check: a missing expected skill fails, an older one warns. `FS_SKILLS_PATH` narrows the search, for example to a toolkit checkout; `--lock` skips the list, `--all` lists every skill |
 | `scripts/runlog.py` | A redacted running log of a session (steps, seconds, errors and who handled them), local and ignored by Git. You can hand it in as feedback |
-| `.claude/settings.json` | Permission rules for Claude Code: no reading of the connection file, no `git add -A`, no skipped hooks. Only Claude Code enforces them; in the other assistants the same rules are text in `AGENTS.md`, and the pre-commit secret scan holds for all |
+| `.claude/settings.json` | Permission rules for Claude Code: no reading of the connection file, no `git add -A`, no skipped hooks; helper scripts in `tmp/` may be written and run without asking (see [Safe mode and the scratch folder](#safe-mode-and-the-scratch-folder)). Only Claude Code enforces them; in the other assistants the same rules are text in `AGENTS.md`, and the pre-commit secret scan holds for all |
 | `scripts/gates.sh`, `scripts/secret-scan.py`, `.githooks/`, `.github/workflows/gates.yml` | A secret scan before every commit (`scripts/install-hooks.sh`, once per clone) and in CI, the unit tests, the skills check, shellcheck over the shell scripts when it is installed (CI installs it) |
 | `examples/rheinrausch/` | A worked example: a fictitious Cologne adventure company with a brief, a design system (look, content, markup fragments) and an empty `decisions/` folder you fill while you build. Everything in it is made up |
 | `LICENSE`, `CODE_OF_CONDUCT.md` | MIT, as in the toolkit; Contributor Covenant. The example is CC0 and its fonts keep their licences: `examples/rheinrausch/LICENSES.md` |
@@ -66,6 +66,32 @@ the counterpart to the toolkit: the toolkit holds the knowledge (skills), this r
 
 The copies of what the assistant sent (`templates/<name>/` in the example folder) are yours: commit them on your own branch or
 leave them out. `STATE.md` and the run log stay local.
+
+## Safe mode and the scratch folder
+
+Claude Code asks before it changes a file or runs a command; `.claude/settings.json` adds the rules of this repository. Nothing
+in it widens what Claude Code allows by default except one thing: the scratch folder.
+
+**What stays closed.** The `deny` rules: the assistant's file tools cannot read `connection.env` (here or in your home folder) or a
+`.env`, Claude Code applies the same rule to the file commands it recognises in a shell command (`cat`, `head`, `sed`, a `< file`
+redirect), `printenv` and `env` are refused, and so are `git add -A`, `git add .`, `git commit -a` and `--no-verify`. A deny rule
+wins over every allow rule.
+
+**What is open: `tmp/`.** The assistant writes helper scripts (a loop of REST calls, a comparison of two read-backs) and then waits
+for an approval; in a session nobody watches, it waits for good. So `tmp/` in the folder you started the assistant in is the
+scratch folder: the `allow` rules let it create and edit files there (`Edit(/tmp/**)`, anchored at that folder) and run a script
+from there (`Bash(python3 tmp/*)`, `Bash(sh tmp/*)`, the command written exactly so, relative, without `./`) without asking. Git
+ignores `tmp/` at any depth, so the folder never ends up in a commit. Anything else still asks: the same script started with
+`./tmp/x.sh` or `cd tmp && …`, a `curl` outside a script, `rm`, `git`. Claude Code splits a command at `&&`, `;` and `|`, so
+`python3 tmp/x.py && rm -rf …` is not covered by the rule either.
+
+**The trade-off.** A script is a process that opens files itself, and the `Read` deny rules do not reach it: a script in `tmp/` can
+read `connection.env`, and with the rule it runs without you seeing it first. That is how the REST calls get their credentials
+anyway (the script reads the file), and it was true before as well, since an approval shows the command, not the script. What
+holds it in place is the rule in `AGENTS.md` that the assistant never prints or copies the password, and the secret scan before
+every commit. If that is too wide for your setup, remove the three `allow` lines: every script then asks once, as before. A run
+with nobody at the keyboard also needs the REST calls inside the scripts in `tmp/`; a `curl` allow rule would open every host and
+every payload, so there is none.
 
 ## Next to a FirstSpirit Cloud Git repository
 

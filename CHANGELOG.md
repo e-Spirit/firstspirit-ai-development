@@ -7,6 +7,9 @@ The version is also in `skills.lock` (`# version:`); the two are kept equal.
 - `scripts/check-connection.py` warns when the connection file lies in a Git repository that does not ignore it, or is already
   tracked there (a DevCon 2026 lesson: a participant's project repository did not ignore `connection.env`, and it was committed).
   Silent when git is missing or the file is outside any repository.
+- Safe mode and the scratch folder: `.claude/settings.json` allows the assistant to write under `tmp/` and run `python3 tmp/…`
+  or `sh tmp/…` without asking, so helper scripts no longer wait for an approval nobody gives (a DevCon 2026 lesson); the
+  README says what is open, what stays closed and the trade-off.
 
 ## 0.1.0
 
