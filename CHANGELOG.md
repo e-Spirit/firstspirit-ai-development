@@ -4,6 +4,10 @@ The version is also in `skills.lock` (`# version:`); the two are kept equal.
 
 ## Unreleased
 
+## 0.2.0 — 2026-11-04
+
+Written against FirstSpirit AI Toolkit 0.8.0.
+
 - `scripts/check-connection.py` warns when the connection file lies in a Git repository that does not ignore it, or is already
   tracked there (a DevCon 2026 lesson: a participant's project repository did not ignore `connection.env`, and it was committed).
   Silent when git is missing or the file is outside any repository.
