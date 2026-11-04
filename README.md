@@ -103,6 +103,15 @@ was written against. `skills.lock` carries this repository's version (`# version
 checked with (`# written-against:` toolkit, REST module, FirstSpirit) and the toolkit version it expects;
 `scripts/check-skills.py` prints them and warns when the installed toolkit is older.
 
+## Releases
+
+A release is a tag `vX.Y.Z` on `main` with a GitHub release whose notes are the matching section of [`CHANGELOG.md`](CHANGELOG.md);
+`skills.lock` carries the same version and the toolkit, REST module and FirstSpirit versions the rules were last checked with.
+Releases are pre-releases while the toolkit skills they rely on are beta. For now the repository is released together with
+the [FirstSpirit AI Toolkit](https://github.com/e-Spirit/firstspirit-ai-toolkit): one release per toolkit release, written
+against that toolkit version. A Cloud Git repository's `AGENTS.md` pins the version it was set up with; read the changelog
+before moving it to a newer one. Changes land between releases on `main` and under `## Unreleased` in the changelog.
+
 ## Licences and legal
 
 - **Code and text of this repository** outside the example: MIT, as in the toolkit ([LICENSE](LICENSE)).

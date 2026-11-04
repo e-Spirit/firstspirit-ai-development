@@ -10,6 +10,8 @@ The version is also in `skills.lock` (`# version:`); the two are kept equal.
 - Safe mode and the scratch folder: `.claude/settings.json` allows the assistant to write under `tmp/` and run `python3 tmp/…`
   or `sh tmp/…` without asking, so helper scripts no longer wait for an approval nobody gives (a DevCon 2026 lesson); the
   README says what is open, what stays closed and the trade-off.
+- README: a *Releases* section says what a release of this repository is (tag, GitHub pre-release, changelog section,
+  `skills.lock` versions) and that it is released together with the toolkit for now.
 
 ## 0.1.0
 
