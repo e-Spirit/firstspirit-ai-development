@@ -12,9 +12,11 @@ matter in which folder you start; ~/connection.env, as before. connection.env in
 Prints one line per check and never a value of the file (only set / empty). Exit 1 on any FAIL.
 Checks: the four variables are set and hold no placeholder; FS_STAGE is "development"; the base URL is https and ends in
 /rest/v1; the project ID is a number; a GET on the project answers, and its name is shown so the person can confirm it.
+A WARN (not a FAIL) when the file lies in a Git working tree and is not ignored there, or is already tracked: the file holds a
+password. Skipped silently when git is not installed or the file is outside any repository.
 The assistant runs this before the first write of a session and shows the output; it does not read the file itself.
 """
-import base64, json, os, pathlib, re, sys, urllib.error, urllib.request
+import base64, json, os, pathlib, re, subprocess, sys, urllib.error, urllib.request
 
 REQUIRED = ("FS_REST_BASE_URL", "FS_PROJECT_ID", "FS_USERNAME", "FS_PASSWORD", "FS_STAGE")
 PLACEHOLDER = re.compile(r"<[^>]*>|YOUR[ _-]|\bTBA\b|\bxxx+\b", re.I)
@@ -37,6 +39,26 @@ def locate(arg=None):
     if home.is_file():
         return home, "home folder (older default)"
     return here, "repository root (relative to this script), not found"
+
+
+def git_status(path):
+    """How Git sees the connection file: "ignored", "tracked", "not ignored", or None when git is missing, the file is outside
+    any working tree, or git does not answer. Never reads the file."""
+    path = pathlib.Path(path).resolve()
+    def git(*args):
+        try:
+            return subprocess.run(["git", "-C", str(path.parent), *args], capture_output=True, text=True, timeout=10)
+        except (OSError, subprocess.SubprocessError):
+            return None
+    inside = git("rev-parse", "--is-inside-work-tree")
+    if inside is None or inside.returncode != 0 or inside.stdout.strip() != "true":
+        return None
+    if git("ls-files", "--error-unmatch", "--", str(path)).returncode == 0:
+        return "tracked"
+    ignored = git("check-ignore", "-q", "--", str(path))
+    if ignored is None or ignored.returncode not in (0, 1):
+        return None
+    return "ignored" if ignored.returncode == 0 else "not ignored"
 
 
 def read_file(path):
@@ -106,6 +128,16 @@ def main(argv):
                 report(mode == 0, "C0", f"file readable by the owner only ({source})" if mode == 0 else f"file is readable by others: chmod 600 {source}")
             except OSError:
                 pass
+        git_state = git_status(path)
+        if git_state == "tracked":
+            print(f"WARN  C0  {path.name} is tracked by Git: it holds a password. Remove it from the index "
+                  f"(git rm --cached {path.name}), add connection.env and *.env to that repository's .gitignore, "
+                  f"and treat the password as leaked if the commit was pushed")
+        elif git_state == "not ignored":
+            print(f"WARN  C0  {path.name} is inside a Git repository and not ignored: it holds a password. "
+                  f"Add connection.env and *.env to that repository's .gitignore")
+        elif git_state == "ignored":
+            print(f"PASS  C0  {path.name} is ignored by Git")
         values, trailing = read_file(path)
 
     for key in REQUIRED:
