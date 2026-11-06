@@ -12,6 +12,10 @@ Two terminals, two jobs, from step 3 on: the **build terminal** holds the connec
 **design terminal** only reads and decides, and writes the decision files the build terminal builds from. The two never talk;
 the files in `decisions/` are how they stay in step. One assistant, two windows, both started in this folder.
 
+Prefer a page to a Markdown file? `GUIDE-A.html` next to this file is the same text with one drop-down per step and a Copy
+button on every prompt; open it in a browser. When something fails, `WHEN-STUCK.md` (and `.html`) has the fixes sorted by
+symptom.
+
 Keep the solution closed. If a solution export or project exists next to yours, it is for step 9, when you compare. The
 assistant knows this (rule 7 of the root `AGENTS.md`, rule 8 of the one in this folder).
 

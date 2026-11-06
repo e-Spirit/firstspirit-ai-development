@@ -8,6 +8,7 @@ if python3 "$HERE/scripts/secret-scan.py" "$HERE"; then echo "PASS  G1 secret sc
 tracked=$(git -C "$HERE" ls-files | grep -E '(^|/)(\.env|connection\.env)$|\.pem$|\.key$' || true)
 if [ -z "$tracked" ]; then echo "PASS  G2 no connection file, key or .env tracked"; else echo "FAIL  G2 tracked file that must stay out of Git: $tracked"; rc=1; fi
 if (cd "$HERE" && python3 -m unittest discover -s tests >/dev/null 2>&1); then echo "PASS  G3 unit tests"; else echo "FAIL  G3 unit tests (python3 -m unittest discover -s tests)"; rc=1; fi
+if python3 "$HERE/scripts/build-guide-html.py" --check "$HERE"/examples/rheinrausch/GUIDE-A.md "$HERE"/examples/rheinrausch/WHEN-STUCK.md >/dev/null 2>&1; then echo "PASS  G6 guide HTML twins current"; else echo "FAIL  G6 guide HTML twins stale (scripts/build-guide-html.py examples/rheinrausch/GUIDE-A.md examples/rheinrausch/WHEN-STUCK.md)"; rc=1; fi
 if python3 "$HERE/scripts/runlog.py" check; then :; else rc=1; fi
 # G5: shellcheck over the shell scripts, when installed: on PATH, or the pip wheel (shellcheck-py) in ~/Library/Python/*/bin or
 # ~/.local/bin. CI installs it; locally it is a SKIP, not a failure.

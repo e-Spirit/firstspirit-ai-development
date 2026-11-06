@@ -55,7 +55,9 @@ the counterpart to the toolkit: the toolkit holds the knowledge (skills), this r
    ```
 5. Start your assistant in `examples/rheinrausch/` and tell it the path of the connection file. Read `BRIEF.md` yourself; it
    takes five minutes. Then follow [`examples/rheinrausch/GUIDE-A.md`](examples/rheinrausch/GUIDE-A.md): nine steps with the
-   prompts to paste, what you should see after each and what to do when stuck. Steps 6 and 7 below are what the guide does. If a solution exists (a workshop has one), keep it closed: the assistant opens it only when you say so,
+   prompts to paste, what you should see after each and what to do when stuck. The same guide as a page with one drop-down per
+   step and a Copy button on every prompt is `GUIDE-A.html` next to it (open the file in a browser); `WHEN-STUCK.md` and
+   `.html` hold the symptoms and fixes sorted by what you see. Steps 6 and 7 below are what the guide does. If a solution exists (a workshop has one), keep it closed: the assistant opens it only when you say so,
    at the end, to compare (`AGENTS.md`, rule 7).
 6. Decide the first template with the assistant: it writes `decisions/<template>.md` from your answers (fields, editor types,
    mandatory flags). Then let it build that template, read it back, and look at the result in the preview. Repeat per template.
@@ -68,6 +70,7 @@ the counterpart to the toolkit: the toolkit holds the knowledge (skills), this r
 | Path | What |
 |---|---|
 | `AGENTS.md` | The rules for an assistant (and a checklist for people). Codex and Cursor read it directly; `CLAUDE.md` (Claude Code), `GEMINI.md` (Gemini CLI) and `.github/copilot-instructions.md` (GitHub Copilot) point to it, so every assistant gets the same rules |
+| `scripts/build-guide-html.py` | Builds the `.html` twin of a Markdown guide (one drop-down per section, Copy on every prompt, the example's design system). The Markdown is the source; gate G6 fails when a twin is stale |
 | `connection.env.example` | The connection file for the assistant, without values. You copy it to `connection.env` in this repository's root (ignored by Git), or to a place named in `FS_CONNECTION_FILE` |
 | `scripts/check-connection.py` | Checks the connection file: readable by you only, complete, no placeholder, `FS_STAGE` is development, the project answers. Warns when the file lies in a Git repository that does not ignore it, or is already tracked there (the fix is one line in that repository's `.gitignore`). Prints no value |
 | `skills.lock`, `scripts/check-skills.py` | The toolkit skills this repository expects, and a scan of what is installed: every FirstSpirit skill found where the assistants install the toolkit (Claude Code skills and plugin folders, Gemini CLI extensions, Cursor, Codex, Copilot), with the version from its stamp (a published skill carries `toolkit-version`, `source-commit` and `published` in its frontmatter), its location, and whether `skills.lock` names it. Then the check: a missing expected skill fails, an older one warns. `FS_SKILLS_PATH` narrows the search, for example to a toolkit checkout; `--lock` skips the list, `--all` lists every skill |
@@ -75,7 +78,7 @@ the counterpart to the toolkit: the toolkit holds the knowledge (skills), this r
 | `scripts/runlog.py` | A redacted running log of a session (steps, seconds, errors and who handled them), local and ignored by Git. You can hand it in as feedback |
 | `.claude/settings.json` | Permission rules for Claude Code: no reading of the connection file, no `git add -A`, no skipped hooks; helper scripts in `tmp/` may be written and run without asking (see [Safe mode and the scratch folder](#safe-mode-and-the-scratch-folder)). Only Claude Code enforces them; in the other assistants the same rules are text in `AGENTS.md`, and the pre-commit secret scan holds for all |
 | `scripts/gates.sh`, `scripts/secret-scan.py`, `.githooks/`, `.github/workflows/gates.yml` | A secret scan before every commit (`scripts/install-hooks.sh`, once per clone) and in CI, the unit tests, the skills check, shellcheck over the shell scripts when it is installed (CI installs it) |
-| `examples/rheinrausch/` | A worked example: a fictitious Cologne adventure company with a brief, a design system (look, content, markup fragments), `GUIDE-A.md` (the steps and prompts, from the DevCon 2026 workshop), the starting project as an fs-cli export (`project-export/`, with its own README on importing it) and an empty `decisions/` folder you fill while you build. Everything in it is made up |
+| `examples/rheinrausch/` | A worked example: a fictitious Cologne adventure company with a brief, a design system (look, content, markup fragments), `GUIDE-A.md` and `WHEN-STUCK.md` (the steps and prompts from the DevCon 2026 workshop, and the fixes by symptom; each with an `.html` twin for the browser), the starting project as an fs-cli export (`project-export/`, with its own README on importing it) and an empty `decisions/` folder you fill while you build. Everything in it is made up |
 | `LICENSE`, `CODE_OF_CONDUCT.md` | MIT, as in the toolkit; Contributor Covenant. The example is CC0 and its fonts keep their licences: `examples/rheinrausch/LICENSES.md` |
 | `CHANGELOG.md` | What each version holds; the version is also in `skills.lock` |
 | `.github/ISSUE_TEMPLATE/`, `.github/pull_request_template.md` | The issue forms (feedback, session report, question; skill problems go to the toolkit) and the checklist for a pull request |

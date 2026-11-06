@@ -21,6 +21,11 @@ The version is also in `skills.lock` (`# version:`); the two are kept equal.
   from the README quick start and the example's `AGENTS.md`. Read-only dry run against the imported starting project the same
   day: templates, page reference, media uids, Parse file flags, stylesheet imports and the content files checked; three claims
   corrected. Not yet walked through with an assistant.
+- `examples/rheinrausch/WHEN-STUCK.md`: the if-stuck answers of the guide sorted by symptom (connection and rights, the two
+  terminals, media and stylesheets, templates and preview), with the three prompts that fix most of it.
+- `scripts/build-guide-html.py` and the `.html` twins of both files: one drop-down per section, a Copy button on every prompt
+  and command, the example's design system linked, a done checkbox per step in the browser's storage, `?open=all`. The
+  Markdown is the source; gate G6 fails when a twin is stale. Checked in a browser on the local file set.
 
 ## 0.2.0 — 2026-11-04
 

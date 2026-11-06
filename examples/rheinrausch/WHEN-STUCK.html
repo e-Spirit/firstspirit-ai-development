@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When stuck: symptoms, causes, fixes</title>
+<link rel="stylesheet" href="design-system/css/tokens.css">
+<link rel="stylesheet" href="design-system/css/components.css">
+<link rel="stylesheet" href="design-system/css/extras.css">
+<style>
+  .g-wrap{max-width:60rem;margin:0 auto;padding:var(--rr-space-6) var(--rr-space-5) var(--rr-space-9)}
+  .g-hero h1{font-size:clamp(2rem,6vw,3rem);margin:0 0 var(--rr-space-4)}
+  .g-intro{max-width:46rem}
+  .g-intro p{margin:0 0 var(--rr-space-3)}
+  .g-nav{font-size:var(--rr-text-sm);margin:var(--rr-space-4) 0 var(--rr-space-6)}
+  .g-nav a{color:var(--rr-blau);font-weight:700}
+  .g-step{background:#fff;border:3px solid var(--rr-blau);border-radius:var(--rr-radius-lg);box-shadow:var(--rr-shadow-pop);margin-bottom:var(--rr-space-5);overflow:hidden}
+  .g-step.is-done{box-shadow:none}
+  .g-head{display:flex;align-items:center;gap:var(--rr-space-4);padding:var(--rr-space-4) var(--rr-space-5);cursor:pointer;list-style:none}
+  .g-head::-webkit-details-marker{display:none}
+  .g-num{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--rr-blau);color:var(--rr-gelb);font:800 1.1rem/1 var(--rr-font-heading)}
+  .g-step.is-done .g-num{background:var(--rr-gruen);color:var(--rr-ink)}
+  .g-title{font:800 var(--rr-text-lg)/1.15 var(--rr-font-heading);color:var(--rr-blau);margin:0}
+  .g-chev{margin-left:auto;color:var(--rr-blau);font-weight:700;transition:transform .15s ease}
+  details[open] > .g-head .g-chev{transform:rotate(90deg)}
+  .g-body{padding:0 var(--rr-space-5) var(--rr-space-5)}
+  .g-body > p, .g-body > ul, .g-body > ol{max-width:46rem}
+  .g-body p{margin:0 0 var(--rr-space-3)}
+  .g-body ul,.g-body ol{margin:0 0 var(--rr-space-3);padding-left:1.3em} .g-body li{margin-bottom:.4em}
+  .g-body li > p{margin:0 0 .4em}
+  .g-goal{font-size:var(--rr-text-lg)}
+  .g-see{background:var(--rr-tint-gruen);border-radius:var(--rr-radius-md);padding:var(--rr-space-4);margin:0 0 var(--rr-space-4);max-width:46rem}
+  .g-see p:last-child{margin:0}
+  .g-stop{background:var(--rr-tint-gelb);border:3px solid var(--rr-blau);border-radius:var(--rr-radius-md);padding:var(--rr-space-4);margin:0 0 var(--rr-space-4);max-width:46rem}
+  .g-stop p:last-child{margin:0}
+  .g-stuck > li{list-style:none;border:2px solid rgba(11,45,107,.25);border-radius:var(--rr-radius-sm);padding:var(--rr-space-3) var(--rr-space-4);margin:0 0 var(--rr-space-2)}
+  .g-stuck{padding-left:0 !important;max-width:52rem !important}
+  .g-code{margin:0 0 var(--rr-space-4);max-width:52rem}
+  .g-box{position:relative}
+  .g-code .g-label{font-weight:700;color:var(--rr-blau);margin-bottom:var(--rr-space-2);font-size:var(--rr-text-sm);text-transform:uppercase;letter-spacing:.1em}
+  .g-code pre{margin:0;background:var(--rr-ink);color:#E8ECF8;border-radius:var(--rr-radius-sm);padding:var(--rr-space-4);padding-right:90px;overflow:auto;font:500 .875rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+  .g-code.g-prompt pre{background:var(--rr-blau)}
+  .g-copy{position:absolute;top:var(--rr-space-2);right:var(--rr-space-2)}
+  .g-copy.rr-btn{padding:.45em .9em;font-size:var(--rr-text-xs);box-shadow:2px 2px 0 var(--rr-blau);border-width:2px}
+  code{font:500 .9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--rr-tint-cyan);padding:.1em .35em;border-radius:4px}
+  pre code{background:none;padding:0;font:inherit}
+  .g-done{display:flex;align-items:center;gap:var(--rr-space-3);margin-top:var(--rr-space-4);font-weight:700}
+  .g-done input{width:22px;height:22px;accent-color:var(--rr-gruen)}
+  .g-plain{max-width:46rem;margin:0 0 var(--rr-space-6)}
+  .g-plain h2{font-size:var(--rr-text-lg);color:var(--rr-blau);margin:0 0 var(--rr-space-3)}
+  .g-foot{margin-top:var(--rr-space-7);font-size:var(--rr-text-sm);max-width:46rem}
+</style>
+</head>
+<body>
+<header class="rr-header"><div class="rr-container rr-header__inner">
+<img class="rr-header__logo" src="design-system/logos/rheinrausch-horizontal-light.svg" alt="RheinRausch">
+<span class="rr-badge rr-badge--flat" style="margin-left:auto">6 sections</span>
+</div></header>
+<main class="g-wrap">
+<section class="g-hero">
+<h1>When stuck: symptoms, causes, fixes</h1>
+<div class="g-intro">
+<p>The same answers as the &quot;if stuck&quot; lists in <code>GUIDE-A.md</code>, sorted by what you see instead of by step, plus the three prompts that sort out most trouble. Look up the symptom, apply the fix, carry on where you were. Nothing here needs a secret printed.</p><p>Two rules first. <strong>Do not start a step again</strong> because one prompt failed: the objects it created are in the project, and a second run makes them twice. <strong>Do not let the assistant try random things</strong>: ask it for the status code and the cause, then fix one thing.</p>
+</div>
+<p class="g-nav">Jump to: <a href="#step-1">1</a> · <a href="#step-2">2</a> · <a href="#step-3">3</a> · <a href="#step-4">4</a> · <a href="#step-5">5</a> · <a href="#step-6">6</a></p>
+</section>
+<details class="g-step" id="step-1"><summary class="g-head"><span class="g-num">1</span><h2 class="g-title">The three prompts that fix most of it</h2><span class="g-chev">&#9654;</span></summary><div class="g-body"><p><strong>Something failed.</strong> Copy the error text (never the password) into the same session:</p><div class="g-code g-prompt"><div class="g-label">Prompt 1, paste as it is</div><div class="g-box"><pre>This failed. Find the cause and fix it, then read it back.</pre></div></div><p><strong>The connection test failed.</strong> This finds the cause without printing a secret and changes nothing:</p><div class="g-code g-prompt"><div class="g-label">Prompt 2, paste as it is</div><div class="g-box"><pre>The connection test failed. Find out why, step by step, without printing any secret. First check that the file is readable and that the four variables are set (names only). Then repeat the request and read the status code and the response text (never my password). Tell me which of these it is: server address wrong or not reachable, login wrong (401), no permission on this project (403), project ID wrong or not found (404), network, VPN or certificate problem. Propose one fix, wait until I have applied it, then test again. Change nothing in the project.</pre></div></div><p><strong>The server answered 429 and the assistant stopped.</strong> Wait a minute or two, then:</p><div class="g-code g-prompt"><div class="g-label">Prompt 3, paste as it is</div><div class="g-box"><pre>That stopped on a 429. Wait one minute. Then list what exists for what we were doing, tell me what is missing or incomplete, create only what is missing (never an object twice), and read each back once.</pre></div></div><p><strong>The assistant has run for minutes with no new line.</strong> Do not paste the prompt again. Ask:</p><div class="g-code g-prompt"><div class="g-label">Prompt 4, paste as it is</div><div class="g-box"><pre>Where are you, what was the last request and its status code?</pre></div></div><label class="g-done"><input type="checkbox"><span>I am done with this (only you see this)</span></label></div></details>
+<details class="g-step" id="step-2"><summary class="g-head"><span class="g-num">2</span><h2 class="g-title">Connection and rights</h2><span class="g-chev">&#9654;</span></summary><div class="g-body"><ul><li><p><strong>401 Unauthorized</strong>: wrong user name or password, or the quotes in the connection file were lost. Every value needs single quotes; a <code>$</code> in an unquoted password is expanded to nothing. No comment after a value.</p></li><li><p><strong>403 Forbidden on a write</strong>: your login may not write to this project, or the group that builds has no rights on that store. Global content pages need rights on the Global Store, templates on the Template Store. <code>scripts/project-rights.py</code> in the repository root gives the group what it needs (<code>project-export/README.md</code>, after the import).</p></li><li><p><strong>404 or &quot;project not found&quot;</strong>: the project id or the REST address is wrong. Check both; the address ends in <code>/rest/v1</code>.</p></li><li><p><strong>A project name you do not expect</strong> after the first read: the wrong project id in the connection file. Fix it, test again, before anything is written.</p></li><li><p><strong>No connection, timeout, certificate error</strong>: network, VPN or proxy. Open the REST address in a browser first.</p></li><li><p><strong>&quot;Cannot read the connection file&quot;</strong>: run <code>python3 scripts/check-connection.py --path</code> in the repository root and give the assistant the path it prints. Never commit the file; the hooks refuse it.</p></li><li><p><strong>The project does not show in the client</strong>, or cannot be opened: the group is missing or your user is not in it. Without a valid group a project cannot be opened in SiteArchitect or ContentCreator, and server-admin rights are needed to see projects one is not configured for.</p></li><li><p><strong>The assistant offers to put the password in a shell profile, a script or a file in the repository</strong>: decline. It stays in <code>connection.env</code> and nowhere else.</p></li><li><p><strong>The assistant wants to import or export the project</strong>: not in the guide. The steps only read and write over REST. Say no.</p></li><li><p><strong>HTTP 429, &quot;too many requests&quot;</strong>: the server limits requests per minute and per user. Stop, wait, then the 429 prompt above.</p></li></ul><label class="g-done"><input type="checkbox"><span>I am done with this (only you see this)</span></label></div></details>
+<details class="g-step" id="step-3"><summary class="g-head"><span class="g-num">3</span><h2 class="g-title">The assistant and the two terminals</h2><span class="g-chev">&#9654;</span></summary><div class="g-body"><ul><li><p><strong>No FirstSpirit skills listed</strong>: the toolkit is not installed in this assistant. Install it, restart, ask again. <code>scripts/check-skills.py</code> in the repository root shows what is installed where.</p></li><li><p><strong>The assistant does not know <code>AGENTS.md</code></strong>: it was not started in <code>examples/rheinrausch</code>. Quit, change there, start again.</p></li><li><p><strong>A prompt went into both terminals</strong>: stop the build terminal (&quot;Stop, ignore the last prompt, change nothing&quot;), check that <code>decisions/</code> has one file per template, carry on in the design terminal.</p></li><li><p><strong>The design terminal starts to build or calls an API</strong>: stop it. It only writes decision files. Paste its role prompt again.</p></li><li><p><strong>The build terminal asks which fields to use</strong>: answer briefly, or &quot;take the smallest set the fragment needs&quot;. The decision file is the specification; if it is missing, let the build terminal write it from the fragment first.</p></li><li><p><strong>The assistant proposes a field that is not in the decision file</strong>: remove it. The decision file wins over the fragment and over the prompt; if they contradict each other, the assistant says so in one line and asks.</p></li><li><p><strong>The assistant builds everything twice</strong>: a prompt was pasted twice, or a step was started again. Ask it to list what exists, remove the duplicates, and read the rest back.</p></li></ul><label class="g-done"><input type="checkbox"><span>I am done with this (only you see this)</span></label></div></details>
+<details class="g-step" id="step-4"><summary class="g-head"><span class="g-num">4</span><h2 class="g-title">Media and stylesheets</h2><span class="g-chev">&#9654;</span></summary><div class="g-body"><ul><li><p><strong>The upload over REST fails</strong>: add the six images by drag and drop in the client, then run the stylesheet prompt; it finds the media by file name.</p></li><li><p><strong>The assistant uploads SVG files as PICTURE or tries to create a media folder</strong>: folders cannot be created over REST, upload flat; SVG files are FILE media. The REST skill says so.</p></li><li><p><strong>A stylesheet is no longer a CSS file after the rewrite</strong>: ask the assistant to restore it as the prompt says; if that fails, add the original from <code>design-system/css/</code> by drag and drop and repeat the prompt for that one file.</p></li><li><p><strong>The assistant also rewrote <code>extras.css</code>, <code>tailwind-theme.css</code> or the JavaScript</strong>: those have no relative paths. Ask it to undo.</p></li><li><p><strong>The preview shows plain text, no fonts or colours</strong>: a stylesheet still has relative paths, or (in a project of your own) Parse file is off on it. The starting project has it on; REST cannot set it, SiteArchitect can (a property of the medium).</p></li><li><p><strong>A logo or image is missing in the preview</strong>: ask which media uid the markup uses and whether it exists in your project (list the media by file name). Never a file name in place of a uid.</p></li></ul><label class="g-done"><input type="checkbox"><span>I am done with this (only you see this)</span></label></div></details>
+<details class="g-step" id="step-5"><summary class="g-head"><span class="g-num">5</span><h2 class="g-title">Templates, pages and the preview</h2><span class="g-chev">&#9654;</span></summary><div class="g-body"><ul><li><p><strong>The page does not show up in the ContentCreator</strong>: ask the assistant to read the page and the page reference back and say where the reference sits in the site store. Do not create them again.</p></li><li><p><strong>The logos are broken or the navigation is empty</strong> after header and footer moved out: a global content page is missing or empty, or the logo uids do not exist. Read the global content pages back and compare the uids with the media list.</p></li><li><p><strong>The preview reports errors in its log</strong>: paste the log to the build terminal, &quot;this is the template error log, find the cause&quot;. That is a normal way to work, not a failure.</p></li><li><p><strong>No background image in the hero</strong>: the image field is empty or the uid is wrong. Read the field back.</p></li><li><p><strong>A mandatory field has no effect</strong>: the rules were not written. &quot;Write the rules for the mandatory fields and read them back.&quot;</p></li><li><p><strong>The grid template cannot be saved</strong>: the card template does not exist yet or has another name. The card comes first; the grid&#x27;s list names it.</p></li><li><p><strong>The content area refuses to save a section</strong>: the restriction was set before the templates existed or lists the wrong ones. Read the content area back.</p></li><li><p><strong>Cards appear outside the grid</strong>: a card was created on the page instead of inside the grid. Remove it, create it inside.</p></li><li><p><strong>A card has no colour or icon</strong>: the class <code>rr-line--&lt;line&gt;</code> is missing or the line value is wrong. Read the card&#x27;s line field and its channel back.</p></li><li><p><strong>The filter hides everything or nothing</strong>: the chip labels must be exactly the tags the page script knows. Compare the chips with <code>design-system/js/page.js</code>.</p></li><li><p><strong>Hook and price both show on a card</strong>: the channel must show one or the other. Check the card channel against <code>decisions/card.md</code>.</p></li><li><p><strong>A quote in a text breaks a card</strong>: the data attributes are not escaped (a known limit of the example). Remove the quote.</p></li><li><p><strong>A field is missing after the forms were tidied</strong>: &quot;Compare the old and the new form of &lt;template&gt;, find the field that is gone and restore it with the same name and type.&quot; Then read the page back again.</p></li><li><p><strong>A rule no longer works after the grouping</strong>: paste the message and ask the assistant to check that the rule&#x27;s target still exists.</p></li><li><p><strong>More than eight templates in the scope</strong>: the names are fixed. Ask it to remove the others.</p></li></ul><label class="g-done"><input type="checkbox"><span>I am done with this (only you see this)</span></label></div></details>
+<details class="g-step" id="step-6"><summary class="g-head"><span class="g-num">6</span><h2 class="g-title">When nothing here matches</h2><span class="g-chev">&#9654;</span></summary><div class="g-body"><p>Ask the build terminal for the last request, its status code and the response text, and give it the error with one line: &quot;This failed. Find the cause and fix it, then read it back.&quot; If it is a limit of the REST API, the assistant should say so and hand that step over to you in the client; the REST skill knows what the API cannot do. Write what blocked you into <code>STATE.md</code> under Open, and if it took long, into an issue of this repository: that list is the most useful feedback it can get.</p><label class="g-done"><input type="checkbox"><span>I am done with this (only you see this)</span></label></div></details>
+<p class="g-foot">Generated from <code>WHEN-STUCK.md</code> by <code>scripts/build-guide-html.py</code>; the Markdown is the source, edit it there and rebuild.
+Open all steps: <a href="?open=all">?open=all</a>.</p>
+</main>
+<script>
+(function () {
+  var KEY = "rr-guide-when-stuck-md";
+  var done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+  function copyText(text, btn) {
+    function ok() { var o = btn.textContent; btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = o; }, 1400); }
+    function fallback() { var t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (e) {} document.body.removeChild(t); }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(ok, fallback); } else { fallback(); }
+  }
+  [].forEach.call(document.querySelectorAll('.g-box'), function (box) {
+    var pre = box.querySelector('pre'), b = document.createElement('button');
+    b.type = 'button'; b.className = 'rr-btn g-copy'; b.textContent = 'Copy';
+    b.addEventListener('click', function () { copyText(pre.textContent, b); });
+    box.appendChild(b);
+  });
+  var openAll = /[?&]open=all/.test(location.search);
+  [].forEach.call(document.querySelectorAll('details.g-step'), function (d, i) {
+    var id = d.id, cb = d.querySelector('.g-done input');
+    if (done[id]) d.classList.add('is-done');
+    if (openAll || (i === 0 && !done[id])) d.open = true;
+    if (location.hash === '#' + id) d.open = true;
+    if (cb) { cb.checked = !!done[id]; cb.addEventListener('change', function () { done[id] = cb.checked; d.classList.toggle('is-done', cb.checked); try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }); }
+  });
+  window.addEventListener('hashchange', function () { var d = document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') d.open = true; });
+})();
+</script>
+</body>
+</html>
