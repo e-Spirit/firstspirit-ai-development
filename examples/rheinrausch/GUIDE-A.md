@@ -451,5 +451,6 @@ is in a file you hand over.
 
 Eight to eleven templates built from decision files, a released page that matches the reference, global content for the shared
 parts, forms an editor can use, and the trail of every decision in `decisions/`. The same loop works on your own project: a
-brief, a design package, decision files, build, read back, look. `GUIDE-B.md` takes the same project headless: a small web app
-that reads your content from the delivery layer and is still edited in the ContentCreator preview.
+brief, a design package, decision files, build, read back, look. Two guides follow: `GUIDE-B.md` takes the same project
+headless, a small web app that reads your content from the delivery layer and is still edited in the ContentCreator preview;
+`GUIDE-C.md` makes it yours, your pitch as a section of the page and the project ready for a stranger.

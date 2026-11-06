@@ -13,3 +13,4 @@ Visual target stays `reference/index.html`. Do not edit these files; change the 
 | `experience-card.html` | one card (the first of six) |
 | `filters-and-grid.html` | grid section: filter chips and the card grid |
 | `quote.html`, `goals.html`, `business.html` | further sections (not part of day 1) |
+| `pitch.html` | the pitch section of Guide C: five questions, a proof band, a closing line. Its classes are in `css/pitch.css`, not in the design-system stylesheets; its texts and example answers in `content/pitch.json` |

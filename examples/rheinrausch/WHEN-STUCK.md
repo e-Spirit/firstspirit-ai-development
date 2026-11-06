@@ -1,6 +1,6 @@
 # When stuck: symptoms, causes, fixes
 
-For Guide A and Guide B, sorted by what you see. Look up the symptom, apply the fix, carry on where you were. Nothing here needs
+For Guides A, B and C, sorted by what you see. Look up the symptom, apply the fix, carry on where you were. Nothing here needs
 a secret printed. Two rules first. **Do not start a step again** because one prompt failed: what it created is in the project,
 and a second run makes it twice. **Do not let the assistant try random things**: ask for the status code and the cause, fix one
 thing, read back.
@@ -72,6 +72,8 @@ thing, read back.
   names only.
 - **The assistant offers to put the password in a shell profile, a script or a file in the repository.** Decline.
 - **The assistant wants to import or export the project.** Not in the guides. The steps only read and write over REST.
+- **The assistant waits for an approval nobody gives.** It wants to write outside the folders the repository allows. The
+  scratch folder for its own files is `tmp/` (the README, safe mode); tell it to write there, or approve that one write.
 
 ---
 
@@ -137,6 +139,13 @@ thing, read back.
   Abends, Gruppen, Team. Compare the chips with `design-system/js/page.js`.
 - **Hook and price both show on a card.** The channel must show one or the other. Check it against `decisions/card.md`.
 - **A quote in a text breaks a card.** The data attributes are not escaped (a known limit of the example). Remove the quote.
+- **The page prints `$CMS_` tags as text.** A tag the template language does not know, often a ternary: FirstSpirit has
+  `if(cond, a, b)`, not `cond ? a : b`. Paste the line to the assistant; the `firstspirit-templating-reference` skill has the
+  syntax.
+- **Image fields are empty although the images were uploaded.** The sections were filled before the media existed. Run the
+  fill prompt of that step again; it looks the uids up by file name.
+- **A link field answers 400 on PATCH.** `CMS_INPUT_LINK` needs the language in the path and its combobox values as key and
+  value; the `firstspirit-rest-api` skill has the shape per editor. Give the assistant the response text.
 - **The sections are in the wrong order (step 9).** Ask whether the assistant can move sections over REST; if not, reorder
   them in the client.
 - **A goal card has no icon (step 9).** The icon is a FILE medium (sparkle, search, ticket). Look the three up by file name
@@ -187,7 +196,22 @@ thing, read back.
 
 ---
 
-## 8. When nothing here matches
+## 8. The pitch (Guide C)
+
+- **The section holds YOUR ANSWER 1 or another placeholder.** The prompt was pasted without your text. Write the agency name,
+  the intro and the five answers, then say: "Replace the placeholder texts in the pitch section with these, nothing else."
+- **The pitch intro says "Replace this skeleton with your pitch".** That is the skeleton text from `pitch.json`: the prompt
+  had no intro line. Say: "Set the intro of the pitch section to: ..." with your sentence.
+- **The pitch looks unstyled.** `pitch.css` is not on the page. Say: "Upload design-system/css/pitch.css as a medium and link
+  it from the page template after the design-system stylesheet, then read back the page head."
+- **The assistant cannot find `pitch.html`, `pitch.css` or `pitch.json`.** They are in `design-system/fragments`, `css` and
+  `content` of this repository since the guides moved in; update your clone.
+- **The test user cannot see the project, or cannot edit in it.** The group is not in the project or has no rights on the
+  stores. `scripts/project-rights.py verify --group "<name>"` shows what it has; `apply` gives the editor rights.
+
+---
+
+## 9. When nothing here matches
 
 Ask the build terminal for the last request, its status code and the response text, and give it the error with the first
 prompt of section 1. If it is a limit of the REST API, the assistant should say so and hand that step over to you in the

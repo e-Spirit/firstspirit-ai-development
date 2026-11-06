@@ -22,11 +22,15 @@ The version is also in `skills.lock` (`# version:`); the two are kept equal.
   only in step 11. Checked read-only against the imported starting project. Not yet walked through with an assistant.
 - `examples/rheinrausch/GUIDE-B.md`: the headless part of the workshop's second day (connect CaaS and the Navigation Service,
   a basic PWA, the preview on it, the agent builds it out with editing). Needs a server with CaaS Connect; not run here. The
-  second day's pitch part is not included: its handout (section markup, stylesheet, texts) is not in this repository.
+  second day's pitch part is `GUIDE-C.md` ("making it yours", as the guides plan of 2026-11-04 names it): the pitch section
+  from a decision file with the person's own text, the review as the prospect, access for a reader group with
+  `scripts/project-rights.py`. Its handout files come from the workshop repository's main branch into the design system:
+  `fragments/pitch.html`, `css/pitch.css`, `content/pitch.json` (a row in the fragments README).
 - `examples/rheinrausch/WHEN-STUCK.md`: every "stuck" entry of both live pages, sorted by symptom (try this first, connection
-  file, the two terminals, media, templates and preview, logs, headless), with the prompts that fix most of it. The guides
-  carry no stuck lists of their own any more.
-- `scripts/build-guide-html.py` and the `.html` twins of the three files: one drop-down per step, tasks coloured by lane, a
+  file, the two terminals, media, templates and preview, logs, headless, the pitch), with the prompts that fix most of it,
+  plus the seeds of the guides plan (printed `$CMS_` tags, the approval nobody gives, empty image fields, the link PATCH 400)
+  with the skill that owns the answer. The guides carry no stuck lists of their own any more.
+- `scripts/build-guide-html.py` and the `.html` twins of the four files: one drop-down per step, tasks coloured by lane, a
   Copy button on every prompt and command, an "optional" badge, a done checkbox per step in the browser's storage,
   `?open=all`. The example's design system is linked, not copied. The Markdown is the source; gate G6 fails when a twin is
   stale; unit tests cover the parser and the rendering. Checked in a browser from a local server.

@@ -148,4 +148,5 @@ content works.
 
 The same content twice: rendered by FirstSpirit, and read by an app of your own from the delivery layer, with editing in the
 preview in both. The headless skill of the toolkit holds the stack's reference (CaaS, Navigation Service, the client library,
-live.js and TPP_SNAP); the app is yours to take further.
+live.js and TPP_SNAP); the app is yours to take further. `GUIDE-C.md` adds your own section to the page; the app renders it
+once you tell the headless terminal that it exists.

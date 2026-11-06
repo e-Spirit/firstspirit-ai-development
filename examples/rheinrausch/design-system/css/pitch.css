@@ -1,0 +1,18 @@
+/* RheinRausch pitch section. Load after the design-system stylesheet. */
+/* pitch section (Part 2): the agency's own pitch, a skeleton to fill */
+.rr-pitch{background:var(--rr-bg)}
+.rr-pitch__head{display:flex;flex-wrap:wrap;align-items:center;gap:var(--rr-space-4);margin-bottom:var(--rr-space-5)}
+.rr-pitch__agency{display:inline-block;border:3px dashed var(--rr-blau);border-radius:var(--rr-radius-pill);padding:.4em 1.2em;font:700 var(--rr-text-sm)/1 var(--rr-font-body);color:var(--rr-blau);background:var(--rr-tint-gelb)}
+.rr-pitch__intro{max-width:56ch;margin:0 0 var(--rr-space-6)}
+.rr-pitch__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--rr-space-5)}
+.rr-pitch__item{display:flex;flex-direction:column;gap:var(--rr-space-3);padding:var(--rr-space-5);border-radius:var(--rr-radius-lg);background:#fff;border:3px solid var(--rr-blau);box-shadow:var(--rr-shadow-pop)}
+.rr-pitch__n{align-self:flex-start;background:var(--rr-blau);color:var(--rr-gelb);font:800 var(--rr-text-sm)/1 var(--rr-font-body);letter-spacing:.12em;padding:.5em .9em;border-radius:var(--rr-radius-pill)}
+.rr-pitch__q{font:800 var(--rr-text-lg)/1.15 var(--rr-font-heading);color:var(--rr-blau);margin:0}
+.rr-pitch__hint{margin:0;color:var(--rr-ink)}
+.rr-pitch__answer{margin:0;padding:var(--rr-space-4);border:3px dashed rgba(11,45,107,.35);border-radius:var(--rr-radius-sm);color:#4a5072;font-style:italic}
+.rr-pitch__proof{margin-top:var(--rr-space-6);display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--rr-space-5);align-items:center;padding:var(--rr-space-6);border-radius:var(--rr-radius-xl);background:var(--rr-blau);color:#fff;box-shadow:8px 8px 0 var(--rr-pink)}
+.rr-pitch__proof h3{color:var(--rr-gelb);margin:0 0 var(--rr-space-2)}
+.rr-pitch__proof p{margin:0}
+.rr-pitch__closing{margin-top:var(--rr-space-6);display:flex;flex-wrap:wrap;gap:var(--rr-space-4);align-items:center;justify-content:space-between}
+.rr-pitch__closing p{font:800 var(--rr-text-xl)/1.1 var(--rr-font-heading);color:var(--rr-blau);margin:0}
+.rr-pitch .rr-divider{margin-top:var(--rr-space-8)}

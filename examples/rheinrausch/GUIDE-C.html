@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide C: making it yours</title>
+<link rel="stylesheet" href="design-system/css/tokens.css">
+<link rel="stylesheet" href="design-system/css/components.css">
+<link rel="stylesheet" href="design-system/css/extras.css">
+<style>
+  .g-wrap{max-width:60rem;margin:0 auto;padding:var(--rr-space-6) var(--rr-space-5) var(--rr-space-9)}
+  .g-hero h1{font-size:clamp(2rem,6vw,3rem);margin:0 0 var(--rr-space-4)}
+  .g-intro{max-width:46rem}
+  .g-intro p{margin:0 0 var(--rr-space-3)}
+  .g-nav{font-size:var(--rr-text-sm);margin:var(--rr-space-4) 0 var(--rr-space-6)}
+  .g-nav a{color:var(--rr-blau);font-weight:700}
+  .g-step{background:#fff;border:3px solid var(--rr-blau);border-radius:var(--rr-radius-lg);box-shadow:var(--rr-shadow-pop);margin-bottom:var(--rr-space-5);overflow:hidden}
+  .g-step.is-done{box-shadow:none}
+  .g-head{display:flex;align-items:center;gap:var(--rr-space-4);padding:var(--rr-space-4) var(--rr-space-5);cursor:pointer;list-style:none}
+  .g-head::-webkit-details-marker{display:none}
+  .g-num{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--rr-blau);color:var(--rr-gelb);font:800 1.1rem/1 var(--rr-font-heading)}
+  .g-step.is-done .g-num{background:var(--rr-gruen);color:var(--rr-ink)}
+  .g-title{font:800 var(--rr-text-lg)/1.15 var(--rr-font-heading);color:var(--rr-blau);margin:0}
+  .g-chev{margin-left:auto;color:var(--rr-blau);font-weight:700;transition:transform .15s ease}
+  details[open] > .g-head .g-chev{transform:rotate(90deg)}
+  .g-body{padding:0 var(--rr-space-5) var(--rr-space-5)}
+  .g-body > p, .g-body > ul, .g-body > ol{max-width:46rem}
+  .g-body p{margin:0 0 var(--rr-space-3)}
+  .g-body ul,.g-body ol{margin:0 0 var(--rr-space-3);padding-left:1.3em} .g-body li{margin-bottom:.4em}
+  .g-body li > p{margin:0 0 .4em}
+  .g-goal{font-size:var(--rr-text-lg)}
+  .g-see{background:var(--rr-tint-gruen);border-radius:var(--rr-radius-md);padding:var(--rr-space-4);margin:0 0 var(--rr-space-4);max-width:46rem}
+  .g-see p:last-child{margin:0}
+  .g-stop{background:var(--rr-tint-gelb);border:3px solid var(--rr-blau);border-radius:var(--rr-radius-md);padding:var(--rr-space-4);margin:0 0 var(--rr-space-4);max-width:46rem}
+  .g-stop p:last-child{margin:0}
+  .g-opt{margin-left:var(--rr-space-3);font-size:var(--rr-text-xs);font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--rr-pink-ink);border:2px solid var(--rr-pink-ink);border-radius:999px;padding:.2em .7em;white-space:nowrap}
+  .g-body > ol.g-tasks{list-style:none;padding-left:0;max-width:52rem;counter-reset:task}
+  .g-tasks > li{counter-increment:task;position:relative;border-left:8px solid var(--rr-blau);background:var(--rr-tint-cyan);border-radius:var(--rr-radius-md);padding:var(--rr-space-3) var(--rr-space-4) var(--rr-space-3) var(--rr-space-5);margin:0 0 var(--rr-space-3)}
+  .g-tasks > li::before{content:counter(task);position:absolute;left:-1.2rem;top:.6rem;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--rr-blau);color:#fff;font:800 .85rem/1.7rem var(--rr-font-heading);text-align:center}
+  .g-tasks > li.g-lane-design,.g-tasks > li.g-lane-project{border-left-color:var(--rr-pink-ink);background:var(--rr-tint-pink)}
+  .g-tasks > li.g-lane-design::before,.g-tasks > li.g-lane-project::before{background:var(--rr-pink-ink)}
+  .g-tasks > li.g-lane-hand{border-left-color:var(--rr-gelb);background:var(--rr-tint-gelb)}
+  .g-tasks > li.g-lane-hand::before{background:var(--rr-gelb);color:var(--rr-ink)}
+  .g-lane{display:inline-block;font-size:var(--rr-text-xs);font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--rr-blau);margin-right:.5em}
+  .g-lane-design .g-lane,.g-lane-project .g-lane{color:var(--rr-pink-ink)}
+  .g-see-line{border-left:4px solid var(--rr-gruen);padding-left:var(--rr-space-3);font-size:var(--rr-text-sm)}
+  .g-check{background:var(--rr-tint-gruen);border:3px solid var(--rr-gruen);border-radius:var(--rr-radius-md);padding:var(--rr-space-4);margin:var(--rr-space-4) 0;max-width:46rem;font-weight:700}
+  .g-check p:last-child{margin:0}
+  .g-stuck > li{list-style:none;border:2px solid rgba(11,45,107,.25);border-radius:var(--rr-radius-sm);padding:var(--rr-space-3) var(--rr-space-4);margin:0 0 var(--rr-space-2)}
+  .g-stuck{padding-left:0 !important;max-width:52rem !important}
+  .g-code{margin:0 0 var(--rr-space-4);max-width:52rem}
+  .g-box{position:relative}
+  .g-code .g-label{font-weight:700;color:var(--rr-blau);margin-bottom:var(--rr-space-2);font-size:var(--rr-text-sm);text-transform:uppercase;letter-spacing:.1em}
+  .g-code pre{margin:0;background:var(--rr-ink);color:#E8ECF8;border-radius:var(--rr-radius-sm);padding:var(--rr-space-4);padding-right:90px;overflow:auto;font:500 .875rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+  .g-code.g-prompt pre{background:var(--rr-blau)}
+  .g-copy{position:absolute;top:var(--rr-space-2);right:var(--rr-space-2)}
+  .g-copy.rr-btn{padding:.45em .9em;font-size:var(--rr-text-xs);box-shadow:2px 2px 0 var(--rr-blau);border-width:2px}
+  code{font:500 .9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--rr-tint-cyan);padding:.1em .35em;border-radius:4px}
+  pre code{background:none;padding:0;font:inherit}
+  .g-done{display:flex;align-items:center;gap:var(--rr-space-3);margin-top:var(--rr-space-4);font-weight:700}
+  .g-done input{width:22px;height:22px;accent-color:var(--rr-gruen)}
+  .g-plain{max-width:46rem;margin:0 0 var(--rr-space-6)}
+  .g-plain h2{font-size:var(--rr-text-lg);color:var(--rr-blau);margin:0 0 var(--rr-space-3)}
+  .g-foot{margin-top:var(--rr-space-7);font-size:var(--rr-text-sm);max-width:46rem}
+</style>
+</head>
+<body>
+<header class="rr-header"><div class="rr-container rr-header__inner">
+<img class="rr-header__logo" src="design-system/logos/rheinrausch-horizontal-light.svg" alt="RheinRausch">
+<span class="rr-badge rr-badge--flat" style="margin-left:auto">3 steps</span>
+</div></header>
+<main class="g-wrap">
+<section class="g-hero">
+<h1>Guide C: making it yours</h1>
+<div class="g-intro">
+<p>Three steps, open-ended by design. RheinRausch is your prospect. Instead of a pitch deck you put your pitch into the page you built in Guide A: one section that answers five questions, from what you understood to what makes you special, in your own words. Then you make the project ready for someone who has never seen it, so they can try FirstSpirit themselves. Guide B (headless) is not needed for this; if you built the app, it renders the new section too.</p><p>One lane for the assistant. <strong>Project</strong>: Guide A&#x27;s build terminal, or the project terminal of Guide B; it reads and changes your project over REST. <strong>By hand</strong>: the client and your browser. The pitch files are in the design system already: <code>fragments/pitch.html</code> (the markup), <code>css/pitch.css</code> (its classes, not part of the day-1 stylesheets) and <code>content/pitch.json</code> (the fixed texts and example answers from a fictitious agency). When something fails, <code>WHEN-STUCK.md</code>, section 8.</p><p>Prefer a page? <code>GUIDE-C.html</code> next to this file is the same text with one drop-down per step.</p>
+</div>
+<p class="g-nav">Jump to: <a href="#step-1">1</a> · <a href="#step-2">2</a> · <a href="#step-3">3</a></p>
+</section>
+<details class="g-step" id="step-1"><summary class="g-head"><span class="g-num">1</span><h2 class="g-title">Plan the pitch section</h2><span class="g-chev">&#9654;</span></summary><div class="g-body"><p class="g-goal"><strong>Goal.</strong> A decision file for the pitch section: which fields are yours, which texts are fixed, and how its stylesheet reaches the page.</p><ol class="g-tasks"><li class="g-lane-project"><p><span class="g-lane">Project</span>Read only. Read the table, answer the questions in one line, for example &quot;1 a | 2 b | 3 a&quot;.</p><div class="g-code g-prompt"><div class="g-label">Prompt: paste as it is</div><div class="g-box"><pre>You work in examples/rheinrausch/ of the repository; paths like design-system/ and decisions/ are relative to it. Read STATE.md and decisions/ first, then my page home and its templates over REST, read only. Then read design-system/fragments/pitch.html (the markup of the new section), design-system/css/pitch.css (its classes) and design-system/content/pitch.json (its texts). I want to add one section, pitch, to my page: my pitch to RheinRausch. It holds a headline, my agency name, an intro, five questions each with a hint and my answer, a proof band with a button, and a closing line with a button. The questions and hints are fixed texts of the section; the agency name, the five answers and the closing are mine. Write decisions/pitch.md, at most 20 lines: a field table with name (st_ prefix), editor type, mandatory yes or no, and where the content comes from; and one line on how pitch.css reaches the page (upload it as a medium and link it from the page template after the design-system stylesheet, or say why not). Then ask me at most three questions with lettered options and your recommendation first. Stop and wait. I will answer like &quot;1 a | 2 b | 3 a&quot;; then update the file, change nothing else and add nothing. Do not build anything. Never print the password.</pre></div></div><p class="g-see-line"><em>See:</em> <code>decisions/pitch.md</code> with the field table, the stylesheet line and at most three questions.</p></li></ol><div class="g-check"><p><strong>Done when</strong> <code>decisions/pitch.md</code> holds your answers and says which texts are fixed and which are yours.</p></div><label class="g-done"><input type="checkbox"><span>I am done with this (only you see this)</span></label></div></details>
+<details class="g-step" id="step-2"><summary class="g-head"><span class="g-num">2</span><h2 class="g-title">Build the section with your pitch</h2><span class="g-chev">&#9654;</span></summary><div class="g-body"><p class="g-goal"><strong>Goal.</strong> The pitch section is on your page with your own text, styled like the rest of the page.</p><ol class="g-tasks"><li class="g-lane-hand"><p><span class="g-lane">By hand</span>Write your agency name, an intro of one or two sentences and your five answers, two or three sentences each, in German like the rest of the page. The example answers in <code>content/pitch.json</code> show the length and the tone; use them only if you want to see the section before you write your own. Say with the page, not with a slide, how your solution adds value, how easy FirstSpirit makes it and where AI helps.</p></li><li class="g-lane-project"><p><span class="g-lane">Project</span>Put your text into the prompt where the capitals are, then paste it.</p><div class="g-code g-prompt"><div class="g-label">Prompt: paste as it is</div><div class="g-box"><pre>You work in examples/rheinrausch/ of the repository; paths like design-system/ and decisions/ are relative to it. Build the section template pitch over REST from decisions/pitch.md and design-system/fragments/pitch.html: form (grouped and ordered for an editor), channel source with the classes of pitch.css, the fixed questions and hints from design-system/content/pitch.json and editorId on the section and its texts like the sections of Guide A, and rules. Upload design-system/css/pitch.css as a medium and link it from the page template after the design-system stylesheet, as decided in decisions/pitch.md. Then add a pitch section to my page home and fill it with the text below. Do not invent claims, names or numbers: use only my text. Read back the template, the page and the stylesheet link.
+
+MY PITCH, one answer per line in the order of the five questions; keep each answer with its question: Agency: YOUR AGENCY NAME Intro, one or two sentences under the headline: YOUR INTRO TEXT 1 What did we understand: YOUR ANSWER 1 2 What would we build: YOUR ANSWER 2 3 Which technology and architecture: YOUR ANSWER 3 4 How would we approach the project: YOUR ANSWER 4 5 What makes our solution special: YOUR ANSWER 5
+
+Log every step with python3 ../../scripts/runlog.py (start, end, error), as AGENTS.md says. Follow the AGENTS.md of the repository and the one in examples/rheinrausch/. Never print the password.</pre></div></div><p class="g-see-line"><em>See:</em> the section template, the pitch on your page and the stylesheet link, read back.</p></li><li class="g-lane-hand"><p><span class="g-lane">By hand</span>Open the page in the ContentCreator preview. Edit an answer in the form and watch it follow. If you built the app of Guide B, tell the headless terminal that a new section template exists and ask it to render it. <em>See:</em> the pitch in the preview, styled like the rest of the page.</p></li></ol><div class="g-check"><p><strong>Done when</strong> your page has a pitch section with your own text, the section can be edited in the form, and you can say in one sentence what makes your pitch different.</p></div><label class="g-done"><input type="checkbox"><span>I am done with this (only you see this)</span></label></div></details>
+<details class="g-step" id="step-3"><summary class="g-head"><span class="g-num">3</span><h2 class="g-title">Ready for RheinRausch</h2><span class="g-chev">&#9654;</span></summary><div class="g-body"><p class="g-goal"><strong>Goal.</strong> Someone who has never seen your project can open it, fill a form in it without asking you, and see a page with no test leftovers.</p><ol class="g-tasks"><li class="g-lane-hand"><p><span class="g-lane">By hand</span>Walk through your project as RheinRausch would. Open the form of each section in the ContentCreator: are the labels clear, are related fields grouped, does the page stay intact when an optional field is empty?</p></li><li class="g-lane-project"><p><span class="g-lane">Project</span>The review, read only. Then choose which fixes to apply and say so in one line, for example &quot;fix 1, 2 and 4&quot;.</p><div class="g-code g-prompt"><div class="g-label">Prompt: paste as it is</div><div class="g-box"><pre>Review my project as someone who sees it for the first time and has to edit it, read only over REST. For each template: are the field labels clear, are related fields grouped, what is mandatory, what are the defaults, what happens when an optional field is empty. Also: is there anything in the content that should not be shown to a customer (test text, secrets, personal data), and does the page still render with empty optional fields. Give me a numbered table: finding, severity (blocks / confuses / cosmetic) and the fix. Change nothing. Never print the password.</pre></div></div><p class="g-see-line"><em>See:</em> a table of findings with severity and a fix each; after your chosen fixes, clear forms and a page that holds with empty optional fields.</p></li><li class="g-lane-hand"><p><span class="g-lane">By hand</span>Access for the prospect: a group of their own with editor rights, and a test user in it to try the forms yourself. In the ServerManager create the group and the user; then, from the repository root, the rights (this is the same script as after the import; <code>--reader</code> would give see-and-read only, an editor needs the default policy):</p><div class="g-code"><div class="g-label">bash</div><div class="g-box"><pre>scripts/project-rights.py apply --yes --group &quot;RheinRausch Editors&quot;</pre></div></div><p>Log in to the ContentCreator as the test user and fill a form. Never put a password into the page, a file in the repository or a chat.</p></li><li class="g-lane-hand"><p><span class="g-lane">By hand</span>Clean up: no test leftovers, no secrets in content, texts in the languages you decided in Guide A, the snippets from Guide A created if you got to them. If the project must survive the server, export it (ServerManager, your project, Export, or the fs-cli way in <code>project-export/README.md</code>).</p></li></ol><div class="g-check"><p><strong>Done when</strong> the test user can open your page in the ContentCreator and fill a form without asking you, and nothing on the page is a leftover.</p></div><label class="g-done"><input type="checkbox"><span>I am done with this (only you see this)</span></label></div></details>
+<section class="g-plain"><h2>Show it (optional)</h2><p>Show it with a link if others can reach your solution, otherwise with screenshots or a short screen recording: the page, editing in the preview, the hand-over. Before you share: no keys, passwords, personal data or real customer content on screen or in the files. Not finished is fine: show what works and say what you would do next.</p></section>
+<section class="g-plain"><h2>What you have now</h2><p>A page that sells your work instead of describing it, a project a stranger can edit, and the whole loop from Guide A applied to something nobody wrote a decision file for before you did. From here the example is done; the next project is your own.</p></section>
+<p class="g-foot">Generated from <code>GUIDE-C.md</code> by <code>scripts/build-guide-html.py</code>; the Markdown is the source, edit it there and rebuild.
+Open all steps: <a href="?open=all">?open=all</a>.</p>
+</main>
+<script>
+(function () {
+  var KEY = "rr-guide-guide-c-md";
+  var done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+  function copyText(text, btn) {
+    function ok() { var o = btn.textContent; btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = o; }, 1400); }
+    function fallback() { var t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (e) {} document.body.removeChild(t); }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(ok, fallback); } else { fallback(); }
+  }
+  [].forEach.call(document.querySelectorAll('.g-box'), function (box) {
+    var pre = box.querySelector('pre'), b = document.createElement('button');
+    b.type = 'button'; b.className = 'rr-btn g-copy'; b.textContent = 'Copy';
+    b.addEventListener('click', function () { copyText(pre.textContent, b); });
+    box.appendChild(b);
+  });
+  var openAll = /[?&]open=all/.test(location.search);
+  [].forEach.call(document.querySelectorAll('details.g-step'), function (d, i) {
+    var id = d.id, cb = d.querySelector('.g-done input');
+    if (done[id]) d.classList.add('is-done');
+    if (openAll || (i === 0 && !done[id])) d.open = true;
+    if (location.hash === '#' + id) d.open = true;
+    if (cb) { cb.checked = !!done[id]; cb.addEventListener('change', function () { done[id] = cb.checked; d.classList.toggle('is-done', cb.checked); try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }); }
+  });
+  window.addEventListener('hashchange', function () { var d = document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') d.open = true; });
+})();
+</script>
+</body>
+</html>

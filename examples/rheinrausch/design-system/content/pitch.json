@@ -1,0 +1,54 @@
+{
+  "eyebrow": "Der Pitch",
+  "headline": "Warum wir?",
+  "agencyPlaceholder": "Euer Agenturname",
+  "intro": "Replace this skeleton with your pitch. It stays part of the page, so keep it clickable.",
+  "items": [
+    {
+      "n": "01",
+      "question": "What did we understand?",
+      "hint": "RheinRausch's problem in your own words. Two sentences, no buzzwords."
+    },
+    {
+      "n": "02",
+      "question": "What would we build?",
+      "hint": "And how it answers Inspire, Personalize and Convert."
+    },
+    {
+      "n": "03",
+      "question": "Which technology and architecture?",
+      "hint": "Why it carries new experiences, channels and partners without a rebuild."
+    },
+    {
+      "n": "04",
+      "question": "How would we approach the project?",
+      "hint": "First steps, who does what, what RheinRausch sees after week one."
+    },
+    {
+      "n": "05",
+      "question": "What makes our solution special?",
+      "hint": "One thing the other agencies will not say."
+    }
+  ],
+  "proof": {
+    "title": "Live proof",
+    "text": "Let the audience change something here and watch it appear on the page above.",
+    "button": "Probier es aus"
+  },
+  "closing": {
+    "text": "Lass uns über RheinRausch reden.",
+    "button": "Gespräch vereinbaren"
+  },
+  "example": {
+    "agency": "Agentur Flussblick (fiktiv)",
+    "note": "Example answers and intro, German like the rest of the page. Teams write their own; the questions and hints stay.",
+    "answers": {
+      "01": "RheinRausch verkauft keine Zimmer, sondern den Moment am Fluss. Die Website zeigt bisher Angebote, nicht Gefühle: Wer landet, weiß nach zehn Sekunden nicht, was er hier erleben soll.",
+      "02": "Eine Seite, die mit einem Erlebnis beginnt, nicht mit einem Menü. Inspire: Helden-Bilder und eine Geschichte pro Erlebnis. Personalize: Varianten nach Anlass und Jahreszeit, später nach Besucher. Convert: ein Klick von jedem Erlebnis zur Buchung.",
+      "03": "FirstSpirit als Content-Hub, Ausspielung headless über CaaS in eine Next.js-App. Jede Seite ist Daten, nicht HTML: dieselben Inhalte gehen morgen in die App, den Newsletter oder zum Partner, ohne dass jemand die Website neu baut.",
+      "04": "Woche 1: Templates und Startseite stehen, die Redaktion pflegt echte Inhalte im ContentCreator. Woche 2 bis 4: Erlebnisse, Partner, Buchung. Zwei Entwickler, ein Redakteur bei uns, ein Ansprechpartner bei RheinRausch, jeden Freitag eine Demo.",
+      "05": "Was ihr hier seht, ist in einem Tag entstanden: KI-Agenten haben die Templates aus dem Designsystem gebaut, wir haben Entscheidungen getroffen und geprüft. Dieses Tempo bringen wir mit, nicht nur in der Präsentation."
+    },
+    "intro": "Wir haben einen Tag mit eurem Designsystem und FirstSpirit verbracht. Das Ergebnis seht ihr oben; hier steht, warum wir es weiterbauen sollten."
+  }
+}
