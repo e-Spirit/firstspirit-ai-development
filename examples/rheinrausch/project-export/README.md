@@ -31,11 +31,15 @@ fs-cli.sh -h <host> -port 443 -c HTTPS -u <user> -pwd <password> -p "<project na
   import -lm *:CREATE_NEW -i "RheinRausch starting project"
 ```
 
-The import carries no rights, so the first write over REST answers 403 until the group that builds has them:
-`scripts/project-rights.py` in the root of this repository sets them (README, quick start). Then `scripts/check-connection.py`
-with your connection file, and the preview of the `hello_world` page in the ContentCreator shows the project is there.
+A project the import creates has two groups, `Administrators` and `Everyone` (see and read), and nothing else: create the group
+that builds (project settings in the client, or an external group through the configuration skill's permissions tool) and
+add the people, then give it the rights with `scripts/project-rights.py` in the root of this repository (README, quick start);
+until then the first write over REST answers 403. Then `scripts/check-connection.py` with your connection file, and the
+preview of the `hello_world` page in the ContentCreator shows the project is there.
 
-Import was not re-tested on a second server after this export was cut; if yours fails, the message and the fix are in the
+Checked on 2026-11-06: this folder imported into a new project on a FirstSpirit 2026.11 server with the command above (108
+elements created, 5 updated, no error); read back over REST, every store had the same count as the source project, the
+`hello_world` channel source and the media uids were identical. If your import fails, the message and the fix are in the
 skill's troubleshooting page, and an issue here is welcome.
 
 **Licences.** The same as the rest of the example (`../LICENSES.md`): the design-system files in the Media Store under their

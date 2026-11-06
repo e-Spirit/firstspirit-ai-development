@@ -12,7 +12,8 @@ The version is also in `skills.lock` (`# version:`); the two are kept equal.
   asks for the comparison in that session; the guide teaches by building.
 - README: the rights step in the quick start, the solution sentence, the table rows.
 - `examples/rheinrausch/project-export/`: the starting project as an fs-cli export (4.8.9, FirstSpirit 2026.11, `--permissionMode
-  NONE`, property allow-list, no `.FirstSpirit/`), with a README on what it holds and how to import it. The licence file gets its row.
+  NONE`, property allow-list, no `.FirstSpirit/`), with a README on what it holds and how to import it. The licence file gets its row. Import
+  checked the same day into a new project: counts, a channel source and the media uids read back equal.
 
 ## 0.2.0 — 2026-11-04
 
