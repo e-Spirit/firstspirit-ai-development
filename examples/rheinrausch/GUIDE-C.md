@@ -55,13 +55,13 @@ the page.
    > as decided in decisions/pitch.md. Then add a pitch section to my page home and fill it with the text below. Do not
    > invent claims, names or numbers: use only my text. Read back the template, the page and the stylesheet link.
    >
-   > MY PITCH, one answer per line in the order of the five questions; keep each answer with its question:
-   > Agency: YOUR AGENCY NAME
-   > Intro, one or two sentences under the headline: YOUR INTRO TEXT
-   > 1 What did we understand: YOUR ANSWER 1
-   > 2 What would we build: YOUR ANSWER 2
-   > 3 Which technology and architecture: YOUR ANSWER 3
-   > 4 How would we approach the project: YOUR ANSWER 4
+   > MY PITCH, one answer per line in the order of the five questions; keep each answer with its question:  
+   > Agency: YOUR AGENCY NAME  
+   > Intro, one or two sentences under the headline: YOUR INTRO TEXT  
+   > 1 What did we understand: YOUR ANSWER 1  
+   > 2 What would we build: YOUR ANSWER 2  
+   > 3 Which technology and architecture: YOUR ANSWER 3  
+   > 4 How would we approach the project: YOUR ANSWER 4  
    > 5 What makes our solution special: YOUR ANSWER 5
    >
    > Log every step with python3 ../../scripts/runlog.py (start, end, error), as AGENTS.md says. Follow the AGENTS.md of the

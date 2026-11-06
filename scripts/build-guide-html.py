@@ -184,15 +184,16 @@ def parse(lines):
             body = []
             while i < n and lines[i].startswith(">"):
                 body.append(lines[i][1:].lstrip(" ")); i += 1
-            # hard wraps inside a quoted paragraph are the Markdown's, not the prompt's: join them; a bare ">" keeps a break
+            # hard wraps inside a quoted paragraph are the Markdown's, not the prompt's: join them; a bare ">" keeps a
+            # paragraph break, a line ending in two spaces (Markdown's hard break) keeps its line break
             paras, cur = [], []
             for ln in body:
                 if ln.strip():
-                    cur.append(ln.strip())
+                    cur.append(ln.strip() + ("\n" if ln.endswith("  ") else " "))
                 elif cur:
-                    paras.append(" ".join(cur)); cur = []
+                    paras.append("".join(cur).strip()); cur = []
             if cur:
-                paras.append(" ".join(cur))
+                paras.append("".join(cur).strip())
             blocks.append(("quote", "\n\n".join(paras)))
         elif re.match(r"(-|\d+\.) ", line):
             kind = "ul" if line.startswith("- ") else "ol"

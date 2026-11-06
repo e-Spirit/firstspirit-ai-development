@@ -59,6 +59,10 @@ class ParseTests(unittest.TestCase):
         q = mod.parse(MD.splitlines())[4][1][0][1]
         self.assertEqual(q[1], "Paste this, wrapped in the source.\n\nSecond paragraph.")
 
+    def test_quote_hard_break(self):
+        blocks = mod.parse(["> one  ", "> two", "> three"])
+        self.assertEqual(blocks[0][1], "one\ntwo three")
+
     def test_list_item_holds_nested_quote(self):
         ul = [b for b in mod.parse(MD.splitlines()) if b[0] == "ul"][0]
         self.assertEqual(ul[1][1][1], ("quote", "Nested prompt."))
