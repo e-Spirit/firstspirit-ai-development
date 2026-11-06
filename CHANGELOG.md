@@ -14,6 +14,11 @@ The version is also in `skills.lock` (`# version:`); the two are kept equal.
 - `examples/rheinrausch/project-export/`: the starting project as an fs-cli export (4.8.9, FirstSpirit 2026.11, `--permissionMode
   NONE`, property allow-list, no `.FirstSpirit/`), with a README on what it holds and how to import it. The licence file gets its row. Import
   checked the same day into a new project: counts, a channel source and the media uids read back equal.
+- `examples/rheinrausch/GUIDE-A.md`: the guided steps of the DevCon 2026 workshop as a self-paced guide (nine steps, the prompts
+  to paste, what to see after each, the if-stuck lists from the day), without the workshop plumbing: no unlock codes, timings
+  or facilitator; the start is the import of `project-export/`, the group, the project apps and `scripts/project-rights.py`;
+  the connect step uses the REST skill's shipped client (toolkit 0.8.2); the solution is opened only in the last step. Linked
+  from the README quick start and the example's `AGENTS.md`. Not yet walked through end to end from this text.
 
 ## 0.2.0 — 2026-11-04
 

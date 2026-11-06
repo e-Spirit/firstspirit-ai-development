@@ -54,7 +54,8 @@ the counterpart to the toolkit: the toolkit holds the knowledge (skills), this r
    scripts/check-skills.py
    ```
 5. Start your assistant in `examples/rheinrausch/` and tell it the path of the connection file. Read `BRIEF.md` yourself; it
-   takes five minutes. If a solution exists (a workshop has one), keep it closed: the assistant opens it only when you say so,
+   takes five minutes. Then follow [`examples/rheinrausch/GUIDE-A.md`](examples/rheinrausch/GUIDE-A.md): nine steps with the
+   prompts to paste, what you should see after each and what to do when stuck. Steps 6 and 7 below are what the guide does. If a solution exists (a workshop has one), keep it closed: the assistant opens it only when you say so,
    at the end, to compare (`AGENTS.md`, rule 7).
 6. Decide the first template with the assistant: it writes `decisions/<template>.md` from your answers (fields, editor types,
    mandatory flags). Then let it build that template, read it back, and look at the result in the preview. Repeat per template.
@@ -74,7 +75,7 @@ the counterpart to the toolkit: the toolkit holds the knowledge (skills), this r
 | `scripts/runlog.py` | A redacted running log of a session (steps, seconds, errors and who handled them), local and ignored by Git. You can hand it in as feedback |
 | `.claude/settings.json` | Permission rules for Claude Code: no reading of the connection file, no `git add -A`, no skipped hooks; helper scripts in `tmp/` may be written and run without asking (see [Safe mode and the scratch folder](#safe-mode-and-the-scratch-folder)). Only Claude Code enforces them; in the other assistants the same rules are text in `AGENTS.md`, and the pre-commit secret scan holds for all |
 | `scripts/gates.sh`, `scripts/secret-scan.py`, `.githooks/`, `.github/workflows/gates.yml` | A secret scan before every commit (`scripts/install-hooks.sh`, once per clone) and in CI, the unit tests, the skills check, shellcheck over the shell scripts when it is installed (CI installs it) |
-| `examples/rheinrausch/` | A worked example: a fictitious Cologne adventure company with a brief, a design system (look, content, markup fragments), the starting project as an fs-cli export (`project-export/`, with its own README on importing it) and an empty `decisions/` folder you fill while you build. Everything in it is made up |
+| `examples/rheinrausch/` | A worked example: a fictitious Cologne adventure company with a brief, a design system (look, content, markup fragments), `GUIDE-A.md` (the steps and prompts, from the DevCon 2026 workshop), the starting project as an fs-cli export (`project-export/`, with its own README on importing it) and an empty `decisions/` folder you fill while you build. Everything in it is made up |
 | `LICENSE`, `CODE_OF_CONDUCT.md` | MIT, as in the toolkit; Contributor Covenant. The example is CC0 and its fonts keep their licences: `examples/rheinrausch/LICENSES.md` |
 | `CHANGELOG.md` | What each version holds; the version is also in `skills.lock` |
 | `.github/ISSUE_TEMPLATE/`, `.github/pull_request_template.md` | The issue forms (feedback, session report, question; skill problems go to the toolkit) and the checklist for a pull request |
