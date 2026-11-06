@@ -18,3 +18,6 @@ STATE.md
 # Python byte-code from running the tests
 __pycache__/
 *.pyc
+
+# fs-cli writes its bookkeeping (with the server name) next to a sync folder on every export and import
+.FirstSpirit/
