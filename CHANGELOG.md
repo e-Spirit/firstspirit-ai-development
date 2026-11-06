@@ -4,6 +4,14 @@ The version is also in `skills.lock` (`# version:`); the two are kept equal.
 
 ## Unreleased
 
+- `scripts/project-rights.py` with `scripts/project-rights.policy.json`: gives one group the rights it needs to build in a project
+  imported from an export made without permissions (plan, apply with read-back, verify), through the permissions tool of the
+  `firstspirit-configuration` skill, which `skills.lock` now expects. First run on 2026-11-06 against the two DevCon 2026 projects
+  on a development server: nine changes each, verified.
+- `AGENTS.md` rule 7 and rule 8 of the example: a solution project or export next to the brief is opened only when the person
+  asks for the comparison in that session; the guide teaches by building.
+- README: the rights step in the quick start, the solution sentence, the table rows.
+
 ## 0.2.0 — 2026-11-04
 
 Written against FirstSpirit AI Toolkit 0.8.0.

@@ -35,17 +35,30 @@ the counterpart to the toolkit: the toolkit holds the knowledge (skills), this r
    scripts/check-connection.py
    ```
    Several projects or servers: one file each, anywhere, and `FS_CONNECTION_FILE` or the path argument selects it.
-3. See which FirstSpirit skills are installed, with their version and where, and whether the ones this repository expects are
+3. If the project was imported from an export made without permissions (a workshop project, or an export of your own with
+   fs-cli's default), its groups have no rights on the stores, and the first write answers 403. Give the group that builds what it
+   needs (editor rights on the content stores, full rights on the Template Store and the Global Store, the release workflow):
+   ```bash
+   scripts/project-rights.py plan --group "Developers" --admin-group "ProjectAdmins"
+   scripts/project-rights.py apply --yes --group "Developers" --admin-group "ProjectAdmins"
+   scripts/project-rights.py verify --group "Developers" --admin-group "ProjectAdmins"
+   ```
+   It prints the project name first, changes only the groups you name, never `Everyone` or `Administrators`, and reads the rights
+   back after the write. `--reader` gives a group see and read only (a base project that must stay as it is), `--no-workflows`
+   leaves the workflow permissions alone. The work is done by the `firstspirit-configuration` skill of the toolkit, so it must be
+   installed (step 4 shows it).
+4. See which FirstSpirit skills are installed, with their version and where, and whether the ones this repository expects are
    among them. It looks where every assistant installs the toolkit; no toolkit checkout is needed:
    ```bash
    scripts/check-skills.py
    ```
-4. Start your assistant in `examples/rheinrausch/` and tell it the path of the connection file. Read `BRIEF.md` yourself; it
-   takes five minutes.
-5. Decide the first template with the assistant: it writes `decisions/<template>.md` from your answers (fields, editor types,
+5. Start your assistant in `examples/rheinrausch/` and tell it the path of the connection file. Read `BRIEF.md` yourself; it
+   takes five minutes. If a solution exists (a workshop has one), keep it closed: the assistant opens it only when you say so,
+   at the end, to compare (`AGENTS.md`, rule 7).
+6. Decide the first template with the assistant: it writes `decisions/<template>.md` from your answers (fields, editor types,
    mandatory flags). Then let it build that template, read it back, and look at the result in the preview. Repeat per template.
    The rules the assistant follows are in `AGENTS.md` (root and example); they are a good checklist for you as well.
-6. At the end of a session the assistant updates `STATE.md` in the example folder (done, open, next) and the run log holds what
+7. At the end of a session the assistant updates `STATE.md` in the example folder (done, open, next) and the run log holds what
    took how long (`scripts/runlog.py summary`).
 
 ## What is here
@@ -56,6 +69,7 @@ the counterpart to the toolkit: the toolkit holds the knowledge (skills), this r
 | `connection.env.example` | The connection file for the assistant, without values. You copy it to `connection.env` in this repository's root (ignored by Git), or to a place named in `FS_CONNECTION_FILE` |
 | `scripts/check-connection.py` | Checks the connection file: readable by you only, complete, no placeholder, `FS_STAGE` is development, the project answers. Warns when the file lies in a Git repository that does not ignore it, or is already tracked there (the fix is one line in that repository's `.gitignore`). Prints no value |
 | `skills.lock`, `scripts/check-skills.py` | The toolkit skills this repository expects, and a scan of what is installed: every FirstSpirit skill found where the assistants install the toolkit (Claude Code skills and plugin folders, Gemini CLI extensions, Cursor, Codex, Copilot), with the version from its stamp (a published skill carries `toolkit-version`, `source-commit` and `published` in its frontmatter), its location, and whether `skills.lock` names it. Then the check: a missing expected skill fails, an older one warns. `FS_SKILLS_PATH` narrows the search, for example to a toolkit checkout; `--lock` skips the list, `--all` lists every skill |
+| `scripts/project-rights.py`, `scripts/project-rights.policy.json` | Gives one group the rights it needs to build in a project imported without permissions (plan, apply with read-back, verify), through the permissions tool of the `firstspirit-configuration` skill; the policy says which rights. Changes only the groups named on the command line |
 | `scripts/runlog.py` | A redacted running log of a session (steps, seconds, errors and who handled them), local and ignored by Git. You can hand it in as feedback |
 | `.claude/settings.json` | Permission rules for Claude Code: no reading of the connection file, no `git add -A`, no skipped hooks; helper scripts in `tmp/` may be written and run without asking (see [Safe mode and the scratch folder](#safe-mode-and-the-scratch-folder)). Only Claude Code enforces them; in the other assistants the same rules are text in `AGENTS.md`, and the pre-commit secret scan holds for all |
 | `scripts/gates.sh`, `scripts/secret-scan.py`, `.githooks/`, `.github/workflows/gates.yml` | A secret scan before every commit (`scripts/install-hooks.sh`, once per clone) and in CI, the unit tests, the skills check, shellcheck over the shell scripts when it is installed (CI installs it) |

@@ -1,0 +1,33 @@
+{
+  "_comment": "Role policy for a learning or workshop project, read by scripts/project-rights.py, which fills in the group names and hands it to the permissions tool of the firstspirit-configuration skill. The developer role is what a person building templates with an assistant needs: editor rights on the content stores, full rights on the Template Store and the Global Store (global content pages answer 403 without them). The admin role is the project's own administrators. Everyone and Administrators* are never touched.",
+  "version": 1,
+  "protectedGroups": ["Everyone", "Administrators*"],
+  "groups": {
+    "projectAdmin": ["@ADMIN_GROUP@"],
+    "developer": ["@GROUP@"]
+  },
+  "storeKinds": {
+    "content": ["PAGESTORE", "SITESTORE", "MEDIASTORE", "CONTENTSTORE"],
+    "design": ["TEMPLATESTORE", "GLOBALSTORE"]
+  },
+  "permissions": {
+    "projectAdmin": { "content": ["ALL"], "design": ["ALL"] },
+    "developer": {
+      "content": ["CAN_SEE", "CAN_READ", "CAN_CHANGE", "CAN_APPEND_FOLDER", "CAN_APPEND_LEAF", "CAN_DELETE_FOLDER", "CAN_DELETE_LEAF", "CAN_RELEASE", "CAN_META_SEE", "CAN_META_CHANGE"],
+      "design": ["ALL"]
+    }
+  },
+  "workflows": [
+    { "store": "PAGESTORE",  "workflow": "release", "roles": ["developer", "projectAdmin"] },
+    { "store": "SITESTORE",  "workflow": "release", "roles": ["developer", "projectAdmin"] },
+    { "store": "MEDIASTORE", "workflow": "release", "roles": ["developer", "projectAdmin"] }
+  ],
+  "profiles": {
+    "reader": {
+      "permissions": {
+        "developer": { "content": ["CAN_SEE", "CAN_READ"], "design": ["CAN_SEE", "CAN_READ"] }
+      },
+      "workflows": []
+    }
+  }
+}

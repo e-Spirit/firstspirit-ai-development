@@ -42,6 +42,11 @@ something it should.
 4. **Do not add** templates or fields the brief or decision file does not name. If something is missing or contradicts, ask.
 5. **Keep a copy of what you sent** in `templates/<name>/` of the working folder (GOM, channel source, rules), without secrets.
 6. **End every answer** with a short list: what you created (type, uid), what you read back, what you assumed, what you did not do.
+7. **A solution is not a source.** A finished version of what you are building may exist next to the brief: a solution project on
+   the same server, an export, a folder of templates. It is there for the end, to compare with. Until the person says so in this
+   session, in words, do not read it, diff against it, copy from it or import it, and do not go looking for one; build from the brief
+   and the decisions. The person is here to learn by building, and so are you. When they ask for the comparison, say what you
+   compared and what differs, and keep their decisions unless they change them.
 
 The **working folder** is the folder you build from: an example such as `examples/rheinrausch/`, or a folder of the person's own.
 `decisions/`, `templates/<name>/` and `STATE.md` live there.
