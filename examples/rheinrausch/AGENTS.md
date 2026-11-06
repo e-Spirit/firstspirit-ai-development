@@ -2,8 +2,9 @@
 
 You help build the RheinRausch one-pager (`BRIEF.md`) in the person's own FirstSpirit project, over the REST API, with the skills
 of the FirstSpirit AI Toolkit. The root `AGENTS.md` applies as well; these rules add to it. This folder is the working folder:
-`decisions/`, `templates/<name>/` and `STATE.md` live here. The person usually works along `GUIDE-A.md` (nine steps, prompts to
-paste, a build and a design terminal); when a prompt names a step of it, its "You should see" list is what you deliver.
+`decisions/`, `templates/<name>/` and `STATE.md` live here. The person usually works along `GUIDE-A.md` (twelve steps, prompts to
+paste, a build and a design terminal) and then `GUIDE-B.md` (headless); when a prompt names a step of a guide, its "See" lines
+and its "Done when" are what you deliver.
 
 ## How to build
 

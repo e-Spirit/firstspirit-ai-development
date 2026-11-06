@@ -54,6 +54,19 @@ PAGE = """<!DOCTYPE html>
   .g-see p:last-child{{margin:0}}
   .g-stop{{background:var(--rr-tint-gelb);border:3px solid var(--rr-blau);border-radius:var(--rr-radius-md);padding:var(--rr-space-4);margin:0 0 var(--rr-space-4);max-width:46rem}}
   .g-stop p:last-child{{margin:0}}
+  .g-opt{{margin-left:var(--rr-space-3);font-size:var(--rr-text-xs);font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--rr-pink-ink);border:2px solid var(--rr-pink-ink);border-radius:999px;padding:.2em .7em;white-space:nowrap}}
+  .g-body > ol.g-tasks{{list-style:none;padding-left:0;max-width:52rem;counter-reset:task}}
+  .g-tasks > li{{counter-increment:task;position:relative;border-left:8px solid var(--rr-blau);background:var(--rr-tint-cyan);border-radius:var(--rr-radius-md);padding:var(--rr-space-3) var(--rr-space-4) var(--rr-space-3) var(--rr-space-5);margin:0 0 var(--rr-space-3)}}
+  .g-tasks > li::before{{content:counter(task);position:absolute;left:-1.2rem;top:.6rem;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--rr-blau);color:#fff;font:800 .85rem/1.7rem var(--rr-font-heading);text-align:center}}
+  .g-tasks > li.g-lane-design,.g-tasks > li.g-lane-project{{border-left-color:var(--rr-pink-ink);background:var(--rr-tint-pink)}}
+  .g-tasks > li.g-lane-design::before,.g-tasks > li.g-lane-project::before{{background:var(--rr-pink-ink)}}
+  .g-tasks > li.g-lane-hand{{border-left-color:var(--rr-gelb);background:var(--rr-tint-gelb)}}
+  .g-tasks > li.g-lane-hand::before{{background:var(--rr-gelb);color:var(--rr-ink)}}
+  .g-lane{{display:inline-block;font-size:var(--rr-text-xs);font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--rr-blau);margin-right:.5em}}
+  .g-lane-design .g-lane,.g-lane-project .g-lane{{color:var(--rr-pink-ink)}}
+  .g-see-line{{border-left:4px solid var(--rr-gruen);padding-left:var(--rr-space-3);font-size:var(--rr-text-sm)}}
+  .g-check{{background:var(--rr-tint-gruen);border:3px solid var(--rr-gruen);border-radius:var(--rr-radius-md);padding:var(--rr-space-4);margin:var(--rr-space-4) 0;max-width:46rem;font-weight:700}}
+  .g-check p:last-child{{margin:0}}
   .g-stuck > li{{list-style:none;border:2px solid rgba(11,45,107,.25);border-radius:var(--rr-radius-sm);padding:var(--rr-space-3) var(--rr-space-4);margin:0 0 var(--rr-space-2)}}
   .g-stuck{{padding-left:0 !important;max-width:52rem !important}}
   .g-code{{margin:0 0 var(--rr-space-4);max-width:52rem}}
@@ -139,6 +152,7 @@ def inline(text):
 def _bold_links(s):
     s = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r'<a href="\2">\1</a>', s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"(?<![\w*])\*([^*\n]+?)\*(?![\w*])", r"<em>\1</em>", s)
     return s
 
 
@@ -193,6 +207,12 @@ def parse(lines):
                     item.append(lines[i][head:] if lines[i].startswith(" " * head) else lines[i].lstrip(" "))
                     i += 1
                 items.append(parse(item))
+                # a blank line between two items of the same list does not end it
+                j = i
+                while j < n and not lines[j].strip():
+                    j += 1
+                if j < n and re.match(r"(-|\d+\.) ", lines[j]) and lines[j].startswith("- ") == (kind == "ul"):
+                    i = j
             blocks.append((kind, items))
         else:
             body = []
@@ -212,6 +232,9 @@ def code_block(label, text, prompt=False):
 
 LEAD_SEE = ("**You should see", "**If the test failed", "**Empty project", "**Only now the solution", "**Optional:")
 LEAD_STOP = ("**Good enough to stop here",)
+LEAD_CHECK = ("**Done when",)
+LANES = {"Build": "build", "Design": "design", "By hand": "hand", "Headless": "build", "Project": "project"}
+LANE_RE = re.compile(r"^\*\*(%s)\.\*\*\s*" % "|".join(re.escape(k) for k in LANES))
 
 
 def render_blocks(blocks, counters):
@@ -225,21 +248,34 @@ def render_blocks(blocks, counters):
                 cls = ' class="g-goal"'
             elif text.startswith(LEAD_STOP):
                 out.append('<div class="g-stop"><p>%s</p></div>' % inline(text)); continue
+            elif text.startswith(LEAD_CHECK):
+                out.append('<div class="g-check"><p>%s</p></div>' % inline(text)); continue
             elif text.startswith(LEAD_SEE):
                 out.append('<div class="g-see"><p>%s</p></div>' % inline(text)); continue
+            elif text.startswith("*See:*"):
+                cls = ' class="g-see-line"'
+            m = LANE_RE.match(text)
+            if m:
+                lane = LANES[m.group(1)]
+                counters["lane"] = lane
+                text = text[m.end():]
+                out.append('<p%s><span class="g-lane">%s</span>%s</p>' % (cls, html.escape(m.group(1)), inline(text))); continue
             out.append("<p%s>%s</p>" % (cls, inline(text)))
         elif kind == "quote":
-            counters["prompt"] += 1
-            out.append(code_block("Prompt %d, paste as it is" % counters["prompt"], b[1], prompt=True))
+            out.append(code_block("Prompt: paste as it is", b[1], prompt=True))
         elif kind == "code":
             out.append(code_block(b[1] or "command", b[2]))
         elif kind in ("ul", "ol"):
             stuck = kind == "ul" and out and out[-1].startswith("<p><strong>If stuck.</strong>")
-            items = []
+            items, lanes = [], 0
             for item in b[1]:
+                counters["lane"] = ""
                 inner = render_blocks(item, counters)
-                items.append("<li>%s</li>" % inner)
-            out.append("<%s%s>%s</%s>" % (kind, ' class="g-stuck"' if stuck else "", "".join(items), kind))
+                lane = counters["lane"]
+                lanes += bool(lane)
+                items.append('<li%s>%s</li>' % (' class="g-lane-%s"' % lane if lane else "", inner))
+            cls = ' class="g-stuck"' if stuck else (' class="g-tasks"' if kind == "ol" and lanes else "")
+            out.append("<%s%s>%s</%s>" % (kind, cls, "".join(items), kind))
         elif kind == "hr":
             pass
         elif kind == "h2":
@@ -262,7 +298,7 @@ def build(md_text, source_name, assets=ASSETS):
             intro.append(b)
         else:
             cur["blocks"].append(b)
-    counters = {"prompt": 0}
+    counters = {"lane": ""}
     parts, nav, steps = [], [], 0
     for s in sections:
         m = re.match(r"(\d+)\.\s+(.*)", s["title"])
@@ -270,17 +306,20 @@ def build(md_text, source_name, assets=ASSETS):
         if m:
             steps += 1
             sid = "step-%s" % m.group(1)
+            stitle, opt = m.group(2), ""
+            if stitle.lower().endswith("(optional)"):
+                stitle, opt = stitle[:-len("(optional)")].strip(), '<span class="g-opt">optional</span>'
             nav.append('<a href="#%s">%s</a>' % (sid, html.escape(m.group(1))))
             parts.append(
                 '<details class="g-step" id="%s"><summary class="g-head"><span class="g-num">%s</span>'
-                '<h2 class="g-title">%s</h2><span class="g-chev">&#9654;</span></summary><div class="g-body">%s'
+                '<h2 class="g-title">%s</h2>%s<span class="g-chev">&#9654;</span></summary><div class="g-body">%s'
                 '<label class="g-done"><input type="checkbox"><span>I am done with this (only you see this)</span></label>'
-                '</div></details>' % (sid, html.escape(m.group(1)), inline(m.group(2)), body))
+                '</div></details>' % (sid, html.escape(m.group(1)), inline(stitle), opt, body))
         else:
             parts.append('<section class="g-plain"><h2>%s</h2>%s</section>' % (inline(s["title"]), body))
     key = "rr-guide-" + re.sub(r"[^a-z0-9]+", "-", source_name.lower())
     return PAGE.format(
-        title=html.escape(title), assets=assets, badge="%d sections" % steps if steps else "",
+        title=html.escape(title), assets=assets, badge="%d steps" % steps if steps else "",
         intro=render_blocks(intro, counters), nav="Jump to: " + " · ".join(nav) if nav else "",
         sections="\n".join(parts), source=html.escape(source_name), key='"%s"' % key)
 

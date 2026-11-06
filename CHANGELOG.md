@@ -14,18 +14,22 @@ The version is also in `skills.lock` (`# version:`); the two are kept equal.
 - `examples/rheinrausch/project-export/`: the starting project as an fs-cli export (4.8.9, FirstSpirit 2026.11, `--permissionMode
   NONE`, property allow-list, no `.FirstSpirit/`), with a README on what it holds and how to import it. The licence file gets its row. Import
   checked the same day into a new project: counts, a channel source and the media uids read back equal.
-- `examples/rheinrausch/GUIDE-A.md`: the guided steps of the DevCon 2026 workshop as a self-paced guide (nine steps, the prompts
-  to paste, what to see after each, the if-stuck lists from the day), without the workshop plumbing: no unlock codes, timings
-  or facilitator; the start is the import of `project-export/`, the group, the project apps and `scripts/project-rights.py`;
-  the connect step uses the REST skill's shipped client (toolkit 0.8.2); the solution is opened only in the last step. Linked
-  from the README quick start and the example's `AGENTS.md`. Read-only dry run against the imported starting project the same
-  day: templates, page reference, media uids, Parse file flags, stylesheet imports and the content files checked; three claims
-  corrected. Not yet walked through with an assistant.
-- `examples/rheinrausch/WHEN-STUCK.md`: the if-stuck answers of the guide sorted by symptom (connection and rights, the two
-  terminals, media and stylesheets, templates and preview), with the three prompts that fix most of it.
-- `scripts/build-guide-html.py` and the `.html` twins of both files: one drop-down per section, a Copy button on every prompt
-  and command, the example's design system linked, a done checkbox per step in the browser's storage, `?open=all`. The
-  Markdown is the source; gate G6 fails when a twin is stale. Checked in a browser on the local file set.
+- `examples/rheinrausch/GUIDE-A.md`: the guided page of the DevCon 2026 workshop (its current twelve steps) as a self-paced
+  guide. Each step is a goal, a few numbered tasks marked Build, Design or By hand with the prompt to paste and a "See" line,
+  and a "Done when". Steps 9 (the rest of the page, the assistant decides), 10 (forms and snippets) and 12 (share your logs)
+  are optional. No workshop plumbing: the start is the import of `project-export/`, the group, the project apps and
+  `scripts/project-rights.py`; the connect step uses the REST skill's shipped client (toolkit 0.8.2); the solution is opened
+  only in step 11. Checked read-only against the imported starting project. Not yet walked through with an assistant.
+- `examples/rheinrausch/GUIDE-B.md`: the headless part of the workshop's second day (connect CaaS and the Navigation Service,
+  a basic PWA, the preview on it, the agent builds it out with editing). Needs a server with CaaS Connect; not run here. The
+  second day's pitch part is not included: its handout (section markup, stylesheet, texts) is not in this repository.
+- `examples/rheinrausch/WHEN-STUCK.md`: every "stuck" entry of both live pages, sorted by symptom (try this first, connection
+  file, the two terminals, media, templates and preview, logs, headless), with the prompts that fix most of it. The guides
+  carry no stuck lists of their own any more.
+- `scripts/build-guide-html.py` and the `.html` twins of the three files: one drop-down per step, tasks coloured by lane, a
+  Copy button on every prompt and command, an "optional" badge, a done checkbox per step in the browser's storage,
+  `?open=all`. The example's design system is linked, not copied. The Markdown is the source; gate G6 fails when a twin is
+  stale; unit tests cover the parser and the rendering. Checked in a browser from a local server.
 
 ## 0.2.0 — 2026-11-04
 
