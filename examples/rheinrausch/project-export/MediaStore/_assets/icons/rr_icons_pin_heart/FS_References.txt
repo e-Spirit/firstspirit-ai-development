@@ -1,0 +1,6 @@
+[self]
+uid=rr_icons_pin_heart
+gid=4b9cf445-15de-4afb-86cb-f53b95a865db
+uidType=MEDIASTORE_LEAF
+class=de.espirit.firstspirit.store.access.mediastore.MediaImpl
+

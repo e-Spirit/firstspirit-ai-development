@@ -1,0 +1,6 @@
+[self]
+uid=rr_ribbons_ribbon_stripe
+gid=722bfb44-8cf6-4c1f-826f-825f51a33bbc
+uidType=MEDIASTORE_LEAF
+class=de.espirit.firstspirit.store.access.mediastore.MediaImpl
+

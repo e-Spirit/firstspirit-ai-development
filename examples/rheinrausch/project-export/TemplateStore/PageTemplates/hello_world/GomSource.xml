@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CMS_MODULE>
+
+  <CMS_INPUT_TEXT name="pt_name" hFill="yes" singleLine="yes" useLanguages="no">
+    <LANGINFOS>
+      <LANGINFO lang="*" label="Name" description="Replaces the word World in the heading"/>
+    </LANGINFOS>
+  </CMS_INPUT_TEXT>
+
+</CMS_MODULE>

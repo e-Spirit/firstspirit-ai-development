@@ -1,0 +1,7 @@
+[self]
+uid=/delete_workflow_scripts
+gid=ef488fe9-64c8-4f76-ba93-efd2b002c8c5
+store=TEMPLATESTORE
+class=de.espirit.firstspirit.store.access.templatestore.ScriptFolderImpl
+root=de.espirit.firstspirit.store.access.templatestore.ScriptsImpl
+

@@ -1,0 +1,6 @@
+[self]
+uid=rr_logos_rheinrausch_horizontal_light
+gid=e8b98966-642c-4c58-a5b3-3c63a20aa301
+uidType=MEDIASTORE_LEAF
+class=de.espirit.firstspirit.store.access.mediastore.MediaImpl
+

@@ -1,0 +1,23 @@
+//!Beanshell
+
+import de.espirit.firstspirit.access.store.Store;
+import de.espirit.firstspirit.access.store.contentstore.ContentFolder;
+import de.espirit.firstspirit.access.store.contentstore.Content2;
+import de.espirit.firstspirit.access.store.globalstore.ProjectProperties;
+import de.espirit.firstspirit.access.store.StoreElementFolder;
+
+boolean isContentFolder(storeElement) {
+	return storeElement.getStore().getType() == Store.Type.CONTENTSTORE
+		&& storeElement instanceof ContentFolder;
+}
+
+boolean isProjectProperties(storeElement) {
+	return storeElement instanceof ProjectProperties;
+}
+
+boolean isDatasource(storeElement) {
+	return storeElement instanceof Content2;
+}
+
+storeElement = context.getElement();
+return storeElement != null && !isContentFolder(storeElement) && !isProjectProperties(storeElement) && !isDatasource(storeElement);

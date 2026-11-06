@@ -1,0 +1,6 @@
+[self]
+uid=rr_icons_kayak
+gid=4402c5d7-a44c-4d40-a6ce-46d15dce3de3
+uidType=MEDIASTORE_LEAF
+class=de.espirit.firstspirit.store.access.mediastore.MediaImpl
+

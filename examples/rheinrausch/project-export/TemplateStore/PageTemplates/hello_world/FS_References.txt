@@ -1,0 +1,6 @@
+[self]
+uid=hello_world
+gid=7f195f24-7c65-452c-a605-8174059f7cde
+uidType=TEMPLATESTORE
+class=de.espirit.firstspirit.store.access.templatestore.PageTemplateImpl
+

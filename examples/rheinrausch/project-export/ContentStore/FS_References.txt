@@ -1,0 +1,6 @@
+[self]
+uid=root
+gid=68140b9a-e22d-495a-b17d-5a6d037c249c
+uidType=CONTENTSTORE
+class=de.espirit.firstspirit.store.access.contentstore.ContentStoreRootImpl
+

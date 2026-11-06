@@ -1,0 +1,6 @@
+[self]
+uid=images
+gid=f9c484d1-16b2-4166-a73c-aa72d36b64ad
+uidType=MEDIASTORE_FOLDER
+class=de.espirit.firstspirit.store.access.mediastore.MediaFolderImpl
+

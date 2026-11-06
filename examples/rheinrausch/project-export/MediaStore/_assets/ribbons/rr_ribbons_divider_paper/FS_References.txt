@@ -1,0 +1,6 @@
+[self]
+uid=rr_ribbons_divider_paper
+gid=64022e96-3e58-469c-bb8c-bf61ddb7f606
+uidType=MEDIASTORE_LEAF
+class=de.espirit.firstspirit.store.access.mediastore.MediaImpl
+

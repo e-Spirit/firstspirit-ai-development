@@ -11,6 +11,8 @@ The version is also in `skills.lock` (`# version:`); the two are kept equal.
 - `AGENTS.md` rule 7 and rule 8 of the example: a solution project or export next to the brief is opened only when the person
   asks for the comparison in that session; the guide teaches by building.
 - README: the rights step in the quick start, the solution sentence, the table rows.
+- `examples/rheinrausch/project-export/`: the starting project as an fs-cli export (4.8.9, FirstSpirit 2026.11, `--permissionMode
+  NONE`, property allow-list, no `.FirstSpirit/`), with a README on what it holds and how to import it. The licence file gets its row.
 
 ## 0.2.0 — 2026-11-04
 

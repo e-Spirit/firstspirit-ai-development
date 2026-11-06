@@ -1,0 +1,7 @@
+[self]
+uid=/release_workflow_scripts
+gid=993f12ad-fb2a-43f4-8691-acd6e00ef156
+store=TEMPLATESTORE
+class=de.espirit.firstspirit.store.access.templatestore.ScriptFolderImpl
+root=de.espirit.firstspirit.store.access.templatestore.ScriptsImpl
+

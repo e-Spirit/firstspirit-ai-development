@@ -1,0 +1,7 @@
+[self]
+uid=/technical_templates
+gid=2e2ff389-e723-42d9-bff2-62d561a46f97
+store=TEMPLATESTORE
+class=de.espirit.firstspirit.store.access.templatestore.TemplateFolderImpl
+root=de.espirit.firstspirit.store.access.templatestore.PageTemplatesImpl
+

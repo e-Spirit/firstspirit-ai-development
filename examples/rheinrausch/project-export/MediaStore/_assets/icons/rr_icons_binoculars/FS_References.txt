@@ -1,0 +1,6 @@
+[self]
+uid=rr_icons_binoculars
+gid=416c6826-0575-4aba-bc1d-10741c6f5db3
+uidType=MEDIASTORE_LEAF
+class=de.espirit.firstspirit.store.access.mediastore.MediaImpl
+

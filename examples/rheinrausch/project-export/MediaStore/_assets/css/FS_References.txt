@@ -1,0 +1,6 @@
+[self]
+uid=css
+gid=e666a4ee-a256-4f57-9bef-dd449c077023
+uidType=MEDIASTORE_FOLDER
+class=de.espirit.firstspirit.store.access.mediastore.MediaFolderImpl
+

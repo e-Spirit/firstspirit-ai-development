@@ -1,0 +1,6 @@
+[self]
+uid=icons
+gid=08fc810b-3d2c-4493-80c5-f82d703f1a71
+uidType=MEDIASTORE_FOLDER
+class=de.espirit.firstspirit.store.access.mediastore.MediaFolderImpl
+

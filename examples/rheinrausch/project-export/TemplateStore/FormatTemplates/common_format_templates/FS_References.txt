@@ -1,0 +1,7 @@
+[self]
+uid=/common_format_templates
+gid=e382acc6-d21f-4cb2-adcd-82c5eda9c13d
+store=TEMPLATESTORE
+class=de.espirit.firstspirit.store.access.templatestore.FormatTemplateFolderImpl
+root=de.espirit.firstspirit.store.access.templatestore.FormatTemplatesImpl
+

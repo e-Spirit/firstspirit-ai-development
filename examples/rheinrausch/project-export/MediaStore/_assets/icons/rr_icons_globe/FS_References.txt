@@ -1,0 +1,6 @@
+[self]
+uid=rr_icons_globe
+gid=7865131c-5cf8-46ac-8189-fe50df316edf
+uidType=MEDIASTORE_LEAF
+class=de.espirit.firstspirit.store.access.mediastore.MediaImpl
+

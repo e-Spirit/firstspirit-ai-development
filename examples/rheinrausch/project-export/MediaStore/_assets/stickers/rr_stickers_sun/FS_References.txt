@@ -1,0 +1,6 @@
+[self]
+uid=rr_stickers_sun
+gid=3da57385-7580-49d9-a718-d90e8d86634c
+uidType=MEDIASTORE_LEAF
+class=de.espirit.firstspirit.store.access.mediastore.MediaImpl
+

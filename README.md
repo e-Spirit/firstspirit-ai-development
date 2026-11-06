@@ -35,8 +35,9 @@ the counterpart to the toolkit: the toolkit holds the knowledge (skills), this r
    scripts/check-connection.py
    ```
    Several projects or servers: one file each, anywhere, and `FS_CONNECTION_FILE` or the path argument selects it.
-3. If the project was imported from an export made without permissions (a workshop project, or an export of your own with
-   fs-cli's default), its groups have no rights on the stores, and the first write answers 403. Give the group that builds what it
+3. No project yet? Import the example's starting project, `examples/rheinrausch/project-export/` (its README says how).
+   A project imported from an export made without permissions (that one, a workshop project, or an export of your own with
+   fs-cli's default) has groups without rights on the stores, and the first write answers 403. Give the group that builds what it
    needs (editor rights on the content stores, full rights on the Template Store and the Global Store, the release workflow):
    ```bash
    scripts/project-rights.py plan --group "Developers" --admin-group "ProjectAdmins"
@@ -73,7 +74,7 @@ the counterpart to the toolkit: the toolkit holds the knowledge (skills), this r
 | `scripts/runlog.py` | A redacted running log of a session (steps, seconds, errors and who handled them), local and ignored by Git. You can hand it in as feedback |
 | `.claude/settings.json` | Permission rules for Claude Code: no reading of the connection file, no `git add -A`, no skipped hooks; helper scripts in `tmp/` may be written and run without asking (see [Safe mode and the scratch folder](#safe-mode-and-the-scratch-folder)). Only Claude Code enforces them; in the other assistants the same rules are text in `AGENTS.md`, and the pre-commit secret scan holds for all |
 | `scripts/gates.sh`, `scripts/secret-scan.py`, `.githooks/`, `.github/workflows/gates.yml` | A secret scan before every commit (`scripts/install-hooks.sh`, once per clone) and in CI, the unit tests, the skills check, shellcheck over the shell scripts when it is installed (CI installs it) |
-| `examples/rheinrausch/` | A worked example: a fictitious Cologne adventure company with a brief, a design system (look, content, markup fragments) and an empty `decisions/` folder you fill while you build. Everything in it is made up |
+| `examples/rheinrausch/` | A worked example: a fictitious Cologne adventure company with a brief, a design system (look, content, markup fragments), the starting project as an fs-cli export (`project-export/`, with its own README on importing it) and an empty `decisions/` folder you fill while you build. Everything in it is made up |
 | `LICENSE`, `CODE_OF_CONDUCT.md` | MIT, as in the toolkit; Contributor Covenant. The example is CC0 and its fonts keep their licences: `examples/rheinrausch/LICENSES.md` |
 | `CHANGELOG.md` | What each version holds; the version is also in `skills.lock` |
 | `.github/ISSUE_TEMPLATE/`, `.github/pull_request_template.md` | The issue forms (feedback, session report, question; skill problems go to the toolkit) and the checklist for a pull request |

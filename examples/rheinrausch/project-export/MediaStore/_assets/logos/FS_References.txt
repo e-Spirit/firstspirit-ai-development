@@ -1,0 +1,6 @@
+[self]
+uid=logos
+gid=9b0f65c2-02ab-4f3b-be95-c5d5b421a4bd
+uidType=MEDIASTORE_FOLDER
+class=de.espirit.firstspirit.store.access.mediastore.MediaFolderImpl
+

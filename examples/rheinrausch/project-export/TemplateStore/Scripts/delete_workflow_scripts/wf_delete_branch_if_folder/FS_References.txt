@@ -1,0 +1,6 @@
+[self]
+uid=wf_delete_branch_if_folder
+gid=1c8524f1-ce3e-4080-a99e-da2eb87ca1c5
+uidType=TEMPLATESTORE
+class=de.espirit.firstspirit.store.access.templatestore.ScriptImpl
+

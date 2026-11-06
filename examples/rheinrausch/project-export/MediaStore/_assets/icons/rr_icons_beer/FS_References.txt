@@ -1,0 +1,6 @@
+[self]
+uid=rr_icons_beer
+gid=4da734e9-8401-499c-9861-8712c9427e4f
+uidType=MEDIASTORE_LEAF
+class=de.espirit.firstspirit.store.access.mediastore.MediaImpl
+

@@ -1,0 +1,12 @@
+[self]
+uid=hello_world
+gid=c07d32f6-e647-4d48-b984-19a8dd4f201a
+uidType=PAGESTORE
+class=de.espirit.firstspirit.store.access.pagestore.PageImpl
+
+[requiredProjectId]
+uid=hello_world
+gid=7f195f24-7c65-452c-a605-8174059f7cde
+uidType=TEMPLATESTORE
+class=de.espirit.firstspirit.store.access.templatestore.PageTemplateImpl
+

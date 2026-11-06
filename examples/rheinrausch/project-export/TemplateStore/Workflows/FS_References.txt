@@ -1,0 +1,6 @@
+[self]
+uid=Workflows
+gid=11277ba5-1e4f-4853-9555-e24441a24d7f
+store=TEMPLATESTORE
+class=de.espirit.firstspirit.store.access.templatestore.WorkflowsImpl
+

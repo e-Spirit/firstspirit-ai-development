@@ -1,0 +1,12 @@
+[self]
+uid=hello_world
+gid=135d11ee-49fb-4114-b226-74134ee6c8ec
+uidType=SITESTORE_LEAF
+class=de.espirit.firstspirit.store.access.sitestore.PageRefImpl
+
+[requiredId]
+uid=hello_world
+gid=c07d32f6-e647-4d48-b984-19a8dd4f201a
+uidType=PAGESTORE
+class=de.espirit.firstspirit.store.access.pagestore.PageImpl
+

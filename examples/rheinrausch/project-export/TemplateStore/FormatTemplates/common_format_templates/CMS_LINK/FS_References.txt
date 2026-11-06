@@ -1,0 +1,6 @@
+[self]
+uid=CMS_LINK
+gid=d9e035bc-5021-46a2-820e-df60793bf61e
+uidType=TEMPLATESTORE_FORMATTEMPLATE
+class=de.espirit.firstspirit.store.access.templatestore.FormatTemplateImpl
+

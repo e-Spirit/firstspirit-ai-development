@@ -1,0 +1,6 @@
+[self]
+uid=rr_css_extras
+gid=1fd87e70-65b7-4acb-820f-eed323fe6999
+uidType=MEDIASTORE_LEAF
+class=de.espirit.firstspirit.store.access.mediastore.MediaImpl
+

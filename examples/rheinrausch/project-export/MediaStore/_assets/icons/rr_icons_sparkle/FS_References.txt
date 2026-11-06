@@ -1,0 +1,6 @@
+[self]
+uid=rr_icons_sparkle
+gid=efa11fe2-83a5-4962-89c6-a1b3ad55dea5
+uidType=MEDIASTORE_LEAF
+class=de.espirit.firstspirit.store.access.mediastore.MediaImpl
+

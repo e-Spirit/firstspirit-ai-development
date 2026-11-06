@@ -1,0 +1,6 @@
+[self]
+uid=wf_release_show_not_released
+gid=e722faa5-81ab-463a-8c6a-399692562846
+uidType=TEMPLATESTORE
+class=de.espirit.firstspirit.store.access.templatestore.ScriptImpl
+

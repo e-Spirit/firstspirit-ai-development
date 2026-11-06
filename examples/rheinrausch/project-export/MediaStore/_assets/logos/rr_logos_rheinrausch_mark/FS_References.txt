@@ -1,0 +1,6 @@
+[self]
+uid=rr_logos_rheinrausch_mark
+gid=77c1e80f-5a16-4798-9477-39ab349189ef
+uidType=MEDIASTORE_LEAF
+class=de.espirit.firstspirit.store.access.mediastore.MediaImpl
+

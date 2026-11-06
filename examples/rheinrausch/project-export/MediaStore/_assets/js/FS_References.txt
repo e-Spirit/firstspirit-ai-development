@@ -1,0 +1,6 @@
+[self]
+uid=js
+gid=c76dfefc-a400-4fa3-9309-709e5e21be08
+uidType=MEDIASTORE_FOLDER
+class=de.espirit.firstspirit.store.access.mediastore.MediaFolderImpl
+

@@ -1,0 +1,6 @@
+[self]
+uid=fonts
+gid=f219e05c-8e2b-4ca3-828a-fe0220d0d889
+uidType=MEDIASTORE_FOLDER
+class=de.espirit.firstspirit.store.access.mediastore.MediaFolderImpl
+

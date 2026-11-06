@@ -1,0 +1,6 @@
+[self]
+uid=rr_logos_rheinrausch_app_icon
+gid=a4c82104-ef15-44e5-b598-c301ab527c84
+uidType=MEDIASTORE_LEAF
+class=de.espirit.firstspirit.store.access.mediastore.MediaImpl
+

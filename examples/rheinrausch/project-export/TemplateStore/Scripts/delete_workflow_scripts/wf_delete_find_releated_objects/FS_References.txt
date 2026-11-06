@@ -1,0 +1,6 @@
+[self]
+uid=wf_delete_find_releated_objects
+gid=251a4919-c142-4d04-81c4-8840e7c7a9ea
+uidType=TEMPLATESTORE
+class=de.espirit.firstspirit.store.access.templatestore.ScriptImpl
+

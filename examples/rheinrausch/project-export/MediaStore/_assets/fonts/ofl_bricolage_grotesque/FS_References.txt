@@ -1,0 +1,6 @@
+[self]
+uid=ofl_bricolage_grotesque
+gid=2a374282-9bbc-4cfd-b645-c5903fb23397
+uidType=MEDIASTORE_LEAF
+class=de.espirit.firstspirit.store.access.mediastore.MediaImpl
+

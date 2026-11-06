@@ -1,0 +1,6 @@
+[self]
+uid=rr_fonts_bricolage_grotesque_latin
+gid=b392202b-a51d-4bd4-b531-8b96dcf35f4c
+uidType=MEDIASTORE_LEAF
+class=de.espirit.firstspirit.store.access.mediastore.MediaImpl
+

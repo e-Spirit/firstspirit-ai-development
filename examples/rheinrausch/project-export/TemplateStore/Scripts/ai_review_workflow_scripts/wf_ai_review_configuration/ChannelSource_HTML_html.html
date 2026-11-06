@@ -1,0 +1,29 @@
+// AI Review Configuration                                                                                                                                                                    
+// Place this script in a workflow activity that runs before the AI review executables.                                                                                                       
+// All settings are optional - if omitted, sensible defaults are used.                                                                                                                        
+// Uncomment and adjust only the values you want to override. 
+
+import de.espirit.firstspirit.access.store.templatestore.WorkflowScriptContext;
+
+if (context instanceof WorkflowScriptContext) {
+    wfContext = (WorkflowScriptContext) context;
+    session = wfContext.getSession();
+
+    // Prompt operation name (default: "content_review")
+    // session.put("prompt_operation_name", "content_review");
+
+    // Minimum quality score: "Excellent", "Good", "Fair", "Poor", "Critical" (default: "Excellent")
+    // session.put("min_quality_score", "Excellent");
+
+    // Transition names for WfAiReviewExecutable (both default to: "trigger_review_ok", change if you want to branch the workflow in case of a failed review)
+    // session.put("review_ok", "trigger_review_ok");
+    // session.put("review_not_ok", "trigger_review_not_ok");
+
+    // Transition names for WfShowAiReviewResultsExecutable (defaults: "trigger_results_proceed", "trigger_results_decline")
+    // session.put("results_proceed", "trigger_results_proceed");
+    // session.put("results_decline", "trigger_results_decline");
+    // session.put("ai_not_available", "trigger_ai_not_available");
+    
+    transitions = context.getTransitions();
+    if (transitions.length > 0) context.doTransition(transitions[0]);
+}

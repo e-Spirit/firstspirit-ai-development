@@ -1,0 +1,6 @@
+[self]
+uid=rr_icons_menu
+gid=a23c9ea3-96ac-407c-a645-adc9eabf3652
+uidType=MEDIASTORE_LEAF
+class=de.espirit.firstspirit.store.access.mediastore.MediaImpl
+

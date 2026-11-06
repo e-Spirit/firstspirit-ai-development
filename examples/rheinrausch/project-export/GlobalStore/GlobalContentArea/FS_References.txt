@@ -1,0 +1,6 @@
+[self]
+uid=GlobalContentArea
+gid=7dc7990a-7aea-4f24-84e7-c37392ca57e4
+store=GLOBALSTORE
+class=de.espirit.firstspirit.store.access.globalstore.GlobalContentAreaImpl
+

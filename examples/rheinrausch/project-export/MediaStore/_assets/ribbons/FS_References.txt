@@ -1,0 +1,6 @@
+[self]
+uid=ribbons
+gid=ab2ffae5-1438-454f-8760-b97305ba923d
+uidType=MEDIASTORE_FOLDER
+class=de.espirit.firstspirit.store.access.mediastore.MediaFolderImpl
+

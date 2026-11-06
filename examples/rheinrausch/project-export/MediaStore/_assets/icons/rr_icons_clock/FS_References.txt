@@ -1,0 +1,6 @@
+[self]
+uid=rr_icons_clock
+gid=c92bb752-e282-4055-be40-b19e66ca4673
+uidType=MEDIASTORE_LEAF
+class=de.espirit.firstspirit.store.access.mediastore.MediaImpl
+

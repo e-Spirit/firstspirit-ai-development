@@ -1,0 +1,6 @@
+[self]
+uid=rr_ribbons_divider_night
+gid=70ecb2d6-5ba1-4267-af93-2ba8b5b31bb2
+uidType=MEDIASTORE_LEAF
+class=de.espirit.firstspirit.store.access.mediastore.MediaImpl
+

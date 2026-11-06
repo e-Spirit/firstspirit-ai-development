@@ -1,0 +1,6 @@
+[self]
+uid=rr_icons_chevron
+gid=9e9d3e49-6c0b-4da0-ab3c-315f450fbaa4
+uidType=MEDIASTORE_LEAF
+class=de.espirit.firstspirit.store.access.mediastore.MediaImpl
+

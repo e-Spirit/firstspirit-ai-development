@@ -1,0 +1,6 @@
+[self]
+uid=wf_ai_review_configuration
+gid=723338e9-a41f-466c-bfe3-4933dfdbfca3
+uidType=TEMPLATESTORE
+class=de.espirit.firstspirit.store.access.templatestore.ScriptImpl
+

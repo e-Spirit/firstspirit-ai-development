@@ -1,0 +1,6 @@
+[self]
+uid=ofl_dm_sans
+gid=a8634b65-95db-4908-a547-845534643232
+uidType=MEDIASTORE_LEAF
+class=de.espirit.firstspirit.store.access.mediastore.MediaImpl
+

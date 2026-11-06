@@ -1,0 +1,6 @@
+[self]
+uid=rr_icons_search
+gid=15f1847b-0f05-4abe-8b83-de8f983f0c50
+uidType=MEDIASTORE_LEAF
+class=de.espirit.firstspirit.store.access.mediastore.MediaImpl
+

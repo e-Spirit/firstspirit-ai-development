@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WORKFLOW contextfree="1" description="Freigabe vor Version 3.0" id="-2553880045732478674" name="assign_task" webedit="1" workflowid="-3576044811440194105">
+	<LANG displayname="Assign task" language="EN"/>
+	<LANG displayname="Aufgabe zuweisen" language="DE"/>
+</WORKFLOW>

@@ -1,0 +1,8 @@
+# mimeType        name
+text/xml          Project/ConversionTables.xml
+text/xml          Project/EditorialLanguages.xml
+text/xml          Project/Languages.xml
+text/xml          Project/PresentationChannels.xml
+text/xml          Project/Project.xml
+text/xml          Project/Resolutions.xml
+text/xml          Project/TemplateSets.xml

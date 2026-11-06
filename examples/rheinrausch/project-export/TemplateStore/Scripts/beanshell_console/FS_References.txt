@@ -1,0 +1,6 @@
+[self]
+uid=beanshell_console
+gid=8354c2f1-b0fa-4432-807e-24468cb48124
+uidType=TEMPLATESTORE
+class=de.espirit.firstspirit.store.access.templatestore.ScriptImpl
+

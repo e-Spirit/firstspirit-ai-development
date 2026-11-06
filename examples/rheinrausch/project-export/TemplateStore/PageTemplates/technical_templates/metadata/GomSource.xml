@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CMS_MODULE>
+
+  <CMS_GROUP tabs="top">
+
+    <CMS_GROUP name="ai">
+      <LANGINFOS>
+        <LANGINFO lang="*" label="FirstSpirit AI"/>
+      </LANGINFOS>
+
+      <CMS_GROUP name="aiContext">
+        <LANGINFOS>
+          <LANGINFO lang="*" label="Context"/>
+        </LANGINFOS>
+
+        <CMS_INPUT_TEXTAREA name="fsai_goal">
+          <LANGINFOS>
+            <LANGINFO lang="*" label="Goal"/>
+          </LANGINFOS>
+        </CMS_INPUT_TEXTAREA>
+
+      </CMS_GROUP>
+
+      <CMS_GROUP name="aiImage">
+        <LANGINFOS>
+          <LANGINFO lang="*" label="Image Rekognition"/>
+        </LANGINFOS>
+
+        <CMS_INPUT_TEXTAREA name="fsai_focusPreference">
+          <LANGINFOS>
+            <LANGINFO lang="*" label="Focus Preferences"/>
+          </LANGINFOS>
+        </CMS_INPUT_TEXTAREA>
+
+        <CMS_INPUT_TEXTAREA name="fsai_facesPayload">
+          <LANGINFOS>
+            <LANGINFO lang="*" label="Faces Payload"/>
+          </LANGINFOS>
+        </CMS_INPUT_TEXTAREA>
+
+        <CMS_INPUT_TEXTAREA name="fsai_objectsPayload">
+          <LANGINFOS>
+            <LANGINFO lang="*" label="Objects Payload"/>
+          </LANGINFOS>
+        </CMS_INPUT_TEXTAREA>
+
+        <CMS_INPUT_TEXTAREA name="fsai_textPayload">
+          <LANGINFOS>
+            <LANGINFO lang="*" label="Text Payload"/>
+          </LANGINFOS>
+        </CMS_INPUT_TEXTAREA>
+
+        <CMS_INPUT_TEXTAREA name="fsai_tags">
+          <LANGINFOS>
+            <LANGINFO lang="*" label="Tags"/>
+          </LANGINFOS>
+        </CMS_INPUT_TEXTAREA>
+
+        <CMS_INPUT_TEXTAREA name="fsai_altText">
+          <LANGINFOS>
+            <LANGINFO lang="*" label="Alternative Text (AI)"/>
+          </LANGINFOS>
+        </CMS_INPUT_TEXTAREA>
+
+      </CMS_GROUP>
+
+    </CMS_GROUP>
+
+  </CMS_GROUP>
+
+</CMS_MODULE>

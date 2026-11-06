@@ -1,0 +1,6 @@
+[self]
+uid=ul
+gid=cf2a0b50-b373-4a71-87cd-f73fb2ad650d
+uidType=TEMPLATESTORE_FORMATTEMPLATE
+class=de.espirit.firstspirit.store.access.templatestore.FormatTemplateImpl
+

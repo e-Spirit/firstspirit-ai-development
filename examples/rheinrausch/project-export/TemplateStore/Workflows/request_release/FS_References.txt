@@ -1,0 +1,6 @@
+[self]
+uid=request_release
+gid=ac069a95-f3cc-4901-aa10-b3f52775b6f4
+uidType=TEMPLATESTORE
+class=de.espirit.firstspirit.store.access.templatestore.WorkflowImpl
+

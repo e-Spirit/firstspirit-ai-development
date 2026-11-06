@@ -1,0 +1,6 @@
+[self]
+uid=rr_fonts_dm_sans_latin
+gid=28ee340a-b0ec-47d6-85d6-36ee525ca58f
+uidType=MEDIASTORE_LEAF
+class=de.espirit.firstspirit.store.access.mediastore.MediaImpl
+

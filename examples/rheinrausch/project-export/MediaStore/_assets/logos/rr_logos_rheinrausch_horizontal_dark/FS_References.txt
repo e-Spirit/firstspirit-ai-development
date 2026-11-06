@@ -1,0 +1,6 @@
+[self]
+uid=rr_logos_rheinrausch_horizontal_dark
+gid=158dbbcf-16fb-4bbf-b6a8-ddff0e95ea16
+uidType=MEDIASTORE_LEAF
+class=de.espirit.firstspirit.store.access.mediastore.MediaImpl
+

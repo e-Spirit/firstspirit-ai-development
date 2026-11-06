@@ -1,0 +1,6 @@
+[self]
+uid=UserProperties
+gid=97763c0c-7f76-4f08-829e-4560673dd914
+store=GLOBALSTORE
+class=de.espirit.firstspirit.store.access.globalstore.UserPropertiesImpl
+

@@ -1,0 +1,6 @@
+[self]
+uid=assign_task
+gid=2aab279a-3af5-46a2-aa20-87a3b50cd378
+uidType=TEMPLATESTORE
+class=de.espirit.firstspirit.store.access.templatestore.WorkflowImpl
+

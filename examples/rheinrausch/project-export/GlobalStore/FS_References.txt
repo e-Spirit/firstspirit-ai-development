@@ -1,0 +1,6 @@
+[self]
+uid=root
+gid=ea681f4a-263c-4ef7-93a2-a8c4393c99aa
+uidType=GLOBALSTORE
+class=de.espirit.firstspirit.store.access.globalstore.GlobalStoreRootImpl
+

@@ -1,0 +1,6 @@
+[self]
+uid=rr_stickers_splash
+gid=b7bcceb8-34d7-431a-aff9-de96f83d7bd5
+uidType=MEDIASTORE_LEAF
+class=de.espirit.firstspirit.store.access.mediastore.MediaImpl
+

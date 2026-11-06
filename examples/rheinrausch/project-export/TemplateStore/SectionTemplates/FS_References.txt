@@ -1,0 +1,6 @@
+[self]
+uid=SectionTemplates
+gid=ed4a011b-f022-46c4-94ed-d85a7f420655
+store=TEMPLATESTORE
+class=de.espirit.firstspirit.store.access.templatestore.SectionTemplatesImpl
+

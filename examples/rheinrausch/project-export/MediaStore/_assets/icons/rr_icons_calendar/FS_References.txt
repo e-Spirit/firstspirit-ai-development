@@ -1,0 +1,6 @@
+[self]
+uid=rr_icons_calendar
+gid=cc05328a-a2b4-445b-8ca5-6d67eb52251a
+uidType=MEDIASTORE_LEAF
+class=de.espirit.firstspirit.store.access.mediastore.MediaImpl
+

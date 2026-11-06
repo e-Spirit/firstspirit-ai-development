@@ -1,0 +1,6 @@
+[self]
+uid=Scripts
+gid=8a36943b-cf05-45a3-968c-ea1e35852bda
+store=TEMPLATESTORE
+class=de.espirit.firstspirit.store.access.templatestore.ScriptsImpl
+

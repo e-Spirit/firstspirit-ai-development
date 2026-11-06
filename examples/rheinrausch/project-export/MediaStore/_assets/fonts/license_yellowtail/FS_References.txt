@@ -1,0 +1,6 @@
+[self]
+uid=license_yellowtail
+gid=d253dc0c-aafa-4fab-98ba-1e2b86e34f8f
+uidType=MEDIASTORE_LEAF
+class=de.espirit.firstspirit.store.access.mediastore.MediaImpl
+

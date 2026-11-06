@@ -1,0 +1,6 @@
+[self]
+uid=root
+gid=0c1bf70a-40f2-4a83-a67a-e0d19e2f88a7
+uidType=SITESTORE_FOLDER
+class=de.espirit.firstspirit.store.access.sitestore.SiteStoreRootImpl
+

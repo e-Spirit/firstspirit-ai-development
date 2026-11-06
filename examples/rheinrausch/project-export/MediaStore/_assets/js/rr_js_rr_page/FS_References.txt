@@ -1,0 +1,6 @@
+[self]
+uid=rr_js_rr_page
+gid=2c0f749e-455a-4ce4-9b7e-0b8db76bad5a
+uidType=MEDIASTORE_LEAF
+class=de.espirit.firstspirit.store.access.mediastore.MediaImpl
+

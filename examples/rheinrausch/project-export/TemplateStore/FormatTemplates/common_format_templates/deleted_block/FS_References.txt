@@ -1,0 +1,6 @@
+[self]
+uid=deleted_block
+gid=d6e1e82f-08a8-4f64-bccf-7d741d9368b3
+uidType=TEMPLATESTORE_FORMATTEMPLATE
+class=de.espirit.firstspirit.store.access.templatestore.FormatTemplateImpl
+

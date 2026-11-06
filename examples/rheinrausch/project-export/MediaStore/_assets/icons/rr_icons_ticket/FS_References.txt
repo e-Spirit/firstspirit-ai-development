@@ -1,0 +1,6 @@
+[self]
+uid=rr_icons_ticket
+gid=11adc91f-3833-411c-bafe-d47e6cb37c54
+uidType=MEDIASTORE_LEAF
+class=de.espirit.firstspirit.store.access.mediastore.MediaImpl
+

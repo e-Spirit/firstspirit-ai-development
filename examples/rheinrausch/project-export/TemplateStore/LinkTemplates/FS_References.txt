@@ -1,0 +1,6 @@
+[self]
+uid=LinkTemplates
+gid=bd0049ca-4d74-49b9-abbe-53c3733ba84d
+store=TEMPLATESTORE
+class=de.espirit.firstspirit.store.access.templatestore.LinkTemplatesImpl
+

@@ -1,0 +1,6 @@
+[self]
+uid=rr_logos_rheinrausch_mark_on_dark
+gid=d185b4a8-c8c8-4b9c-8d43-88938011d066
+uidType=MEDIASTORE_LEAF
+class=de.espirit.firstspirit.store.access.mediastore.MediaImpl
+

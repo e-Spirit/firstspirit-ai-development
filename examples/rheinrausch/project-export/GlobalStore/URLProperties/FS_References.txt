@@ -1,0 +1,6 @@
+[self]
+uid=URLProperties
+gid=15391fb2-94c0-43ae-b5c1-13f047dc9d43
+store=GLOBALSTORE
+class=de.espirit.firstspirit.store.access.globalstore.URLPropertiesImpl
+

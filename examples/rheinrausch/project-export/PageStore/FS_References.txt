@@ -1,0 +1,6 @@
+[self]
+uid=root
+gid=503cd60a-5c06-44ff-ad7d-6e18071c5c1d
+uidType=PAGESTORE
+class=de.espirit.firstspirit.store.access.pagestore.PageStoreRootImpl
+

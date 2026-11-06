@@ -1,0 +1,6 @@
+[self]
+uid=metadata
+gid=4c5cfde0-7144-4317-bc9a-1359829dbe64
+uidType=TEMPLATESTORE
+class=de.espirit.firstspirit.store.access.templatestore.PageTemplateImpl
+

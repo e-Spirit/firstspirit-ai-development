@@ -1,0 +1,6 @@
+[self]
+uid=root
+gid=3155f60a-8564-43e2-bcd3-c3e27ff75a67
+uidType=TEMPLATESTORE
+class=de.espirit.firstspirit.store.access.templatestore.TemplateStoreRootImpl
+

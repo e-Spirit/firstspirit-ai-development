@@ -1,0 +1,6 @@
+[self]
+uid=rr_css_fonts
+gid=fe56b150-16f9-4020-bb92-2af853a97692
+uidType=MEDIASTORE_LEAF
+class=de.espirit.firstspirit.store.access.mediastore.MediaImpl
+

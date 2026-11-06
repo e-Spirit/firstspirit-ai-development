@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hello World</title>
+<style>
+  body { font: 18px/1.5 system-ui, sans-serif; max-width: 40rem; margin: 3rem auto; padding: 0 1rem; color: #1a1a1a; }
+  h1 { font-size: 2.2rem; margin-bottom: .25rem; }
+  #name { color: #7a2bd9; }
+  pre { position: relative; background: #f4f1fa; border-radius: 12px; padding: 1rem; white-space: pre-wrap; font: 15px/1.5 ui-monospace, monospace; }
+  button { position: absolute; top: .5rem; right: .5rem; font: inherit; font-size: 13px; padding: .3rem .8rem; border-radius: 999px; border: 1px solid #c9b8e8; background: #fff; cursor: pointer; }
+</style>
+</head>
+<body>
+  <h1>Hello <span id="name">$CMS_VALUE(pt_name)$</span></h1>
+  <p>If your name is shown above, your assistant is connected to your project.</p>
+
+  <h2>First prompt</h2>
+  <pre id="prompt">Use the FirstSpirit REST API skill. My connection is in the environment variables
+FS_REST_BASE_URL, FS_PROJECT_ID, FS_USERNAME and FS_PASSWORD. Never print the password.
+Read only: tell me the name of this project and which page templates and section templates exist in it. Change nothing.<button type="button" onclick="navigator.clipboard.writeText(document.getElementById('prompt').firstChild.textContent.trim()).then(()=>this.textContent='Copied')">Copy</button></pre>
+</body>
+</html>

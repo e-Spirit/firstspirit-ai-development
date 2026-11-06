@@ -1,0 +1,6 @@
+[self]
+uid=wf_delete_showactiondialog_w_autotransition
+gid=27396821-35e1-4d81-a157-b543399a3bb5
+uidType=TEMPLATESTORE
+class=de.espirit.firstspirit.store.access.templatestore.ScriptImpl
+

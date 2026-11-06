@@ -1,0 +1,7 @@
+[self]
+uid=/ai_review_workflow_scripts
+gid=61408c9d-5295-4985-b6ae-b75e743da163
+store=TEMPLATESTORE
+class=de.espirit.firstspirit.store.access.templatestore.ScriptFolderImpl
+root=de.espirit.firstspirit.store.access.templatestore.ScriptsImpl
+

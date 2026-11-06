@@ -1,0 +1,6 @@
+[self]
+uid=project_settings
+gid=6e5f7af5-8945-4c3e-ac76-a9b80dfc438b
+uidType=TEMPLATESTORE
+class=de.espirit.firstspirit.store.access.templatestore.PageTemplateImpl
+

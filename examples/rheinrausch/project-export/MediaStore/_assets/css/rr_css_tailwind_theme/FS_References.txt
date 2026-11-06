@@ -1,0 +1,6 @@
+[self]
+uid=rr_css_tailwind_theme
+gid=efa97e30-61b9-43d8-be6f-535b17b62d18
+uidType=MEDIASTORE_LEAF
+class=de.espirit.firstspirit.store.access.mediastore.MediaImpl
+

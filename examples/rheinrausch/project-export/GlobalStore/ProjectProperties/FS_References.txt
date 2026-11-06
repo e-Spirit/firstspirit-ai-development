@@ -1,0 +1,12 @@
+[self]
+uid=/ProjectProperties
+gid=0aa6d21e-f668-48df-a7c2-c4348e2092d8
+store=GLOBALSTORE
+class=de.espirit.firstspirit.store.access.globalstore.ProjectPropertiesImpl
+
+[requiredProjectId]
+uid=project_settings
+gid=6e5f7af5-8945-4c3e-ac76-a9b80dfc438b
+uidType=TEMPLATESTORE
+class=de.espirit.firstspirit.store.access.templatestore.PageTemplateImpl
+

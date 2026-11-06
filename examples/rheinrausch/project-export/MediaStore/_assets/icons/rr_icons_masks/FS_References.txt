@@ -1,0 +1,6 @@
+[self]
+uid=rr_icons_masks
+gid=0458c823-6b07-4692-8dd2-cad8a3e9c7ed
+uidType=MEDIASTORE_LEAF
+class=de.espirit.firstspirit.store.access.mediastore.MediaImpl
+

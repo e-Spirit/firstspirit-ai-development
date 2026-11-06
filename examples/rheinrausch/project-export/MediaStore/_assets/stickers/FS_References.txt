@@ -1,0 +1,6 @@
+[self]
+uid=stickers
+gid=21c5defa-22a0-4dc4-af8c-f4f107237b42
+uidType=MEDIASTORE_FOLDER
+class=de.espirit.firstspirit.store.access.mediastore.MediaFolderImpl
+

@@ -1,0 +1,6 @@
+[self]
+uid=Schemes
+gid=e41b7641-f043-47b8-b4ed-59e09e60c1de
+store=TEMPLATESTORE
+class=de.espirit.firstspirit.store.access.templatestore.SchemesImpl
+

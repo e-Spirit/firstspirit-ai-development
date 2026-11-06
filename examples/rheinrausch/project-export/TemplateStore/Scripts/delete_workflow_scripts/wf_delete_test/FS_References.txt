@@ -1,0 +1,6 @@
+[self]
+uid=wf_delete_test
+gid=2815d9b5-e972-40d8-b864-2fccbe64258f
+uidType=TEMPLATESTORE
+class=de.espirit.firstspirit.store.access.templatestore.ScriptImpl
+

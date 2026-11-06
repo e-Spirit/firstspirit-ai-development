@@ -1,0 +1,6 @@
+[self]
+uid=rr_icons_bike
+gid=3fc8d7e4-d5f7-4639-8b2b-2459ddb3ec1c
+uidType=MEDIASTORE_LEAF
+class=de.espirit.firstspirit.store.access.mediastore.MediaImpl
+

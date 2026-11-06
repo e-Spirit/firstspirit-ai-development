@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WORKFLOW contextfree="0" description="eine Freigabe anfordern" id="6572275962037177896" name="request_release" webedit="1" workflowid="-4964062164147746197">
+	<LANG displayname="Freigabe anfordern" language="DE"/>
+	<LANG displayname="Request release" language="EN"/>
+</WORKFLOW>

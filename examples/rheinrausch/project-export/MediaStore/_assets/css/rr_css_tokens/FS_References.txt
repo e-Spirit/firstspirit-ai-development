@@ -1,0 +1,6 @@
+[self]
+uid=rr_css_tokens
+gid=755094e2-e214-46b5-9097-9faf3e228539
+uidType=MEDIASTORE_LEAF
+class=de.espirit.firstspirit.store.access.mediastore.MediaImpl
+
