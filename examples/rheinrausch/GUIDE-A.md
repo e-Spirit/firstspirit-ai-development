@@ -85,8 +85,8 @@ Then the read-only test:
 > Make one read-only request to my project and tell me: the project name, the HTTP status, and which page templates and
 > section templates exist. Change nothing.
 
-**You should see** your project's name, a 200, the page templates (`hello_world` among them) and no section templates yet. The
-name must be your project's. A name you do not expect means the wrong project id in the connection file: fix it, test again.
+**You should see** your project's name, a 200, three page templates (`hello_world`, `project_settings`, `metadata`) and no
+section templates yet. The name must be your project's. A name you do not expect means the wrong project id in the connection file: fix it, test again.
 
 If it works, two more prompts:
 
@@ -172,11 +172,13 @@ Read the table, answer in one line. Back in the build terminal, once the upload 
 > me. Then list the replacements as "old -> new" and the stylesheets I have to switch to "Parse file" in the client, because
 > REST cannot. Touch no other file.
 
-One thing by hand, REST cannot: in SiteArchitect, switch on **Parse file** on each stylesheet the assistant names (a property of
-the medium). Without it the `$CMS_REF$` references stay text and the page comes out unstyled.
+The stylesheets of the starting project already have **Parse file** switched on (the export kept the flag), so the rewrite is
+all it takes. In a project of your own, switch it on by hand in SiteArchitect on each stylesheet the assistant names (a property
+of the medium): REST cannot, and without it the `$CMS_REF$` references stay text and the page comes out unstyled.
 
-**You should see** six PICTURE media with the file names as uids; a list of replacements (fonts, ribbons, icons and one import),
-each stylesheet still a CSS file; `decisions/home.md` with your answers.
+**You should see** six PICTURE media, named after the files; a list of replacements (three fonts in `fonts.css`, ribbons and
+icons in `components.css`, the one `@import` in `tokens.css`; `extras.css` and `tailwind-theme.css` need nothing), each
+stylesheet still a CSS file; `decisions/home.md` with your answers.
 
 **If stuck.**
 - A prompt ended with an error: copy the error text (never the password) into the same session with one line, "This failed.
@@ -189,7 +191,7 @@ each stylesheet still a CSS file; `decisions/home.md` with your answers.
 - A stylesheet is no longer a CSS file after the rewrite: ask the assistant to restore it as the prompt says; if that fails,
   add the original from the repository by drag and drop and repeat the prompt for that one file.
 - The assistant also rewrote `extras.css` or the JavaScript: those files have no relative paths. Ask it to undo.
-- The preview shows plain text, no fonts or colours: a stylesheet is not set to Parse file or still has relative paths.
+- The preview shows plain text, no fonts or colours: a stylesheet still has relative paths, or (own project) Parse file is off.
 
 ---
 
@@ -308,11 +310,11 @@ Build terminal:
 Design terminal:
 
 > Read decisions/scope.md, the fragments experience-card and filters-and-grid, design-system/content/experiences.json, the
-> filter texts in site.json and what the page script in design-system/js/ reads from a card and from the filter chips. Write
-> decisions/card.md and decisions/grid.md, each at most 12 lines, with a field table (name with st_ prefix, editor type,
-> mandatory, source key). The card's colour and icon come from one choice, the line (rides, river, nights, kolsch, quest,
-> business), because the CSS class rr-line--<line> fixes both, and the script derives the filter tags from the line; so the
-> card has no icon, colour or tag fields. The grid holds its cards as a list; say which template the list allows. Ask me at
+> filter chips under "find" in site.json and what the page script in design-system/js/ reads from a card and from the chips.
+> Write decisions/card.md and decisions/grid.md, each at most 12 lines, with a field table (name with st_ prefix, editor type,
+> mandatory, source key). The card's colour and icon come from one choice, the line (the "id" of an experience: rides, river,
+> nights, kolsch, quest, business), because the CSS class rr-line--<line> fixes both, and the script maps the line to the
+> filter tags; so the card has no icon, colour or tag fields. The grid holds its cards as a list; say which template the list allows. Ask me at
 > most three questions about card and grid together, with lettered options and your recommendation first. Stop and wait; then
 > update both files. If an answer contradicts another decision file, update that too and tell me which.
 

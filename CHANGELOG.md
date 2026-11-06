@@ -18,7 +18,9 @@ The version is also in `skills.lock` (`# version:`); the two are kept equal.
   to paste, what to see after each, the if-stuck lists from the day), without the workshop plumbing: no unlock codes, timings
   or facilitator; the start is the import of `project-export/`, the group, the project apps and `scripts/project-rights.py`;
   the connect step uses the REST skill's shipped client (toolkit 0.8.2); the solution is opened only in the last step. Linked
-  from the README quick start and the example's `AGENTS.md`. Not yet walked through end to end from this text.
+  from the README quick start and the example's `AGENTS.md`. Read-only dry run against the imported starting project the same
+  day: templates, page reference, media uids, Parse file flags, stylesheet imports and the content files checked; three claims
+  corrected. Not yet walked through with an assistant.
 
 ## 0.2.0 — 2026-11-04
 
