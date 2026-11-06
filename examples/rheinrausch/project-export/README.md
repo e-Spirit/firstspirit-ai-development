@@ -31,11 +31,21 @@ fs-cli.sh -h <host> -port 443 -c HTTPS -u <user> -pwd <password> -p "<project na
   import -lm *:CREATE_NEW -i "RheinRausch starting project"
 ```
 
-A project the import creates has two groups, `Administrators` and `Everyone` (see and read), and nothing else: create the group
-that builds (project settings in the client, or an external group through the configuration skill's permissions tool) and
-add the people, then give it the rights with `scripts/project-rights.py` in the root of this repository (README, quick start);
-until then the first write over REST answers 403. Then `scripts/check-connection.py` with your connection file, and the
-preview of the `hello_world` page in the ContentCreator shows the project is there.
+A project the import creates has two groups, `Administrators` and `Everyone` (see and read), the System project apps and
+nothing else. After the import, in this order:
+
+1. **The group.** Create the group that builds (project settings in the client, or an external group through the
+   configuration skill's permissions tool) and add the people. A user without a group in the project cannot open it in
+   SiteArchitect or ContentCreator and does not see it in the project list unless they are a server administrator; expect
+   the REST API to behave the same.
+2. **The project apps the route needs.** BasicWorkflows when a person tries the editor route (release and delete through
+   the workflows; the workflows and scripts are in the export, the module is not), CaaS Connect when the headless part is
+   built. The REST API needs none.
+3. **The rights.** `scripts/project-rights.py` in the root of this repository (README, quick start); until then the first
+   write over REST answers 403.
+
+Then `scripts/check-connection.py` with your connection file, and the preview of the `hello_world` page in the
+ContentCreator shows the project is there.
 
 Checked on 2026-11-06: this folder imported into a new project on a FirstSpirit 2026.11 server with the command above (108
 elements created, 5 updated, no error); read back over REST, every store had the same count as the source project, the
