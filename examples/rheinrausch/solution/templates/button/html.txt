@@ -1,0 +1,1 @@
+$CMS_SET(set_style, if(lt_style.isEmpty, "standard", lt_style.value))$<a class="rr-btn$CMS_IF(set_style == "compact")$ rr-btn--sm$CMS_END_IF$" href="$CMS_VALUE(lt_target)$">$CMS_VALUE(lt_text)$$CMS_IF(set_style == "arrow")$ <img class="rr-btn__icon" src="$CMS_REF(media:"rr_icons_arrow")$" alt="">$CMS_END_IF$</a>

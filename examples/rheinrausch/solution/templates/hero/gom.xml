@@ -1,0 +1,35 @@
+<CMS_MODULE>
+  <CMS_GROUP name="cg_text">
+    <LANGINFOS><LANGINFO lang="*" label="Text"/></LANGINFOS>
+    <CMS_INPUT_TEXT name="st_badge" hFill="yes" singleLine="yes" useLanguages="no">
+      <LANGINFOS><LANGINFO lang="*" label="Badge" description="Kurzes Label über der Überschrift, z. B. Neu in Köln. Optional."/></LANGINFOS>
+    </CMS_INPUT_TEXT>
+    <CMS_INPUT_TEXT name="st_headline" hFill="yes" singleLine="yes" useLanguages="no">
+      <LANGINFOS><LANGINFO lang="*" label="Überschrift" description="Die große Überschrift (h1) der Seite."/></LANGINFOS>
+    </CMS_INPUT_TEXT>
+    <CMS_INPUT_TEXT name="st_script" hFill="yes" singleLine="yes" useLanguages="no">
+      <LANGINFOS><LANGINFO lang="*" label="Akzent" description="Zweiter Teil der Überschrift in Schreibschrift, z. B. Ganz neu. Optional."/></LANGINFOS>
+    </CMS_INPUT_TEXT>
+    <CMS_INPUT_TEXTAREA name="st_lead" hFill="yes" rows="3" useLanguages="no">
+      <LANGINFOS><LANGINFO lang="*" label="Einleitung" description="Ein bis zwei Sätze unter der Überschrift. Optional."/></LANGINFOS>
+    </CMS_INPUT_TEXTAREA>
+    <CMS_INPUT_LINK name="st_button" hFill="yes" useLanguages="no">
+      <LANGINFOS><LANGINFO lang="*" label="Button" description="Der Button unter der Einleitung (Darstellung: mit Pfeil). Optional."/></LANGINFOS>
+      <LINKEDITORS><LINKEDITOR name="button"/></LINKEDITORS>
+    </CMS_INPUT_LINK>
+  </CMS_GROUP>
+  <CMS_GROUP name="cg_images">
+    <LANGINFOS><LANGINFO lang="*" label="Bilder"/></LANGINFOS>
+    <FS_REFERENCE name="st_image" hFill="yes" sections="no" useLanguages="no">
+      <FILTER><ALLOW type="picture"/></FILTER>
+      <LANGINFOS><LANGINFO lang="*" label="Hintergrundbild" description="Großes Foto hinter dem Hero."/></LANGINFOS>
+    </FS_REFERENCE>
+    <FS_REFERENCE name="st_side_image" hFill="yes" sections="no" useLanguages="no">
+      <FILTER><ALLOW type="picture"/></FILTER>
+      <LANGINFOS><LANGINFO lang="*" label="Bild rechts" description="Illustration oder Foto rechts neben dem Text. Ohne Bild entfällt die rechte Spalte samt Sticker."/></LANGINFOS>
+    </FS_REFERENCE>
+    <CMS_INPUT_TEXT name="st_sticker" hFill="yes" singleLine="yes" useLanguages="no">
+      <LANGINFOS><LANGINFO lang="*" label="Sticker" description="Kurzer Text auf dem Sticker am Bild rechts, z. B. Dom inklusive. Optional."/></LANGINFOS>
+    </CMS_INPUT_TEXT>
+  </CMS_GROUP>
+</CMS_MODULE>

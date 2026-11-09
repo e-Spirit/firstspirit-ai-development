@@ -1,0 +1,12 @@
+<CMS_MODULE>
+  <CMS_INPUT_TEXT name="st_eyebrow" hFill="yes" singleLine="yes" useLanguages="no">
+    <LANGINFOS><LANGINFO lang="*" label="Kleine Überschrift" description="Kurzes Label über der Überschrift, z. B. Finden. Optional."/></LANGINFOS>
+  </CMS_INPUT_TEXT>
+  <CMS_INPUT_TEXT name="st_headline" hFill="yes" singleLine="yes" useLanguages="no">
+    <LANGINFOS><LANGINFO lang="*" label="Überschrift" description="Überschrift über den Filtern, z. B. Was hast du Lust auf?"/></LANGINFOS>
+  </CMS_INPUT_TEXT>
+  <FS_CATALOG name="st_cards" useLanguages="no">
+    <LANGINFOS><LANGINFO lang="*" label="Erlebnisse" description="Die Karten im Raster, in Reihenfolge. Eine Karte je Erlebnis."/></LANGINFOS>
+    <TEMPLATES type="section"><TEMPLATE uid="experience_card"/></TEMPLATES>
+  </FS_CATALOG>
+</CMS_MODULE>

@@ -1,0 +1,6 @@
+<RULES>
+  <RULE>
+    <WITH><NOT><PROPERTY name="EMPTY" source="st_headline"/></NOT></WITH>
+    <DO><VALIDATION scope="RELEASE"><PROPERTY name="VALID" source="st_headline"/><MESSAGE lang="*" text="Bitte eine Überschrift eintragen."/></VALIDATION></DO>
+  </RULE>
+</RULES>

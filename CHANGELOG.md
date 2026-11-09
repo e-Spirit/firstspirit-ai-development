@@ -35,6 +35,11 @@ The version is also in `skills.lock` (`# version:`); the two are kept equal.
   workshop page are back as one line per step, and the handover of the workshop repository (2026-11-09) left three
   corrections in Guide A (setup is its own session, the order inside a step does not matter across lanes, step 11 names the
   session-report form) and one in Guide B (keep a screenshot: the project holds nothing of the headless part).
+- `examples/rheinrausch/solution/`: the decision files and the thirteen templates (form, channel source, rules; the three
+  rewritten stylesheets) of the run of 2026-11-04, with a README on what it is, what was not checked and how to start Guide B
+  or C from it. Rule 8 of the example's `AGENTS.md`, step 11 of Guide A, the start page and the README name the folder.
+  `BRIEF.md` gets Part 2, the pitch, back: the five questions and the clickable proof, pointing at Guide C. The licence file
+  covers the guides and the solution.
 - `examples/rheinrausch/WHEN-STUCK.md`: every "stuck" entry of both live pages, sorted by symptom (try this first, connection
   file, the two terminals, media, templates and preview, logs, headless, the pitch), with the prompts that fix most of it,
   plus the seeds of the guides plan (printed `$CMS_` tags, the approval nobody gives, empty image fields, the link PATCH 400)

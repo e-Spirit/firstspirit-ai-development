@@ -1,0 +1,26 @@
+<CMS_MODULE>
+  <CMS_INPUT_TEXT name="st_num" hFill="yes" singleLine="yes" useLanguages="no">
+    <LANGINFOS><LANGINFO lang="*" label="Nummer" description="z. B. 01"/></LANGINFOS>
+  </CMS_INPUT_TEXT>
+  <CMS_INPUT_TEXT name="st_eyebrow" hFill="yes" singleLine="yes" useLanguages="no">
+    <LANGINFOS><LANGINFO lang="*" label="Stichwort" description="Kurzes Wort neben der Nummer, z. B. Inspire."/></LANGINFOS>
+  </CMS_INPUT_TEXT>
+  <CMS_INPUT_TEXT name="st_title" hFill="yes" singleLine="yes" useLanguages="no">
+    <LANGINFOS><LANGINFO lang="*" label="Titel" description="Überschrift der Karte, z. B. Begeistern."/></LANGINFOS>
+  </CMS_INPUT_TEXT>
+  <CMS_INPUT_TEXT name="st_text" hFill="yes" singleLine="yes" useLanguages="no">
+    <LANGINFOS><LANGINFO lang="*" label="Text" description="Ein Satz."/></LANGINFOS>
+  </CMS_INPUT_TEXT>
+  <CMS_INPUT_COMBOBOX name="st_variant" hFill="yes" useLanguages="no">
+    <ENTRIES>
+      <ENTRY value="pink"><LANGINFOS><LANGINFO lang="*" label="Pink"/></LANGINFOS></ENTRY>
+      <ENTRY value="cyan"><LANGINFOS><LANGINFO lang="*" label="Cyan"/></LANGINFOS></ENTRY>
+      <ENTRY value="gelb"><LANGINFOS><LANGINFO lang="*" label="Gelb"/></LANGINFOS></ENTRY>
+    </ENTRIES>
+    <LANGINFOS><LANGINFO lang="*" label="Farbe" description="Farbe der Karte. Standard: Pink."/></LANGINFOS>
+  </CMS_INPUT_COMBOBOX>
+  <FS_REFERENCE name="st_icon" hFill="yes" sections="no" useLanguages="no">
+    <FILTER><ALLOW type="file"/></FILTER>
+    <LANGINFOS><LANGINFO lang="*" label="Icon" description="SVG-Icon aus dem Ordner icons, z. B. sparkle, search, ticket. Optional."/></LANGINFOS>
+  </FS_REFERENCE>
+</CMS_MODULE>

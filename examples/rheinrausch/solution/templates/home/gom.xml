@@ -1,0 +1,12 @@
+<CMS_MODULE>
+  <CMS_INPUT_TEXT name="pt_title" hFill="yes" singleLine="yes" useLanguages="no">
+    <LANGINFOS>
+      <LANGINFO lang="*" label="Seitentitel" description="Titel im Browser-Tab und für Suchmaschinen (title)."/>
+    </LANGINFOS>
+  </CMS_INPUT_TEXT>
+  <CMS_INPUT_TEXTAREA name="pt_description" hFill="yes" rows="3" useLanguages="no">
+    <LANGINFOS>
+      <LANGINFO lang="*" label="Beschreibung" description="Kurze Beschreibung der Seite für Suchmaschinen (meta description). Optional."/>
+    </LANGINFOS>
+  </CMS_INPUT_TEXTAREA>
+</CMS_MODULE>

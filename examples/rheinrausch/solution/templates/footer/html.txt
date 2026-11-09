@@ -1,0 +1,16 @@
+<footer class="rr-footer"$CMS_VALUE(editorId())$><div class="rr-container rr-footer__bar">
+$CMS_IF(!pt_logo.isEmpty)$<img src="$CMS_REF(pt_logo)$" alt="RheinRausch"$CMS_VALUE(editorId(editorName:"pt_logo"))$>$CMS_END_IF$
+<span$CMS_VALUE(editorId(editorName:"pt_note"))$>$CMS_VALUE(pt_note, default:"Fiktiv. Dieses Unternehmen gibt es nicht.")$</span>
+$CMS_IF(!pt_mail.isEmpty)$<a href="mailto:$CMS_VALUE(pt_mail)$"$CMS_VALUE(editorId(editorName:"pt_mail"))$>$CMS_VALUE(pt_mail)$</a>$CMS_END_IF$
+</div></footer>
+
+<div class="rr-modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title" hidden data-done="$CMS_VALUE(pt_dialog_done, default:"Gebucht! Wir sehen uns am Rhein,")$" data-name-fallback="$CMS_VALUE(pt_dialog_fallback, default:"du")$">
+<div class="rr-modal__panel">
+<button class="rr-modal__close" id="m-close" type="button" aria-label="Schließen"><img src="$CMS_REF(media:"rr_icons_close")$" alt="" width="18" height="18"></button>
+<div class="rr-modal__head"><span class="rr-card__icon" id="m-icon"></span><span class="rr-badge rr-badge--ink" id="m-status"></span></div>
+<h3 id="m-title" style="font-size:2.5rem;margin:var(--rr-space-4) 0 var(--rr-space-2)"></h3>
+<p id="m-text" style="font-size:1.1875rem;margin:0"></p>
+<div class="rr-modal__facts"><span><img src="$CMS_REF(media:"rr_icons_clock")$" alt=""><span id="m-dur"></span></span><span><img src="$CMS_REF(media:"rr_icons_euro")$" alt=""><span id="m-price"></span></span></div>
+<div class="rr-modal__book" id="m-book"><input class="rr-input" id="m-name" placeholder="$CMS_VALUE(pt_dialog_placeholder, default:"Dein Name")$" aria-label="Name"><button class="rr-btn" id="m-go" type="button">$CMS_VALUE(pt_dialog_button, default:"Jetzt buchen")$</button></div>
+<div class="rr-modal__done" id="m-done" hidden><img src="$CMS_REF(media:"rr_icons_check")$" alt="" width="28" height="28"><span id="m-done-text"></span></div>
+</div></div>

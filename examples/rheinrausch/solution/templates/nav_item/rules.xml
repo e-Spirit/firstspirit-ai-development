@@ -1,0 +1,10 @@
+<RULES>
+  <RULE>
+    <WITH><NOT><PROPERTY name="EMPTY" source="st_label"/></NOT></WITH>
+    <DO><VALIDATION scope="RELEASE"><PROPERTY name="VALID" source="st_label"/><MESSAGE lang="*" text="Bitte eine Beschriftung eintragen."/></VALIDATION></DO>
+  </RULE>
+  <RULE>
+    <WITH><NOT><PROPERTY name="EMPTY" source="st_target"/></NOT></WITH>
+    <DO><VALIDATION scope="RELEASE"><PROPERTY name="VALID" source="st_target"/><MESSAGE lang="*" text="Bitte ein Ziel eintragen."/></VALIDATION></DO>
+  </RULE>
+</RULES>

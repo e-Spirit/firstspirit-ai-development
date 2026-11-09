@@ -1,0 +1,11 @@
+<RULES>
+  <RULE>
+    <WITH><NOT><PROPERTY name="EMPTY" source="pt_title"/></NOT></WITH>
+    <DO>
+      <VALIDATION scope="RELEASE">
+        <PROPERTY name="VALID" source="pt_title"/>
+        <MESSAGE lang="*" text="Bitte einen Seitentitel eintragen."/>
+      </VALIDATION>
+    </DO>
+  </RULE>
+</RULES>

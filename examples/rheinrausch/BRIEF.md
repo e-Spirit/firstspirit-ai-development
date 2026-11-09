@@ -78,3 +78,19 @@ chunky headlines, big rounded corners, one ribbon and one tilted sticker per scr
 starting point: remix them if your idea needs it.
 
 Voice: short, warm, cheeky. Cologne in-jokes welcome. The page is in German.
+
+## Part 2: the pitch (Guide C)
+
+RheinRausch does not want a pitch deck. Put your pitch into the page: one section, built like the others, at the end of the
+one-pager. At the end of the pitch or demo you hand the page over so they can try FirstSpirit themselves. The section answers
+five questions, in your words and in German like the rest of the page:
+
+1. **What did you understand?** Their problem in your words.
+2. **What would you build?** And why that answers *Inspire, Personalize, Convert*.
+3. **Which technology and architecture?** And why it stays flexible for new experiences, channels and partners.
+4. **How would you approach the project?** First steps, who does what.
+5. **What makes your solution special?**
+
+Make the proof clickable: let the audience change something live and watch it appear on the page. The markup, the stylesheet
+and the fixed texts of the section are in the design system (`fragments/pitch.html`, `css/pitch.css`, `content/pitch.json`);
+`GUIDE-C.md` is the path. The pitch is not in the reference page on purpose: Part 1 is complete without it.

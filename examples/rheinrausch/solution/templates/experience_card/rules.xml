@@ -1,0 +1,25 @@
+<RULES>
+  <RULE>
+    <WITH><NOT><PROPERTY name="EMPTY" source="st_title"/></NOT></WITH>
+    <DO><VALIDATION scope="RELEASE"><PROPERTY name="VALID" source="st_title"/><MESSAGE lang="*" text="Bitte einen Titel eintragen."/></VALIDATION></DO>
+  </RULE>
+  <RULE when="ONLOCK">
+    <IF><PROPERTY name="EMPTY" source="st_line"/></IF>
+    <WITH><TEXT>rides</TEXT></WITH>
+    <DO><PROPERTY name="VALUE" source="st_line"/></DO>
+  </RULE>
+  <RULE when="ONLOCK">
+    <IF><PROPERTY name="EMPTY" source="st_highlight"/></IF>
+    <WITH><TEXT>hook</TEXT></WITH>
+    <DO><PROPERTY name="VALUE" source="st_highlight"/></DO>
+  </RULE>
+  <RULE when="ONLOCK">
+    <IF><PROPERTY name="EMPTY" source="st_status_tone"/></IF>
+    <WITH><TEXT>gruen</TEXT></WITH>
+    <DO><PROPERTY name="VALUE" source="st_status_tone"/></DO>
+  </RULE>
+  <RULE>
+    <WITH><EQUAL><PROPERTY name="VALUE" source="st_highlight"/><TEXT>hook</TEXT></EQUAL></WITH>
+    <DO><PROPERTY name="VISIBLE" source="st_hook"/></DO>
+  </RULE>
+</RULES>

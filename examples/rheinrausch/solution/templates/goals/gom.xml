@@ -1,0 +1,6 @@
+<CMS_MODULE>
+  <FS_CATALOG name="st_cards" useLanguages="no">
+    <LANGINFOS><LANGINFO lang="*" label="Ziele" description="Die Zielkarten, in Reihenfolge (im Original drei)."/></LANGINFOS>
+    <TEMPLATES type="section"><TEMPLATE uid="goal_card"/></TEMPLATES>
+  </FS_CATALOG>
+</CMS_MODULE>

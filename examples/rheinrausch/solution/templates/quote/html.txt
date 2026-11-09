@@ -1,0 +1,4 @@
+<section class="rr-container" style="padding-top:var(--rr-space-6)"$CMS_VALUE(editorId())$>
+<figure class="rr-quote"><blockquote class="rr-quote__text" style="margin:0"$CMS_VALUE(editorId(editorName:"st_before"))$>$CMS_VALUE(st_before)$$CMS_IF(!st_highlight.isEmpty)$<mark$CMS_VALUE(editorId(editorName:"st_highlight"))$>$CMS_VALUE(st_highlight)$</mark>$CMS_END_IF$$CMS_VALUE(st_after)$</blockquote>
+$CMS_IF(!st_cite.isEmpty)$<figcaption class="rr-quote__cite"$CMS_VALUE(editorId(editorName:"st_cite"))$>$CMS_VALUE(st_cite)$</figcaption>$CMS_END_IF$</figure>
+</section>

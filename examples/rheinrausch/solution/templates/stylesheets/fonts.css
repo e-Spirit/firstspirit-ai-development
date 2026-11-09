@@ -1,0 +1,4 @@
+/* RheinRausch fonts: self-hosted (Bricolage Grotesque and DM Sans: latin subsets, which cover German). Paths are relative to this file. */
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:600 800;font-display:swap;src:url($CMS_REF(media:"rr_fonts_bricolage_grotesque_latin")$) format('woff2')}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url($CMS_REF(media:"rr_fonts_dm_sans_latin")$) format('woff2')}
+@font-face{font-family:'Yellowtail';font-style:normal;font-weight:400;font-display:swap;src:url($CMS_REF(media:"yellowtail_regular")$) format('truetype')}

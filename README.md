@@ -62,8 +62,8 @@ the counterpart to the toolkit: the toolkit holds the knowledge (skills), this r
    [`GUIDE-C.md`](examples/rheinrausch/GUIDE-C.md) adds your own pitch section and hands the project over, and
    [`WHEN-STUCK.md`](examples/rheinrausch/WHEN-STUCK.md) has the symptoms and fixes for all three. Each has an `.html` twin next to
    it: the same text as a page with one drop-down per step and a Copy button on every prompt (open the file in a browser).
-   Steps 6 and 7 below are what Guide A does. If a solution exists (a workshop has one), keep it closed: the assistant opens it only when you say so,
-   at the end, to compare (`AGENTS.md`, rule 7).
+   Steps 6 and 7 below are what Guide A does. The solution of Guide A is in `examples/rheinrausch/solution/`; keep it closed: the assistant opens it only when
+   you say so, at the end, to compare (`AGENTS.md`, rule 7).
 6. Decide the first template with the assistant: it writes `decisions/<template>.md` from your answers (fields, editor types,
    mandatory flags). Then let it build that template, read it back, and look at the result in the preview. Repeat per template.
    The rules the assistant follows are in `AGENTS.md` (root and example); they are a good checklist for you as well.

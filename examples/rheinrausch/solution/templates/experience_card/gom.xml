@@ -1,0 +1,55 @@
+<CMS_MODULE>
+  <CMS_GROUP name="cg_card">
+    <LANGINFOS><LANGINFO lang="*" label="Karte"/></LANGINFOS>
+    <CMS_INPUT_COMBOBOX name="st_line" hFill="yes" useLanguages="no">
+      <ENTRIES>
+        <ENTRY value="rides"><LANGINFOS><LANGINFO lang="*" label="Rides (Rad)"/></LANGINFOS></ENTRY>
+        <ENTRY value="river"><LANGINFOS><LANGINFO lang="*" label="River (Wasser)"/></LANGINFOS></ENTRY>
+        <ENTRY value="nights"><LANGINFOS><LANGINFO lang="*" label="Nights (Abends)"/></LANGINFOS></ENTRY>
+        <ENTRY value="kolsch"><LANGINFOS><LANGINFO lang="*" label="Kölsch"/></LANGINFOS></ENTRY>
+        <ENTRY value="quest"><LANGINFOS><LANGINFO lang="*" label="Quest (Rallye)"/></LANGINFOS></ENTRY>
+        <ENTRY value="business"><LANGINFOS><LANGINFO lang="*" label="Business (Team)"/></LANGINFOS></ENTRY>
+      </ENTRIES>
+      <LANGINFOS><LANGINFO lang="*" label="Linie" description="Die Erlebnislinie: legt Farbe, Icon und Filter der Karte fest. Standard: Rides."/></LANGINFOS>
+    </CMS_INPUT_COMBOBOX>
+    <CMS_INPUT_TEXT name="st_title" hFill="yes" singleLine="yes" useLanguages="no">
+      <LANGINFOS><LANGINFO lang="*" label="Titel" description="Name des Erlebnisses, z. B. Rides."/></LANGINFOS>
+    </CMS_INPUT_TEXT>
+    <CMS_INPUT_TEXT name="st_teaser" hFill="yes" singleLine="yes" useLanguages="no">
+      <LANGINFOS><LANGINFO lang="*" label="Kurztext" description="Ein Satz auf der Karte."/></LANGINFOS>
+    </CMS_INPUT_TEXT>
+    <CMS_INPUT_COMBOBOX name="st_highlight" hFill="yes" useLanguages="no">
+      <ENTRIES>
+        <ENTRY value="hook"><LANGINFOS><LANGINFO lang="*" label="Aufhänger (gelbe Zeile)"/></LANGINFOS></ENTRY>
+        <ENTRY value="price"><LANGINFOS><LANGINFO lang="*" label="Preis (große Kachel)"/></LANGINFOS></ENTRY>
+      </ENTRIES>
+      <LANGINFOS><LANGINFO lang="*" label="Hervorhebung" description="Was die Karte hervorhebt: den Aufhänger oder den Preis. Nie beides. Standard: Aufhänger."/></LANGINFOS>
+    </CMS_INPUT_COMBOBOX>
+    <CMS_INPUT_TEXT name="st_hook" hFill="yes" singleLine="yes" useLanguages="no">
+      <LANGINFOS><LANGINFO lang="*" label="Aufhänger" description="Kurze gelbe Zeile, z. B. Rheinauen ohne Schweiß. Nur bei Hervorhebung Aufhänger."/></LANGINFOS>
+    </CMS_INPUT_TEXT>
+    <CMS_INPUT_TEXT name="st_duration" hFill="yes" singleLine="yes" useLanguages="no">
+      <LANGINFOS><LANGINFO lang="*" label="Dauer" description="z. B. 3 Std."/></LANGINFOS>
+    </CMS_INPUT_TEXT>
+    <CMS_INPUT_TEXT name="st_price" hFill="yes" singleLine="yes" useLanguages="no">
+      <LANGINFOS><LANGINFO lang="*" label="Preis" description="z. B. ab 49 €"/></LANGINFOS>
+    </CMS_INPUT_TEXT>
+  </CMS_GROUP>
+  <CMS_GROUP name="cg_dialog">
+    <LANGINFOS><LANGINFO lang="*" label="Dialog"/></LANGINFOS>
+    <CMS_INPUT_TEXTAREA name="st_text" hFill="yes" rows="3" useLanguages="no">
+      <LANGINFOS><LANGINFO lang="*" label="Beschreibung" description="Text im Detaildialog, ein bis zwei Sätze."/></LANGINFOS>
+    </CMS_INPUT_TEXTAREA>
+    <CMS_INPUT_TEXT name="st_status" hFill="yes" singleLine="yes" useLanguages="no">
+      <LANGINFOS><LANGINFO lang="*" label="Status" description="Verfügbarkeit im Dialog, z. B. Heute frei."/></LANGINFOS>
+    </CMS_INPUT_TEXT>
+    <CMS_INPUT_COMBOBOX name="st_status_tone" hFill="yes" useLanguages="no">
+      <ENTRIES>
+        <ENTRY value="gruen"><LANGINFOS><LANGINFO lang="*" label="Grün (frei)"/></LANGINFOS></ENTRY>
+        <ENTRY value="pink"><LANGINFOS><LANGINFO lang="*" label="Pink (knapp)"/></LANGINFOS></ENTRY>
+        <ENTRY value="navy"><LANGINFOS><LANGINFO lang="*" label="Navy (auf Anfrage)"/></LANGINFOS></ENTRY>
+      </ENTRIES>
+      <LANGINFOS><LANGINFO lang="*" label="Statusfarbe" description="Farbe des Status-Badges im Dialog. Standard: Grün."/></LANGINFOS>
+    </CMS_INPUT_COMBOBOX>
+  </CMS_GROUP>
+</CMS_MODULE>

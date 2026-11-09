@@ -1,0 +1,16 @@
+<CMS_MODULE>
+  <CMS_INPUT_TEXT name="lt_text" hFill="yes" singleLine="yes" useLanguages="no">
+    <LANGINFOS><LANGINFO lang="*" label="Beschriftung" description="Text auf dem Button."/></LANGINFOS>
+  </CMS_INPUT_TEXT>
+  <CMS_INPUT_TEXT name="lt_target" hFill="yes" singleLine="yes" useLanguages="no">
+    <LANGINFOS><LANGINFO lang="*" label="Ziel" description="Anker auf der Seite (z. B. #erlebnisse) oder eine URL."/></LANGINFOS>
+  </CMS_INPUT_TEXT>
+  <CMS_INPUT_COMBOBOX name="lt_style" hFill="yes" useLanguages="no">
+    <ENTRIES>
+      <ENTRY value="standard"><LANGINFOS><LANGINFO lang="*" label="Standard"/></LANGINFOS></ENTRY>
+      <ENTRY value="compact"><LANGINFOS><LANGINFO lang="*" label="Kompakt (Header)"/></LANGINFOS></ENTRY>
+      <ENTRY value="arrow"><LANGINFOS><LANGINFO lang="*" label="Mit Pfeil"/></LANGINFOS></ENTRY>
+    </ENTRIES>
+    <LANGINFOS><LANGINFO lang="*" label="Darstellung" description="Standard, kompakt (im Header) oder mit Pfeil-Icon. Leer = Standard."/></LANGINFOS>
+  </CMS_INPUT_COMBOBOX>
+</CMS_MODULE>

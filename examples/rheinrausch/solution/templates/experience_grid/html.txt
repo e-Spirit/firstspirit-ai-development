@@ -1,0 +1,11 @@
+<section id="finden" class="rr-container" style="padding-top:var(--rr-space-8)"$CMS_VALUE(editorId())$>
+$CMS_IF(!st_eyebrow.isEmpty)$<div class="rr-eyebrow"$CMS_VALUE(editorId(editorName:"st_eyebrow"))$>$CMS_VALUE(st_eyebrow)$</div>$CMS_END_IF$
+<h2$CMS_VALUE(editorId(editorName:"st_headline"))$>$CMS_IF(!st_headline.isEmpty)$$CMS_VALUE(st_headline)$$CMS_ELSE$&nbsp;$CMS_END_IF$</h2>
+<div class="rr-filters" role="group" aria-label="Filter"><button class="rr-chip" type="button" data-filter="Alle" aria-pressed="true">Alle</button><button class="rr-chip" type="button" data-filter="Draußen" aria-pressed="false">Draußen</button><button class="rr-chip" type="button" data-filter="Abends" aria-pressed="false">Abends</button><button class="rr-chip" type="button" data-filter="Gruppen" aria-pressed="false">Gruppen</button><button class="rr-chip" type="button" data-filter="Team" aria-pressed="false">Team</button></div>
+</section>
+
+<section id="erlebnisse" class="rr-container" style="padding-top:var(--rr-space-6)">
+<div class="rr-grid"$CMS_VALUE(editorId(editorName:"st_cards"))$>$CMS_FOR(card, st_cards)$$CMS_SET(set_card_edit, editorId(target:card))$$CMS_VALUE(card)$
+$CMS_END_FOR$</div>
+<p class="rr-empty" id="empty" hidden>Hier ist noch nichts. Probier einen anderen Filter.</p>
+</section>

@@ -1,0 +1,16 @@
+<section class="rr-hero"$CMS_VALUE(editorId())$$CMS_IF(!st_image.isEmpty)$ style="--rr-hero-img:url($CMS_REF(st_image)$)"$CMS_END_IF$>
+<div class="rr-hero__body rr-container rr-hero__grid">
+<div>
+$CMS_IF(!st_badge.isEmpty)$<span class="rr-badge"$CMS_VALUE(editorId(editorName:"st_badge"))$>$CMS_VALUE(st_badge)$</span>$CMS_END_IF$
+<h1$CMS_VALUE(editorId(editorName:"st_headline"))$>$CMS_IF(!st_headline.isEmpty)$$CMS_VALUE(st_headline)$$CMS_ELSE$&nbsp;$CMS_END_IF$$CMS_IF(!st_script.isEmpty)$ <span class="rr-script"$CMS_VALUE(editorId(editorName:"st_script"))$>$CMS_VALUE(st_script)$</span>$CMS_END_IF$</h1>
+$CMS_IF(!st_lead.isEmpty)$<p class="rr-hero__lead"$CMS_VALUE(editorId(editorName:"st_lead"))$>$CMS_VALUE(st_lead)$</p>$CMS_END_IF$
+$CMS_IF(!st_button.isNull)$$CMS_VALUE(st_button)$$CMS_END_IF$
+</div>
+$CMS_IF(!st_side_image.isEmpty)$<div class="rr-hero__visual">
+<div class="rr-photo"><img class="rr-hero__photo" src="$CMS_REF(st_side_image)$" alt=""$CMS_VALUE(editorId(editorName:"st_side_image"))$></div>
+$CMS_IF(!st_sticker.isEmpty)$<span class="rr-sticker"$CMS_VALUE(editorId(editorName:"st_sticker"))$>$CMS_VALUE(st_sticker)$</span>$CMS_END_IF$
+<img class="rr-hero__splash" src="$CMS_REF(media:"rr_stickers_splash")$" alt="">
+</div>$CMS_END_IF$
+</div>
+<span class="rr-divider" aria-hidden="true"></span>
+</section>

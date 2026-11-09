@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$CMS_VALUE(pt_title)$</title>
+$CMS_IF(!pt_description.isEmpty)$<meta name="description" content="$CMS_VALUE(pt_description)$">
+$CMS_END_IF$<link rel="icon" href="$CMS_REF(media:"rr_logos_rheinrausch_app_icon")$" type="image/svg+xml">
+<link rel="stylesheet" href="$CMS_REF(media:"rr_css_tokens")$">
+<link rel="stylesheet" href="$CMS_REF(media:"rr_css_components")$">
+<link rel="stylesheet" href="$CMS_REF(media:"rr_css_extras")$">
+<style>html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style>
+</head>
+<body>
+$CMS_VALUE(#global.gca("header"))$
+
+<main>
+$CMS_VALUE(#global.page.body("body"))$
+</main>
+
+$CMS_VALUE(#global.gca("footer"))$
+
+<script src="$CMS_REF(media:"rr_js_rr_page")$"></script>
+</body>
+</html>

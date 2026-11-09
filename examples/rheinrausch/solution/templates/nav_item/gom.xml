@@ -1,0 +1,8 @@
+<CMS_MODULE>
+  <CMS_INPUT_TEXT name="st_label" hFill="yes" singleLine="yes" useLanguages="no">
+    <LANGINFOS><LANGINFO lang="*" label="Beschriftung" description="Text des Navigationspunkts."/></LANGINFOS>
+  </CMS_INPUT_TEXT>
+  <CMS_INPUT_TEXT name="st_target" hFill="yes" singleLine="yes" useLanguages="no">
+    <LANGINFOS><LANGINFO lang="*" label="Ziel" description="Anker auf der Seite (z. B. #erlebnisse) oder eine URL."/></LANGINFOS>
+  </CMS_INPUT_TEXT>
+</CMS_MODULE>

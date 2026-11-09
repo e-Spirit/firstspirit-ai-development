@@ -1,0 +1,14 @@
+<CMS_MODULE>
+  <FS_REFERENCE name="pt_logo" hFill="yes" sections="no" useLanguages="no">
+    <FILTER><ALLOW type="file"/></FILTER>
+    <LANGINFOS><LANGINFO lang="*" label="Logo" description="Logo im Header (SVG-Datei, helle Variante)."/></LANGINFOS>
+  </FS_REFERENCE>
+  <FS_CATALOG name="pt_nav" useLanguages="no">
+    <LANGINFOS><LANGINFO lang="*" label="Navigation" description="Die Navigationspunkte, in Reihenfolge."/></LANGINFOS>
+    <TEMPLATES type="section"><TEMPLATE uid="nav_item"/></TEMPLATES>
+  </FS_CATALOG>
+  <CMS_INPUT_LINK name="pt_button" hFill="yes" useLanguages="no">
+    <LANGINFOS><LANGINFO lang="*" label="Button" description="Der Button rechts im Header (kompakt)."/></LANGINFOS>
+    <LINKEDITORS><LINKEDITOR name="button"/></LINKEDITORS>
+  </CMS_INPUT_LINK>
+</CMS_MODULE>

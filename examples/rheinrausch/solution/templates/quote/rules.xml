@@ -1,0 +1,6 @@
+<RULES>
+  <RULE>
+    <WITH><NOT><PROPERTY name="EMPTY" source="st_before"/></NOT></WITH>
+    <DO><VALIDATION scope="RELEASE"><PROPERTY name="VALID" source="st_before"/><MESSAGE lang="*" text="Bitte den Zitattext eintragen."/></VALIDATION></DO>
+  </RULE>
+</RULES>

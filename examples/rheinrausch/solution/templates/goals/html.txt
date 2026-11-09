@@ -1,0 +1,3 @@
+<section class="rr-container" style="padding-top:var(--rr-space-7)"$CMS_VALUE(editorId())$>
+<div class="rr-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"$CMS_VALUE(editorId(editorName:"st_cards"))$>$CMS_FOR(card, st_cards)$$CMS_SET(set_goal_edit, editorId(target:card))$$CMS_VALUE(card)$$CMS_END_FOR$</div>
+</section>

@@ -1,0 +1,30 @@
+<CMS_MODULE>
+  <CMS_GROUP name="cg_footer">
+    <LANGINFOS><LANGINFO lang="*" label="Fußzeile"/></LANGINFOS>
+    <FS_REFERENCE name="pt_logo" hFill="yes" sections="no" useLanguages="no">
+      <FILTER><ALLOW type="file"/></FILTER>
+      <LANGINFOS><LANGINFO lang="*" label="Logo" description="Logo im Footer (SVG-Datei, dunkle Variante)."/></LANGINFOS>
+    </FS_REFERENCE>
+    <CMS_INPUT_TEXT name="pt_note" hFill="yes" singleLine="yes" useLanguages="no">
+      <LANGINFOS><LANGINFO lang="*" label="Hinweis" description="Kurzer Text in der Fußzeile."/></LANGINFOS>
+    </CMS_INPUT_TEXT>
+    <CMS_INPUT_TEXT name="pt_mail" hFill="yes" singleLine="yes" useLanguages="no">
+      <LANGINFOS><LANGINFO lang="*" label="E-Mail" description="Kontaktadresse, wird als Mail-Link ausgegeben."/></LANGINFOS>
+    </CMS_INPUT_TEXT>
+  </CMS_GROUP>
+  <CMS_GROUP name="cg_dialog">
+    <LANGINFOS><LANGINFO lang="*" label="Buchungsdialog"/></LANGINFOS>
+    <CMS_INPUT_TEXT name="pt_dialog_placeholder" hFill="yes" singleLine="yes" useLanguages="no">
+      <LANGINFOS><LANGINFO lang="*" label="Dialog: Platzhalter Name" description="Platzhalter im Namensfeld des Buchungsdialogs."/></LANGINFOS>
+    </CMS_INPUT_TEXT>
+    <CMS_INPUT_TEXT name="pt_dialog_button" hFill="yes" singleLine="yes" useLanguages="no">
+      <LANGINFOS><LANGINFO lang="*" label="Dialog: Button" description="Beschriftung des Buchen-Buttons im Dialog."/></LANGINFOS>
+    </CMS_INPUT_TEXT>
+    <CMS_INPUT_TEXT name="pt_dialog_done" hFill="yes" singleLine="yes" useLanguages="no">
+      <LANGINFOS><LANGINFO lang="*" label="Dialog: Bestätigung" description="Text nach der Buchung; der Name wird angehängt."/></LANGINFOS>
+    </CMS_INPUT_TEXT>
+    <CMS_INPUT_TEXT name="pt_dialog_fallback" hFill="yes" singleLine="yes" useLanguages="no">
+      <LANGINFOS><LANGINFO lang="*" label="Dialog: Anrede ohne Name" description="Wird angehängt, wenn kein Name eingegeben wurde."/></LANGINFOS>
+    </CMS_INPUT_TEXT>
+  </CMS_GROUP>
+</CMS_MODULE>

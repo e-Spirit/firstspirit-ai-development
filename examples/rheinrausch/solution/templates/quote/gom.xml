@@ -1,0 +1,14 @@
+<CMS_MODULE>
+  <CMS_INPUT_TEXTAREA name="st_before" hFill="yes" rows="3" useLanguages="no">
+    <LANGINFOS><LANGINFO lang="*" label="Zitat" description="Der Zitattext bis zur Hervorhebung, mit öffnendem Anführungszeichen."/></LANGINFOS>
+  </CMS_INPUT_TEXTAREA>
+  <CMS_INPUT_TEXT name="st_highlight" hFill="yes" singleLine="yes" useLanguages="no">
+    <LANGINFOS><LANGINFO lang="*" label="Hervorhebung" description="Der hervorgehobene Teil des Zitats. Optional."/></LANGINFOS>
+  </CMS_INPUT_TEXT>
+  <CMS_INPUT_TEXT name="st_after" hFill="yes" singleLine="yes" useLanguages="no">
+    <LANGINFOS><LANGINFO lang="*" label="Nach der Hervorhebung" description="Text nach der Hervorhebung, meist nur das schließende Anführungszeichen. Optional."/></LANGINFOS>
+  </CMS_INPUT_TEXT>
+  <CMS_INPUT_TEXT name="st_cite" hFill="yes" singleLine="yes" useLanguages="no">
+    <LANGINFOS><LANGINFO lang="*" label="Quelle" description="Wer das gesagt hat. Optional."/></LANGINFOS>
+  </CMS_INPUT_TEXT>
+</CMS_MODULE>

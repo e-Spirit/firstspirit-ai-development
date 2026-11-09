@@ -27,8 +27,8 @@ and its "Done when" are what you deliver.
 7. **Names.** Follow `firstspirit-template-design`: reference names of templates, folders and media are short, English, lower snake
    case, with no type prefix and no project prefix (`experience_card`, not `rr_experience_card`). Variables carry the prefix of their
    template type (`pt_`, `st_`, `lt_`, `ps_`).
-8. **The solution stays closed.** A workshop built on this example has a solution project (on the same server, next to the
-   person's own) or a solution export. Rule 7 of the root `AGENTS.md` applies: you open it only when the person asks for the
+8. **The solution stays closed.** `solution/` in this folder holds the decision files and templates of one run of Guide A; a
+   workshop may add a solution project (on the same server, next to the person's own) or an export. Rule 7 of the root `AGENTS.md` applies: you open it only when the person asks for the
    comparison in this session, and the project you write to is always the one in the connection file.
 
 The REST skill owns what the API can and cannot do. If a step needs something it does not cover, say so and hand that step over.

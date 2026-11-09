@@ -1,0 +1,5 @@
+<header class="rr-header"$CMS_VALUE(editorId())$><div class="rr-container rr-header__inner">
+<a href="#">$CMS_IF(!pt_logo.isEmpty)$<img class="rr-header__logo" src="$CMS_REF(pt_logo)$" alt="RheinRausch"$CMS_VALUE(editorId(editorName:"pt_logo"))$>$CMS_ELSE$RheinRausch$CMS_END_IF$</a>
+<ul class="rr-nav"$CMS_VALUE(editorId(editorName:"pt_nav"))$>$CMS_FOR(item, pt_nav)$$CMS_SET(set_nav_edit, editorId(target:item))$$CMS_VALUE(item)$$CMS_END_FOR$</ul>
+$CMS_IF(!pt_button.isNull)$$CMS_VALUE(pt_button)$$CMS_END_IF$
+</div></header>

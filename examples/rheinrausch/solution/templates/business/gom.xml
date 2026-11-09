@@ -1,0 +1,19 @@
+<CMS_MODULE>
+  <CMS_INPUT_TEXT name="st_eyebrow" hFill="yes" singleLine="yes" useLanguages="no">
+    <LANGINFOS><LANGINFO lang="*" label="Kleine Überschrift" description="Kurzes Label über der Überschrift, z. B. Business. Optional."/></LANGINFOS>
+  </CMS_INPUT_TEXT>
+  <CMS_INPUT_TEXT name="st_headline" hFill="yes" singleLine="yes" useLanguages="no">
+    <LANGINFOS><LANGINFO lang="*" label="Überschrift" description="Überschrift des Bandes."/></LANGINFOS>
+  </CMS_INPUT_TEXT>
+  <CMS_INPUT_TEXTAREA name="st_text" hFill="yes" rows="3" useLanguages="no">
+    <LANGINFOS><LANGINFO lang="*" label="Text" description="Ein bis zwei Sätze. Optional."/></LANGINFOS>
+  </CMS_INPUT_TEXTAREA>
+  <CMS_INPUT_LINK name="st_button" hFill="yes" useLanguages="no">
+    <LANGINFOS><LANGINFO lang="*" label="Button" description="Der Button unter dem Text (Darstellung Standard). Optional."/></LANGINFOS>
+    <LINKEDITORS><LINKEDITOR name="button"/></LINKEDITORS>
+  </CMS_INPUT_LINK>
+  <FS_REFERENCE name="st_image" hFill="yes" sections="no" useLanguages="no">
+    <FILTER><ALLOW type="picture"/></FILTER>
+    <LANGINFOS><LANGINFO lang="*" label="Foto" description="Foto rechts neben dem Text. Optional."/></LANGINFOS>
+  </FS_REFERENCE>
+</CMS_MODULE>

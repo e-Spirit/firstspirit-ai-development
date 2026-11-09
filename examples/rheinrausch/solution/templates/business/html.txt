@@ -1,0 +1,15 @@
+<section id="business" class="rr-section rr-section--night rr-section--framed"$CMS_VALUE(editorId())$>
+<span class="rr-divider rr-divider--night" aria-hidden="true" style="margin-top:var(--rr-space-8)"></span>
+<div class="rr-section__body">
+<div class="rr-container rr-split">
+<div>
+$CMS_IF(!st_eyebrow.isEmpty)$<div class="rr-eyebrow"$CMS_VALUE(editorId(editorName:"st_eyebrow"))$>$CMS_VALUE(st_eyebrow)$</div>$CMS_END_IF$
+<h2$CMS_VALUE(editorId(editorName:"st_headline"))$>$CMS_IF(!st_headline.isEmpty)$$CMS_VALUE(st_headline)$$CMS_ELSE$&nbsp;$CMS_END_IF$</h2>
+$CMS_IF(!st_text.isEmpty)$<p class="rr-band-lead"$CMS_VALUE(editorId(editorName:"st_text"))$>$CMS_VALUE(st_text)$</p>$CMS_END_IF$
+$CMS_IF(!st_button.isNull)$$CMS_VALUE(st_button)$$CMS_END_IF$
+</div>
+$CMS_IF(!st_image.isEmpty)$<div class="rr-photo"><img src="$CMS_REF(st_image)$" alt=""$CMS_VALUE(editorId(editorName:"st_image"))$></div>$CMS_END_IF$
+</div>
+<span class="rr-divider" aria-hidden="true" style="margin-top:var(--rr-space-7)"></span>
+</div>
+</section>

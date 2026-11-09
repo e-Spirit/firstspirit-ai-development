@@ -451,9 +451,9 @@ template log says, and you leave the folder in a state a next session can pick u
    > warnings about empty values, and for each error say which template and which field it comes from. Do not change
    > anything.
 
-4. **Build.** Only now the solution, if one exists next to yours (a second project or an export). Rule 7 of `AGENTS.md`
-   keeps it closed until you ask in words.
-   > Compare my templates and my page with the solution project <name or export path>: per template the fields, the editor
+4. **Build.** Only now the solution: `solution/` in this folder holds the decision files and templates of one run, or a
+   second project or export exists next to yours. Rule 7 of `AGENTS.md` keeps it closed until you ask in words.
+   > Compare my templates and my page with the solution in solution/ (or the solution project <name or export path>): per template the fields, the editor
    > types, the rules and the channel source; per section the values. List what differs, and say for each whether mine is a
    > choice recorded in decisions/ or a gap. Change nothing in either project.
 

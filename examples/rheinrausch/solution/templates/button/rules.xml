@@ -1,0 +1,15 @@
+<RULES>
+  <RULE>
+    <WITH><NOT><PROPERTY name="EMPTY" source="lt_text"/></NOT></WITH>
+    <DO><VALIDATION scope="RELEASE"><PROPERTY name="VALID" source="lt_text"/><MESSAGE lang="*" text="Bitte eine Beschriftung eintragen."/></VALIDATION></DO>
+  </RULE>
+  <RULE>
+    <WITH><NOT><PROPERTY name="EMPTY" source="lt_target"/></NOT></WITH>
+    <DO><VALIDATION scope="RELEASE"><PROPERTY name="VALID" source="lt_target"/><MESSAGE lang="*" text="Bitte ein Ziel eintragen (z. B. #erlebnisse)."/></VALIDATION></DO>
+  </RULE>
+  <RULE when="ONLOCK">
+    <IF><PROPERTY name="EMPTY" source="lt_style"/></IF>
+    <WITH><TEXT>standard</TEXT></WITH>
+    <DO><PROPERTY name="VALUE" source="lt_style"/></DO>
+  </RULE>
+</RULES>

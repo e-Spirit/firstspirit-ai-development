@@ -66,4 +66,5 @@ run through the whole path. If you are the first, the session-report issue form 
 - The customer, the brand, the texts and the images are fictional and AI-generated; `LICENSES.md` says what you may do with them.
 - You see your page in the ContentCreator preview of your own project; nothing is hosted for you.
 - No customer data and no real credentials in anything you build. The connection file stays out of Git; the hook checks.
-- A solution of Guide A may exist next to you (a workshop has one). Keep it closed until step 11; the assistant does too.
+- `solution/` holds the decision files and templates of one run of Guide A. Keep it closed until step 11; the assistant does too.
+  It is also the starting point for Guide B or C when you have no page of your own.

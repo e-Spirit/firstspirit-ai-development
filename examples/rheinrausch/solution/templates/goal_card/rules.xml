@@ -1,0 +1,11 @@
+<RULES>
+  <RULE>
+    <WITH><NOT><PROPERTY name="EMPTY" source="st_title"/></NOT></WITH>
+    <DO><VALIDATION scope="RELEASE"><PROPERTY name="VALID" source="st_title"/><MESSAGE lang="*" text="Bitte einen Titel eintragen."/></VALIDATION></DO>
+  </RULE>
+  <RULE when="ONLOCK">
+    <IF><PROPERTY name="EMPTY" source="st_variant"/></IF>
+    <WITH><TEXT>pink</TEXT></WITH>
+    <DO><PROPERTY name="VALUE" source="st_variant"/></DO>
+  </RULE>
+</RULES>
