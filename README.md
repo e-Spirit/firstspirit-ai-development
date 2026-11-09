@@ -53,9 +53,11 @@ the counterpart to the toolkit: the toolkit holds the knowledge (skills), this r
    ```bash
    scripts/check-skills.py
    ```
-5. Start your assistant in `examples/rheinrausch/` and tell it the path of the connection file. Read `BRIEF.md` yourself; it
-   takes five minutes. Then follow [`examples/rheinrausch/GUIDE-A.md`](examples/rheinrausch/GUIDE-A.md): twelve steps, each
-   a few tasks with the prompt to paste, what you should see and when you are done; three steps are optional.
+5. Read [`examples/rheinrausch/START-HERE.md`](examples/rheinrausch/START-HERE.md): what the three guides teach, what each
+   needs and how long it takes (`scripts/check-prerequisites.sh` checks the machine). Start your assistant in
+   `examples/rheinrausch/` and tell it the path of the connection file. Read `BRIEF.md` yourself; it takes five minutes. Then
+   follow [`GUIDE-A.md`](examples/rheinrausch/GUIDE-A.md): twelve steps, each with a time, a few tasks with the prompt to
+   paste, what you should see and when you are done; three steps are optional.
    [`GUIDE-B.md`](examples/rheinrausch/GUIDE-B.md) takes the same project headless afterwards,
    [`GUIDE-C.md`](examples/rheinrausch/GUIDE-C.md) adds your own pitch section and hands the project over, and
    [`WHEN-STUCK.md`](examples/rheinrausch/WHEN-STUCK.md) has the symptoms and fixes for all three. Each has an `.html` twin next to
@@ -75,6 +77,7 @@ the counterpart to the toolkit: the toolkit holds the knowledge (skills), this r
 | `AGENTS.md` | The rules for an assistant (and a checklist for people). Codex and Cursor read it directly; `CLAUDE.md` (Claude Code), `GEMINI.md` (Gemini CLI) and `.github/copilot-instructions.md` (GitHub Copilot) point to it, so every assistant gets the same rules |
 | `scripts/build-guide-html.py` | Builds the `.html` twin of a Markdown guide (one drop-down per section, Copy on every prompt, the example's design system). The Markdown is the source; gate G6 fails when a twin is stale |
 | `connection.env.example` | The connection file for the assistant, without values. You copy it to `connection.env` in this repository's root (ignored by Git), or to a place named in `FS_CONNECTION_FILE` |
+| `scripts/check-prerequisites.sh` | Checks the machine for the guides: git, python3, curl, jq, one AI assistant on PATH, Node.js for the headless guide, Java 21 for the fs-cli import. Reads versions, installs nothing |
 | `scripts/check-connection.py` | Checks the connection file: readable by you only, complete, no placeholder, `FS_STAGE` is development, the project answers. Warns when the file lies in a Git repository that does not ignore it, or is already tracked there (the fix is one line in that repository's `.gitignore`). Prints no value |
 | `skills.lock`, `scripts/check-skills.py` | The toolkit skills this repository expects, and a scan of what is installed: every FirstSpirit skill found where the assistants install the toolkit (Claude Code skills and plugin folders, Gemini CLI extensions, Cursor, Codex, Copilot), with the version from its stamp (a published skill carries `toolkit-version`, `source-commit` and `published` in its frontmatter), its location, and whether `skills.lock` names it. Then the check: a missing expected skill fails, an older one warns. `FS_SKILLS_PATH` narrows the search, for example to a toolkit checkout; `--lock` skips the list, `--all` lists every skill |
 | `scripts/project-rights.py`, `scripts/project-rights.policy.json` | Gives one group the rights it needs to build in a project imported without permissions (plan, apply with read-back, verify), through the permissions tool of the `firstspirit-configuration` skill; the policy says which rights. Changes only the groups named on the command line |

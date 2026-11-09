@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start here: the RheinRausch example</title>
+<link rel="stylesheet" href="design-system/css/tokens.css">
+<link rel="stylesheet" href="design-system/css/components.css">
+<link rel="stylesheet" href="design-system/css/extras.css">
+<style>
+  .g-wrap{max-width:60rem;margin:0 auto;padding:var(--rr-space-6) var(--rr-space-5) var(--rr-space-9)}
+  .g-hero h1{font-size:clamp(2rem,6vw,3rem);margin:0 0 var(--rr-space-4)}
+  .g-intro{max-width:46rem}
+  .g-intro p{margin:0 0 var(--rr-space-3)}
+  .g-nav{font-size:var(--rr-text-sm);margin:var(--rr-space-4) 0 var(--rr-space-6)}
+  .g-nav a{color:var(--rr-blau);font-weight:700}
+  .g-step{background:#fff;border:3px solid var(--rr-blau);border-radius:var(--rr-radius-lg);box-shadow:var(--rr-shadow-pop);margin-bottom:var(--rr-space-5);overflow:hidden}
+  .g-step.is-done{box-shadow:none}
+  .g-head{display:flex;align-items:center;gap:var(--rr-space-4);padding:var(--rr-space-4) var(--rr-space-5);cursor:pointer;list-style:none}
+  .g-head::-webkit-details-marker{display:none}
+  .g-num{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--rr-blau);color:var(--rr-gelb);font:800 1.1rem/1 var(--rr-font-heading)}
+  .g-step.is-done .g-num{background:var(--rr-gruen);color:var(--rr-ink)}
+  .g-title{font:800 var(--rr-text-lg)/1.15 var(--rr-font-heading);color:var(--rr-blau);margin:0}
+  .g-chev{margin-left:auto;color:var(--rr-blau);font-weight:700;transition:transform .15s ease}
+  details[open] > .g-head .g-chev{transform:rotate(90deg)}
+  .g-body{padding:0 var(--rr-space-5) var(--rr-space-5)}
+  .g-body > p, .g-body > ul, .g-body > ol{max-width:46rem}
+  .g-body p{margin:0 0 var(--rr-space-3)}
+  .g-body ul,.g-body ol{margin:0 0 var(--rr-space-3);padding-left:1.3em} .g-body li{margin-bottom:.4em}
+  .g-body li > p{margin:0 0 .4em}
+  .g-goal{font-size:var(--rr-text-lg)}
+  .g-see{background:var(--rr-tint-gruen);border-radius:var(--rr-radius-md);padding:var(--rr-space-4);margin:0 0 var(--rr-space-4);max-width:46rem}
+  .g-see p:last-child{margin:0}
+  .g-stop{background:var(--rr-tint-gelb);border:3px solid var(--rr-blau);border-radius:var(--rr-radius-md);padding:var(--rr-space-4);margin:0 0 var(--rr-space-4);max-width:46rem}
+  .g-stop p:last-child{margin:0}
+  .g-time{margin-left:var(--rr-space-3);font-size:var(--rr-text-xs);font-weight:800;letter-spacing:.05em;color:var(--rr-blau);background:var(--rr-tint-cyan);border-radius:999px;padding:.25em .8em;white-space:nowrap}
+  .g-time-note{font-size:var(--rr-text-sm);color:rgba(11,45,107,.8)}
+  .g-wait{border-left:4px solid var(--rr-gelb);padding-left:var(--rr-space-3);font-size:var(--rr-text-sm)}
+  .g-table{border-collapse:collapse;margin:0 0 var(--rr-space-4);font-size:var(--rr-text-sm);max-width:52rem}
+  .g-table th,.g-table td{border:2px solid rgba(11,45,107,.2);padding:.5em .8em;text-align:left;vertical-align:top}
+  .g-table th{background:var(--rr-tint-cyan);color:var(--rr-blau)}
+  .g-opt{margin-left:var(--rr-space-3);font-size:var(--rr-text-xs);font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--rr-pink-ink);border:2px solid var(--rr-pink-ink);border-radius:999px;padding:.2em .7em;white-space:nowrap}
+  .g-body > ol.g-tasks{list-style:none;padding-left:0;max-width:52rem;counter-reset:task}
+  .g-tasks > li{counter-increment:task;position:relative;border-left:8px solid var(--rr-blau);background:var(--rr-tint-cyan);border-radius:var(--rr-radius-md);padding:var(--rr-space-3) var(--rr-space-4) var(--rr-space-3) var(--rr-space-5);margin:0 0 var(--rr-space-3)}
+  .g-tasks > li::before{content:counter(task);position:absolute;left:-1.2rem;top:.6rem;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--rr-blau);color:#fff;font:800 .85rem/1.7rem var(--rr-font-heading);text-align:center}
+  .g-tasks > li.g-lane-design,.g-tasks > li.g-lane-project{border-left-color:var(--rr-pink-ink);background:var(--rr-tint-pink)}
+  .g-tasks > li.g-lane-design::before,.g-tasks > li.g-lane-project::before{background:var(--rr-pink-ink)}
+  .g-tasks > li.g-lane-hand{border-left-color:var(--rr-gelb);background:var(--rr-tint-gelb)}
+  .g-tasks > li.g-lane-hand::before{background:var(--rr-gelb);color:var(--rr-ink)}
+  .g-lane{display:inline-block;font-size:var(--rr-text-xs);font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--rr-blau);margin-right:.5em}
+  .g-lane-design .g-lane,.g-lane-project .g-lane{color:var(--rr-pink-ink)}
+  .g-see-line{border-left:4px solid var(--rr-gruen);padding-left:var(--rr-space-3);font-size:var(--rr-text-sm)}
+  .g-check{background:var(--rr-tint-gruen);border:3px solid var(--rr-gruen);border-radius:var(--rr-radius-md);padding:var(--rr-space-4);margin:var(--rr-space-4) 0;max-width:46rem;font-weight:700}
+  .g-check p:last-child{margin:0}
+  .g-stuck > li{list-style:none;border:2px solid rgba(11,45,107,.25);border-radius:var(--rr-radius-sm);padding:var(--rr-space-3) var(--rr-space-4);margin:0 0 var(--rr-space-2)}
+  .g-stuck{padding-left:0 !important;max-width:52rem !important}
+  .g-code{margin:0 0 var(--rr-space-4);max-width:52rem}
+  .g-box{position:relative}
+  .g-code .g-label{font-weight:700;color:var(--rr-blau);margin-bottom:var(--rr-space-2);font-size:var(--rr-text-sm);text-transform:uppercase;letter-spacing:.1em}
+  .g-code pre{margin:0;background:var(--rr-ink);color:#E8ECF8;border-radius:var(--rr-radius-sm);padding:var(--rr-space-4);padding-right:90px;overflow:auto;font:500 .875rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+  .g-code.g-prompt pre{background:var(--rr-blau)}
+  .g-copy{position:absolute;top:var(--rr-space-2);right:var(--rr-space-2)}
+  .g-copy.rr-btn{padding:.45em .9em;font-size:var(--rr-text-xs);box-shadow:2px 2px 0 var(--rr-blau);border-width:2px}
+  code{font:500 .9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--rr-tint-cyan);padding:.1em .35em;border-radius:4px}
+  pre code{background:none;padding:0;font:inherit}
+  .g-done{display:flex;align-items:center;gap:var(--rr-space-3);margin-top:var(--rr-space-4);font-weight:700}
+  .g-done input{width:22px;height:22px;accent-color:var(--rr-gruen)}
+  .g-plain{max-width:46rem;margin:0 0 var(--rr-space-6)}
+  .g-plain h2{font-size:var(--rr-text-lg);color:var(--rr-blau);margin:0 0 var(--rr-space-3)}
+  .g-foot{margin-top:var(--rr-space-7);font-size:var(--rr-text-sm);max-width:46rem}
+</style>
+</head>
+<body>
+<header class="rr-header"><div class="rr-container rr-header__inner">
+<img class="rr-header__logo" src="design-system/logos/rheinrausch-horizontal-light.svg" alt="RheinRausch">
+<span class="rr-badge rr-badge--flat" style="margin-left:auto"></span>
+</div></header>
+<main class="g-wrap">
+<section class="g-hero">
+<h1>Start here: the RheinRausch example</h1>
+<div class="g-intro">
+<p>You build a page for a fictitious customer in a real FirstSpirit project, with an AI assistant and the FirstSpirit AI Toolkit. This page says what the three guides teach, what you need and how long each part takes. The task itself is <code>BRIEF.md</code>, five minutes to read.</p>
+</div>
+<p class="g-nav"></p>
+</section>
+<section class="g-plain"><h2>The idea in four lines</h2><ol><li><p><strong>RheinRausch</strong> is a made-up Cologne adventure company. They want a website that makes people say &quot;I need to do that.&quot;</p></li><li><p><strong>You are the agency</strong> that wants to win the project.</p></li><li><p>You build the customer&#x27;s page as a clickable demo, in your own FirstSpirit project, over the REST API, with an assistant.</p></li><li><p>The design, the content and a starting project are here. You bring the assistant and a development server.</p></li></ol></section>
+<section class="g-plain"><h2>The three guides</h2><table class="g-table"><thead><tr><th>Guide</th><th>You build</th><th>You learn</th><th>Needs</th><th>Time</th></tr></thead><tbody><tr><td><code>GUIDE-A.md</code> the page</td><td>The RheinRausch one-pager: page template, shared header and footer, hero, the experience grid with its cards, released</td><td>The loop: decide in a file, let the assistant build over REST, read back, look, keep. Two terminals, one that builds and one that decides. What REST can do and what stays a client step</td><td>A development project, the toolkit, two terminals</td><td>About 2 hours of planned time, 3 to 4 the first time, in as many sessions as you like. Stop lines after steps 5 and 7</td></tr><tr><td><code>GUIDE-B.md</code> headless</td><td>A small web app that reads the same content from the delivery layer, shown and edited in the ContentCreator preview</td><td>How content leaves FirstSpirit (CaaS, Navigation Service), what a frontend needs, editing in the preview from outside</td><td>Guide A done; a server with CaaS Connect and the Navigation Service; Node.js</td><td>About 1 hour of your own time; the assistant works 30 to 60 minutes more on its own</td></tr><tr><td><code>GUIDE-C.md</code> making it yours</td><td>One section with your own pitch to RheinRausch, and a project a stranger can edit</td><td>Adding something nobody decided for you: a decision file of your own, a section with your text, a review as the editor, access for a reader</td><td>Guide A done; Guide B optional</td><td>About 1 hour, open-ended by design</td></tr></tbody></table><p>Setup comes first and is its own session: installing the toolkit, cloning this repository, a project to write to and the connection file, with the check green. Count 30 minutes with a project you already have, 60 to 90 when you import the starting project and set its rights. Steps 1 to 3 of Guide A are that session.</p><p>Where the times come from: the minutes a workshop planned per step, and what it measured where it measured (the median over about forty projects for the setup and the first two build steps). The ranges add room for a first time. Nobody ran Guide B or C under measurement; their times are the workshop&#x27;s plan. A test run adjusts them.</p></section>
+<section class="g-plain"><h2>What you need</h2><table class="g-table"><thead><tr><th></th><th>What</th><th>Check</th></tr></thead><tbody><tr><td>Required</td><td>A FirstSpirit <strong>development</strong> project with the REST API enabled, a login that may write in it, its project ID. Never production, never customer data. No project? Import <code>project-export/</code>, its README says how</td><td><code>scripts/check-connection.py</code></td></tr><tr><td>Required</td><td>An AI coding assistant with the toolkit installed: Claude Code, GitHub Copilot CLI, Codex, Gemini CLI or Cursor, with your own licence. The install lines are in the repository README under <em>What you need</em>; the toolkit README wins when they differ</td><td><code>scripts/check-skills.py</code></td></tr><tr><td>Required</td><td><code>git</code>, <code>python3</code> 3.9 or newer, <code>curl</code>, <code>jq</code>. On Windows a bash-like shell (Git Bash or WSL) for the commands</td><td><code>scripts/check-prerequisites.sh</code></td></tr><tr><td>Guide B</td><td>Node.js, an active LTS release, with npm; a server with CaaS Connect and the Navigation Service (the FirstSpirit Cloud has both)</td><td>the same script</td></tr><tr><td>Import of the starting project</td><td>Java 21 or newer and fs-cli, see <code>project-export/README.md</code></td><td>the same script</td></tr></tbody></table><p>Run the machine check from the repository root. It reads versions, installs nothing and sends nothing but one request to github.com:</p><div class="g-code"><div class="g-label">bash</div><div class="g-box"><pre>scripts/check-prerequisites.sh</pre></div></div></section>
+<section class="g-plain"><h2>How the guides are written</h2><p>Every step is a goal, a time, a few numbered tasks and a &quot;Done when&quot;. Each task is marked with its lane: <strong>Build</strong> is the assistant with the connection, <strong>Design</strong> a second assistant that only reads and decides, <strong>By hand</strong> the FirstSpirit client or your browser. A prompt is pasted as it is; &quot;See&quot; says what the project shows afterwards. When something fails, open <code>WHEN-STUCK.md</code>: it is sorted by symptom and names the prompts that fix most of it. The guides hold no exceptions, on purpose.</p><p>Each guide has an <code>.html</code> twin next to it: the same text as a page with one drop-down per step and a Copy button on every prompt. Open it from the file system or from GitHub, nothing to install.</p></section>
+<section class="g-plain"><h2>What was tested, and what not</h2><p>The path was walked at a workshop in November 2026 by about forty people, mostly with Claude Code on macOS, with toolkit 0.8.0 and version 0.1.0 of this repository. Since then the connect step expects the REST client the toolkit ships from 0.8.2 on, and the three guides took the workshop&#x27;s two days apart. Other assistants and Windows have their commands here but were not run through the whole path. If you are the first, the session-report issue form is the place to say what broke.</p></section>
+<section class="g-plain"><h2>Good to know</h2><ul><li><p>The customer, the brand, the texts and the images are fictional and AI-generated; <code>LICENSES.md</code> says what you may do with them.</p></li><li><p>You see your page in the ContentCreator preview of your own project; nothing is hosted for you.</p></li><li><p>No customer data and no real credentials in anything you build. The connection file stays out of Git; the hook checks.</p></li><li><p>A solution of Guide A may exist next to you (a workshop has one). Keep it closed until step 11; the assistant does too.</p></li></ul></section>
+<p class="g-foot">Generated from <code>START-HERE.md</code> by <code>scripts/build-guide-html.py</code>; the Markdown is the source, edit it there and rebuild.
+Open all steps: <a href="?open=all">?open=all</a>.</p>
+</main>
+<script>
+(function () {
+  var KEY = "rr-guide-start-here-md";
+  var done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+  function copyText(text, btn) {
+    function ok() { var o = btn.textContent; btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = o; }, 1400); }
+    function fallback() { var t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (e) {} document.body.removeChild(t); }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(ok, fallback); } else { fallback(); }
+  }
+  [].forEach.call(document.querySelectorAll('.g-box'), function (box) {
+    var pre = box.querySelector('pre'), b = document.createElement('button');
+    b.type = 'button'; b.className = 'rr-btn g-copy'; b.textContent = 'Copy';
+    b.addEventListener('click', function () { copyText(pre.textContent, b); });
+    box.appendChild(b);
+  });
+  var openAll = /[?&]open=all/.test(location.search);
+  [].forEach.call(document.querySelectorAll('details.g-step'), function (d, i) {
+    var id = d.id, cb = d.querySelector('.g-done input');
+    if (done[id]) d.classList.add('is-done');
+    if (openAll || (i === 0 && !done[id])) d.open = true;
+    if (location.hash === '#' + id) d.open = true;
+    if (cb) { cb.checked = !!done[id]; cb.addEventListener('change', function () { done[id] = cb.checked; d.classList.toggle('is-done', cb.checked); try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }); }
+  });
+  window.addEventListener('hashchange', function () { var d = document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') d.open = true; });
+})();
+</script>
+</body>
+</html>

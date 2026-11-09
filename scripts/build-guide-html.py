@@ -8,8 +8,9 @@ to it, so it opens from GitHub, a download or the file system without a build.
 
 The Markdown subset it reads (what the guides use, nothing more): "# " title, "## " sections, "---" rules, paragraphs, "> "
 block quotes (rendered as a prompt to copy), fenced code (rendered as a command to copy), "- " and "1. " lists with indented
-continuation lines (a fence or a quote inside an item is fine), inline `code`, **bold** and [text](url). The design system is
-linked by a path relative to the page (--assets, default design-system), not copied.
+continuation lines (a fence or a quote inside an item is fine), pipe tables, inline `code`, **bold** and [text](url). A paragraph
+"**Time.** ..." right after a step heading becomes the step's time badge; "*While it runs:* ..." is a reading task for the wait.
+The design system is linked by a path relative to the page (--assets, default design-system), not copied.
 """
 import argparse
 import html
@@ -54,6 +55,12 @@ PAGE = """<!DOCTYPE html>
   .g-see p:last-child{{margin:0}}
   .g-stop{{background:var(--rr-tint-gelb);border:3px solid var(--rr-blau);border-radius:var(--rr-radius-md);padding:var(--rr-space-4);margin:0 0 var(--rr-space-4);max-width:46rem}}
   .g-stop p:last-child{{margin:0}}
+  .g-time{{margin-left:var(--rr-space-3);font-size:var(--rr-text-xs);font-weight:800;letter-spacing:.05em;color:var(--rr-blau);background:var(--rr-tint-cyan);border-radius:999px;padding:.25em .8em;white-space:nowrap}}
+  .g-time-note{{font-size:var(--rr-text-sm);color:rgba(11,45,107,.8)}}
+  .g-wait{{border-left:4px solid var(--rr-gelb);padding-left:var(--rr-space-3);font-size:var(--rr-text-sm)}}
+  .g-table{{border-collapse:collapse;margin:0 0 var(--rr-space-4);font-size:var(--rr-text-sm);max-width:52rem}}
+  .g-table th,.g-table td{{border:2px solid rgba(11,45,107,.2);padding:.5em .8em;text-align:left;vertical-align:top}}
+  .g-table th{{background:var(--rr-tint-cyan);color:var(--rr-blau)}}
   .g-opt{{margin-left:var(--rr-space-3);font-size:var(--rr-text-xs);font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--rr-pink-ink);border:2px solid var(--rr-pink-ink);border-radius:999px;padding:.2em .7em;white-space:nowrap}}
   .g-body > ol.g-tasks{{list-style:none;padding-left:0;max-width:52rem;counter-reset:task}}
   .g-tasks > li{{counter-increment:task;position:relative;border-left:8px solid var(--rr-blau);background:var(--rr-tint-cyan);border-radius:var(--rr-radius-md);padding:var(--rr-space-3) var(--rr-space-4) var(--rr-space-3) var(--rr-space-5);margin:0 0 var(--rr-space-3)}}
@@ -159,7 +166,8 @@ def _bold_links(s):
 # ---------------------------------------------------------------- blocks
 
 def parse(lines):
-    """A list of blocks: ('h1'|'h2', text) ('p', text) ('quote', text) ('code', lang, text) ('ul'|'ol', [items]) ('hr',).
+    """A list of blocks: ('h1'|'h2', text) ('p', text) ('quote', text) ('code', lang, text) ('ul'|'ol', [items]) ('table', rows)
+    ('hr',).
     An item is itself a list of blocks."""
     blocks, i, n = [], 0, len(lines)
     while i < n:
@@ -180,6 +188,14 @@ def parse(lines):
                 body.append(lines[i]); i += 1
             i += 1
             blocks.append(("code", lang, "\n".join(body)))
+        elif line.startswith("|"):
+            rows = []
+            while i < n and lines[i].startswith("|"):
+                cells = [c.strip() for c in lines[i].strip().strip("|").split("|")]
+                if not all(re.fullmatch(r":?-+:?", c) for c in cells):
+                    rows.append(cells)
+                i += 1
+            blocks.append(("table", rows))
         elif line.startswith(">"):
             body = []
             while i < n and lines[i].startswith(">"):
@@ -217,7 +233,7 @@ def parse(lines):
             blocks.append((kind, items))
         else:
             body = []
-            while i < n and lines[i].strip() and not re.match(r"(#|>|```|- |\d+\. |---$)", lines[i]):
+            while i < n and lines[i].strip() and not re.match(r"(#|>|```|- |\d+\. |\||---$)", lines[i]):
                 body.append(lines[i].strip()); i += 1
             blocks.append(("p", " ".join(body)))
     return blocks
@@ -234,6 +250,7 @@ def code_block(label, text, prompt=False):
 LEAD_SEE = ("**You should see", "**If the test failed", "**Empty project", "**Only now the solution", "**Optional:")
 LEAD_STOP = ("**Good enough to stop here",)
 LEAD_CHECK = ("**Done when",)
+LEAD_TIME = "**Time.**"
 LANES = {"Build": "build", "Design": "design", "By hand": "hand", "Headless": "build", "Project": "project"}
 LANE_RE = re.compile(r"^\*\*(%s)\.\*\*\s*" % "|".join(re.escape(k) for k in LANES))
 
@@ -255,6 +272,11 @@ def render_blocks(blocks, counters):
                 out.append('<div class="g-see"><p>%s</p></div>' % inline(text)); continue
             elif text.startswith("*See:*"):
                 cls = ' class="g-see-line"'
+            elif text.startswith("*While it runs:*"):
+                cls = ' class="g-wait"'
+            elif text.startswith(LEAD_TIME):
+                cls = ' class="g-time-note"'
+                text = text[len(LEAD_TIME):].strip()
             m = LANE_RE.match(text)
             if m:
                 lane = LANES[m.group(1)]
@@ -277,6 +299,12 @@ def render_blocks(blocks, counters):
                 items.append('<li%s>%s</li>' % (' class="g-lane-%s"' % lane if lane else "", inner))
             cls = ' class="g-stuck"' if stuck else (' class="g-tasks"' if kind == "ol" and lanes else "")
             out.append("<%s%s>%s</%s>" % (kind, cls, "".join(items), kind))
+        elif kind == "table":
+            rows = b[1]
+            if rows:
+                head = "".join("<th>%s</th>" % inline(c) for c in rows[0])
+                body = "".join("<tr>%s</tr>" % "".join("<td>%s</td>" % inline(c) for c in r) for r in rows[1:])
+                out.append('<table class="g-table"><thead><tr>%s</tr></thead><tbody>%s</tbody></table>' % (head, body))
         elif kind == "hr":
             pass
         elif kind == "h2":
@@ -303,6 +331,13 @@ def build(md_text, source_name, assets=ASSETS):
     parts, nav, steps = [], [], 0
     for s in sections:
         m = re.match(r"(\d+)\.\s+(.*)", s["title"])
+        time = ""
+        if m and s["blocks"] and s["blocks"][0][0] == "p" and s["blocks"][0][1].startswith(LEAD_TIME):
+            # the first sentence is the badge, the rest (the source of the number) stays in the body
+            text = s["blocks"][0][1][len(LEAD_TIME):].strip()
+            first, _, rest = text.partition(". ")
+            time = '<span class="g-time">%s</span>' % inline(first.rstrip("."))
+            s["blocks"] = ([("p", LEAD_TIME + " " + rest)] if rest.strip() else []) + s["blocks"][1:]
         body = render_blocks(s["blocks"], counters)
         if m:
             steps += 1
@@ -313,9 +348,9 @@ def build(md_text, source_name, assets=ASSETS):
             nav.append('<a href="#%s">%s</a>' % (sid, html.escape(m.group(1))))
             parts.append(
                 '<details class="g-step" id="%s"><summary class="g-head"><span class="g-num">%s</span>'
-                '<h2 class="g-title">%s</h2>%s<span class="g-chev">&#9654;</span></summary><div class="g-body">%s'
+                '<h2 class="g-title">%s</h2>%s%s<span class="g-chev">&#9654;</span></summary><div class="g-body">%s'
                 '<label class="g-done"><input type="checkbox"><span>I am done with this (only you see this)</span></label>'
-                '</div></details>' % (sid, html.escape(m.group(1)), inline(stitle), opt, body))
+                '</div></details>' % (sid, html.escape(m.group(1)), inline(stitle), time, opt, body))
         else:
             parts.append('<section class="g-plain"><h2>%s</h2>%s</section>' % (inline(s["title"]), body))
     key = "rr-guide-" + re.sub(r"[^a-z0-9]+", "-", source_name.lower())

@@ -105,5 +105,45 @@ class BuildTests(unittest.TestCase):
             self.assertEqual(mod.main(["--check", str(src)]), 1)
 
 
+
+
+class TimeAndTable(unittest.TestCase):
+    MD = """# T
+
+## 1. Step
+
+**Time.** About 12 minutes. The workshop measured 10.
+
+**Goal.** G.
+
+1. **Build.** Do.
+
+*While it runs:* read something.
+
+**Done when** done.
+
+## Parts
+
+| Guide | Time |
+|---|---|
+| A | 2 h |
+| B | 1 h |
+"""
+
+    def test_time_badge_and_note(self):
+        page = mod.build(self.MD, "T.md")
+        self.assertIn('<span class="g-time">About 12 minutes</span>', page)
+        self.assertIn('<p class="g-time-note">The workshop measured 10.</p>', page)
+        self.assertIn('<p class="g-wait">', page)
+
+    def test_table(self):
+        blocks = mod.parse(self.MD.splitlines())
+        table = [b for b in blocks if b[0] == "table"][0]
+        self.assertEqual(table[1], [["Guide", "Time"], ["A", "2 h"], ["B", "1 h"]])
+        page = mod.build(self.MD, "T.md")
+        self.assertIn("<th>Guide</th>", page)
+        self.assertIn("<td>2 h</td>", page)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,6 +1,7 @@
 # Guide C: making it yours
 
-Three steps, open-ended by design. RheinRausch is your prospect. Instead of a pitch deck you put your pitch into the page you
+Three steps, about an hour, open-ended by design. The times are the workshop's plan; nobody reached this part there, so
+treat them as estimates. RheinRausch is your prospect. Instead of a pitch deck you put your pitch into the page you
 built in Guide A: one section that answers five questions, from what you understood to what makes you special, in your own
 words. Then you make the project ready for someone who has never seen it, so they can try FirstSpirit themselves. Guide B
 (headless) is not needed for this; if you built the app, it renders the new section too.
@@ -15,6 +16,8 @@ Prefer a page? `GUIDE-C.html` next to this file is the same text with one drop-d
 ---
 
 ## 1. Plan the pitch section
+
+**Time.** About 10 minutes.
 
 **Goal.** A decision file for the pitch section: which fields are yours, which texts are fixed, and how its stylesheet reaches
 the page.
@@ -39,6 +42,8 @@ the page.
 ---
 
 ## 2. Build the section with your pitch
+
+**Time.** 20 to 40 minutes, most of it your own writing. The workshop planned 30 for the plan and the build together.
 
 **Goal.** The pitch section is on your page with your own text, styled like the rest of the page.
 
@@ -78,6 +83,8 @@ sentence what makes your pitch different.
 ---
 
 ## 3. Ready for RheinRausch
+
+**Time.** About 20 minutes plus the fixes you choose. Planned 20.
 
 **Goal.** Someone who has never seen your project can open it, fill a form in it without asking you, and see a page with no
 test leftovers.

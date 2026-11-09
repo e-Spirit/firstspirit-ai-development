@@ -26,6 +26,15 @@ The version is also in `skills.lock` (`# version:`); the two are kept equal.
   from a decision file with the person's own text, the review as the prospect, access for a reader group with
   `scripts/project-rights.py`. Its handout files come from the workshop repository's main branch into the design system:
   `fragments/pitch.html`, `css/pitch.css`, `content/pitch.json` (a row in the fragments README).
+- `examples/rheinrausch/START-HERE.md`: the start page of the example. The idea in four lines, the three guides with what each
+  builds, teaches, needs and takes, the prerequisites with the check for each, how the guides are written, what was tested at
+  the workshop and what not. `scripts/check-prerequisites.sh` (from the workshop's download, event lines removed, python3
+  added) checks the machine. Every step of the three guides carries a `**Time.**` line: the workshop's planned minutes, what it
+  measured where it measured (steps 1 to 5 of Guide A), a range for a first time; Guides B and C say that nobody ran them under
+  measurement. The HTML twins show the first sentence as a badge in the step header. The "while it runs" reading tasks of the
+  workshop page are back as one line per step, and the handover of the workshop repository (2026-11-09) left three
+  corrections in Guide A (setup is its own session, the order inside a step does not matter across lanes, step 11 names the
+  session-report form) and one in Guide B (keep a screenshot: the project holds nothing of the headless part).
 - `examples/rheinrausch/WHEN-STUCK.md`: every "stuck" entry of both live pages, sorted by symptom (try this first, connection
   file, the two terminals, media, templates and preview, logs, headless, the pitch), with the prompts that fix most of it,
   plus the seeds of the guides plan (printed `$CMS_` tags, the approval nobody gives, empty image fields, the link PATCH 400)

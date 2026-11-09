@@ -1,6 +1,7 @@
 # Guide B: the same page, headless
 
-Four steps, about an hour of your own time; the assistant works longer. Your page from Guide A becomes a small web app (PWA)
+Four steps, about an hour of your own time; the assistant works longer. The times are the workshop's plan; nobody ran this
+part there, so treat them as estimates. Your page from Guide A becomes a small web app (PWA)
 that reads the content from the delivery layer and is still edited in the ContentCreator preview. Most of it is the agent's
 work: you connect it and let it build while you do something else.
 
@@ -17,6 +18,8 @@ Prefer a page? `GUIDE-B.html` next to this file is the same text with one drop-d
 ---
 
 ## 1. Where did we stop?
+
+**Time.** About 5 minutes.
 
 **Goal.** You know where your project stands after Guide A.
 
@@ -37,6 +40,8 @@ Prefer a page? `GUIDE-B.html` next to this file is the same text with one drop-d
 ---
 
 ## 2. Connect the headless side
+
+**Time.** About 10 minutes by hand, plus the sync if the project was never synced.
 
 **Goal.** Your connection file also holds the delivery-layer addresses and keys, and a read-only request to your preview
 content works.
@@ -90,6 +95,8 @@ content works.
 
 ## 3. A basic PWA, and the preview in your project
 
+**Time.** About 20 minutes of your own time. The assistant's first app takes 10 to 20 on top.
+
 **Goal.** A basic web app on your machine shows your page from the delivery layer, and your project's preview shows that app.
 
 1. **Headless.** The app goes into a new folder next to your clone, not inside it, so no key ends up in the repository. The
@@ -109,11 +116,14 @@ content works.
 3. **By hand.** Open your page in the ContentCreator preview. Change a text in the form, save, look at the preview.
    *See:* the app in the preview, and the change in it.
 
-**Done when** your ContentCreator preview shows the app with your content, and a change in the form changes what you see.
+**Done when** your ContentCreator preview shows the app with your content, and a change in the form changes what you see. Keep a
+screenshot or the localhost address: nothing of this part is in the project itself.
 
 ---
 
 ## 4. Let the agent build it, then leave it
+
+**Time.** 5 minutes to start it; then 30 to 60 minutes of the assistant's time while you do something else.
 
 **Goal.** The agent rebuilds your page as a PWA and adds editing in the preview. You do something else meanwhile.
 

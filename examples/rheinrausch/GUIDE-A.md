@@ -1,13 +1,15 @@
 # Guide A: the RheinRausch page, built with your assistant
 
-Twelve steps, two to three hours, in as many sessions as you like. You build the RheinRausch one-pager in your own FirstSpirit
+Twelve steps, about two hours of planned time and three to four the first time, in as many sessions as you like. You build the RheinRausch one-pager in your own FirstSpirit
 project with an AI assistant and the FirstSpirit AI Toolkit, and learn the loop that makes this work: decide, build, read back,
-look, keep. Steps 9, 10 and 12 are optional. The guide comes from a workshop; the pace is now yours.
+look, keep. Steps 9, 10 and 12 are optional. Steps 1 to 3 are setup: do them in a session of their own, before you build. The guide comes
+from a workshop; the pace is now yours, and each step says how long it took there.
 
 Three lanes, marked on every task. **Build**: the assistant with your connection; it creates everything over REST. **Design**:
 a second assistant in the same folder, from step 4 on; it only reads and decides and writes the files in `decisions/`. **By
 hand**: the FirstSpirit client or your browser. The two assistants never talk; the decision files keep them in step. Do not wait
-for a build to finish before you start the design task next to it. Commands are for bash or zsh; on Windows use Git Bash or
+for a build to finish before you start the design task next to it: the order of the tasks inside a step does not matter when
+they are in different lanes. Commands are for bash or zsh; on Windows use Git Bash or
 WSL.
 
 Prompts are pasted as they are. "My session name" is the name you give the assistant in step 1. When something fails, open
@@ -20,10 +22,13 @@ Prefer a page? `GUIDE-A.html` next to this file is the same text with one drop-d
 
 ## 1. The repository and the assistant
 
+**Time.** About 10 minutes with the toolkit installed. Installing it is in `START-HERE.md`; count 20 more the first time.
+
 **Goal.** The repository is on your machine, your assistant has the FirstSpirit skills and has read the rules.
 
 1. **By hand.** Clone the repository into your home folder and switch on the checks that run before every commit (once per
-   clone; the README's quick start has the same).
+   clone; the README's quick start has the same). No Git? On the GitHub page choose Code, Download ZIP, unpack it into your
+   home folder as `firstspirit-ai-development`, and skip the hook line.
    ```bash
    git clone https://github.com/e-Spirit/firstspirit-ai-development.git ~/firstspirit-ai-development
    ```
@@ -51,6 +56,9 @@ Prefer a page? `GUIDE-A.html` next to this file is the same text with one drop-d
 
 ## 2. Your project and the connection file
 
+**Time.** About 10 minutes with a project you may write to. The import of the starting project and the rights add 30 to
+45.
+
 **Goal.** You have a development project you may write to, and a connection file for it that passes the check with no value
 printed.
 
@@ -75,12 +83,18 @@ printed.
    > means and what I have to change, one fix per line. If everything passes, say which project name it shows and ask me to
    > confirm that it is my own project. Change nothing.
 
+*While it runs:* open `design-system/content/experiences.json` and read the six experiences. You build them as cards in
+step 8.
+
 **Done when** the check passes on every line with your project's name at the end, and the file is `connection.env` in the
 repository root, never committed.
 
 ---
 
 ## 3. Connect, test, debug
+
+**Time.** About 15 minutes. At the workshop steps 1 to 3 together took an hour against the 30 planned, every time for a
+setup fault that `WHEN-STUCK.md` lists; do them in a session of their own.
 
 **Goal.** The assistant reads your project and writes your session name on the Hello World page. If something fails, you find
 the cause with a prompt, not by guessing.
@@ -122,6 +136,8 @@ the cause with a prompt, not by guessing.
    > Update STATE.md in this folder (create it if it is missing): Done, Open (anything that failed or you were unsure about),
    > Next (build the templates, starting with the design assets). No secret and nothing else.
 
+*While it runs:* open `design-system/content/site.json` and read the hero and the filter texts.
+
 **Done when** the Hello World page greets you by name in your project and `STATE.md` has Done, Open and Next.
 
 **Empty project instead of the starting project?** There is no Hello World yet. Before task 2, paste: "Create a page
@@ -131,6 +147,8 @@ Hello World from it and a page reference for it in the site store. Read everythi
 ---
 
 ## 4. Images and stylesheets
+
+**Time.** About 12 minutes. The workshop measured 10 (median of the projects that got here).
 
 **Goal.** The six images are in your project and the stylesheets point at the media. In parallel the design terminal opens and
 decides the page template.
@@ -174,12 +192,16 @@ decides the page template.
    own, switch it on in SiteArchitect on each stylesheet the assistant named (a setting of the medium); REST and the
    ContentCreator cannot.
 
+*While it runs:* open `design-system/css/components.css` and find a ribbon and the card icons. Which file does each use?
+
 **Done when** six images are in the media store, the stylesheets are rewritten and still CSS files, and `decisions/home.md`
 exists with your answers. You can say in one sentence what REST could do here and what it could not.
 
 ---
 
 ## 5. The first look and the scope
+
+**Time.** About 15 minutes. The workshop measured 13.
 
 **Goal.** A first page shows the RheinRausch design with logos, fonts and colours, in one page template with a content area for
 the sections. While it builds, the design terminal writes the scope and you take two decisions about it.
@@ -212,6 +234,8 @@ the sections. While it builds, the design terminal writes the scope and you take
    side. Compare logos, fonts, colours, header and footer. Fix what is missing before you go on.
    *See:* the header with the logo, the navigation and the footer in the RheinRausch fonts and colours, like the reference.
 
+*While it runs:* look at `design-system/reference/index.html`: which parts are the same on every page, which are content?
+
 **Done when** your page looks like the reference's frame, its form has a content area you can add a section to in the
 ContentCreator, and `decisions/scope.md` holds your answers. You can say why the link template comes before the hero.
 
@@ -220,6 +244,8 @@ ContentCreator, and `decisions/scope.md` holds your answers. You can say why the
 ---
 
 ## 6. Move header and footer out
+
+**Time.** 15 to 25 minutes. The build prompt alone runs 3 to 4; the workshop planned 15 and nobody was done then.
 
 **Goal.** Header and footer leave the page template and become shared content every page reads. The page looks exactly as
 before. You decide the hero while it builds.
@@ -249,12 +275,17 @@ before. You decide the hero while it builds.
    global content page of the header from now on: in SiteArchitect under Global Store, in the ContentCreator through the edit
    markers in the preview.
 
+*While it runs:* in the client, open the global content page of the header and look at the navigation items. Who edits
+them later?
+
 **Done when** the preview looks the same as before, header and footer come from their own global content pages, and
 `decisions/hero.md` holds your answers.
 
 ---
 
 ## 7. The hero
+
+**Time.** 12 to 20 minutes. Planned 12 at the workshop.
 
 **Goal.** The hero section template and your page with a filled hero. You decide the card and the grid while it builds.
 
@@ -281,6 +312,8 @@ before. You decide the hero while it builds.
 4. **By hand.** Look at the preview. Change the headline in the form and watch it follow.
    *See:* the hero with photo, headline, accent, button, side image and sticker, like the reference.
 
+*While it runs:* change the hero headline in the preview or the form. Where does the text come from?
+
 **Done when** the hero looks like the reference and `decisions/card.md` and `decisions/grid.md` hold your answers.
 
 **Good enough to stop here** for a second session.
@@ -288,6 +321,9 @@ before. You decide the hero while it builds.
 ---
 
 ## 8. The experience grid and its cards
+
+**Time.** 20 to 40 minutes. Planned 22; at the workshop steps 6 to 8 took 30 to 40 minutes more than their 49 planned, so
+stop after step 7 if the time is up.
 
 **Goal.** The card and grid section templates, six cards inside one grid on your page, a restricted content area, a working
 filter and dialog. This is the Must tier of the brief.
@@ -309,12 +345,17 @@ filter and dialog. This is the Must tier of the brief.
 4. **By hand.** Open the preview. Click a card, use a filter.
    *See:* six cards, each in its colour with its icon; the dialog opens with the icon; a filter hides cards.
 
+*While it runs:* add a seventh experience of your own. Which line does it get? What would a new line cost: a CSS class, a
+script entry, a template change?
+
 **Done when** six cards sit in the grid in the right colours, the dialog opens, one filter works, and the check lists no
 missing experience.
 
 ---
 
 ## 9. The rest of the page: let the assistant run (optional)
+
+**Time.** 15 to 25 minutes, most of it the assistant's. Planned 15.
 
 **Goal.** The reference page has three more sections: the customer quote, the three goals and the business band. This time you
 do not decide first: one prompt lets the assistant decide, build and fill all three, and you review afterwards. Compare how that
@@ -353,6 +394,8 @@ decided differently.
 
 ## 10. Tidy the forms and hand over the snippets (optional)
 
+**Time.** 12 to 20 minutes. Planned 12; in a test run the assistant regrouped nine forms in 4.
+
 **Goal.** The forms of your templates are grouped and ordered for an editor without losing any content, and the snippets REST
 cannot create are written down for you to add by hand.
 
@@ -379,11 +422,16 @@ cannot create are written down for you to add by hand.
    preview unchanged. Then create the snippets from `decisions/snippets.md`: ContentCreator, Template Development, Section
    templates, your template, Snippets; in SiteArchitect the Snippet tab of the template.
 
+*While it runs:* open the hero form in the ContentCreator and think: who fills this form, and in which order do they
+expect the fields?
+
 **Done when** the forms are grouped and ordered, nothing is missing on your page, and the snippets exist in the client.
 
 ---
 
 ## 11. Look, compare, release, keep
+
+**Time.** 10 to 15 minutes. Planned 10.
 
 **Goal.** Your page is released, you compare it with the reference and with the solution if you have one, you read what the
 template log says, and you leave the folder in a state a next session can pick up.
@@ -410,7 +458,8 @@ template log says, and you leave the folder in a state a next session can pick u
    > choice recorded in decisions/ or a gap. Change nothing in either project.
 
 5. **Build.** Close the session: `STATE.md` (Done, Open, Next) and a copy of what was sent in `templates/<name>/`, as
-   `AGENTS.md` asks. Write down the three things that blocked you or took longest.
+   `AGENTS.md` asks. Write down the three things that blocked you or took longest; the session-report issue form of this
+   repository takes exactly those three, with or without the logs of step 12.
 
 **Done when** the page is released with its title set, you can say what differs from the reference and why, and `STATE.md`
 is current.
@@ -418,6 +467,8 @@ is current.
 ---
 
 ## 12. Share your logs (optional)
+
+**Time.** 5 to 10 minutes. Planned 5.
 
 **Goal.** You decide whether to hand over the logs of your session. Nothing depends on it. It helps improve the toolkit and this
 repository.
