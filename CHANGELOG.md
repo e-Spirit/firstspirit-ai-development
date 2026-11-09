@@ -35,6 +35,10 @@ The version is also in `skills.lock` (`# version:`); the two are kept equal.
   workshop page are back as one line per step, and the handover of the workshop repository (2026-11-09) left three
   corrections in Guide A (setup is its own session, the order inside a step does not matter across lanes, step 11 names the
   session-report form) and one in Guide B (keep a screenshot: the project holds nothing of the headless part).
+- `examples/rheinrausch/FACILITATOR.md`: for whoever runs the guides with a group, from the workshop's facilitator script
+  and FAQ with the event removed: why the guides are built this way, the rhythm of a step (say, demo, wait, check) and the
+  presenter rules, what to prepare (setup as homework, a project per person with the rights, the projector), per step the
+  opening line and what went wrong in the room, the questions a room asks, the close, what to record. HTML twin, gate G6.
 - `examples/rheinrausch/solution/`: the decision files and the thirteen templates (form, channel source, rules; the three
   rewritten stylesheets) of the run of 2026-11-04, with a README on what it is, what was not checked and how to start Guide B
   or C from it. Rule 8 of the example's `AGENTS.md`, step 11 of Guide A, the start page and the README name the folder.

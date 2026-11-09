@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running the guides with a group</title>
+<link rel="stylesheet" href="design-system/css/tokens.css">
+<link rel="stylesheet" href="design-system/css/components.css">
+<link rel="stylesheet" href="design-system/css/extras.css">
+<style>
+  .g-wrap{max-width:60rem;margin:0 auto;padding:var(--rr-space-6) var(--rr-space-5) var(--rr-space-9)}
+  .g-hero h1{font-size:clamp(2rem,6vw,3rem);margin:0 0 var(--rr-space-4)}
+  .g-intro{max-width:46rem}
+  .g-intro p{margin:0 0 var(--rr-space-3)}
+  .g-nav{font-size:var(--rr-text-sm);margin:var(--rr-space-4) 0 var(--rr-space-6)}
+  .g-nav a{color:var(--rr-blau);font-weight:700}
+  .g-step{background:#fff;border:3px solid var(--rr-blau);border-radius:var(--rr-radius-lg);box-shadow:var(--rr-shadow-pop);margin-bottom:var(--rr-space-5);overflow:hidden}
+  .g-step.is-done{box-shadow:none}
+  .g-head{display:flex;align-items:center;gap:var(--rr-space-4);padding:var(--rr-space-4) var(--rr-space-5);cursor:pointer;list-style:none}
+  .g-head::-webkit-details-marker{display:none}
+  .g-num{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--rr-blau);color:var(--rr-gelb);font:800 1.1rem/1 var(--rr-font-heading)}
+  .g-step.is-done .g-num{background:var(--rr-gruen);color:var(--rr-ink)}
+  .g-title{font:800 var(--rr-text-lg)/1.15 var(--rr-font-heading);color:var(--rr-blau);margin:0}
+  .g-chev{margin-left:auto;color:var(--rr-blau);font-weight:700;transition:transform .15s ease}
+  details[open] > .g-head .g-chev{transform:rotate(90deg)}
+  .g-body{padding:0 var(--rr-space-5) var(--rr-space-5)}
+  .g-body > p, .g-body > ul, .g-body > ol{max-width:46rem}
+  .g-body p{margin:0 0 var(--rr-space-3)}
+  .g-body ul,.g-body ol{margin:0 0 var(--rr-space-3);padding-left:1.3em} .g-body li{margin-bottom:.4em}
+  .g-body li > p{margin:0 0 .4em}
+  .g-goal{font-size:var(--rr-text-lg)}
+  .g-see{background:var(--rr-tint-gruen);border-radius:var(--rr-radius-md);padding:var(--rr-space-4);margin:0 0 var(--rr-space-4);max-width:46rem}
+  .g-see p:last-child{margin:0}
+  .g-stop{background:var(--rr-tint-gelb);border:3px solid var(--rr-blau);border-radius:var(--rr-radius-md);padding:var(--rr-space-4);margin:0 0 var(--rr-space-4);max-width:46rem}
+  .g-stop p:last-child{margin:0}
+  .g-time{margin-left:var(--rr-space-3);font-size:var(--rr-text-xs);font-weight:800;letter-spacing:.05em;color:var(--rr-blau);background:var(--rr-tint-cyan);border-radius:999px;padding:.25em .8em;white-space:nowrap}
+  .g-time-note{font-size:var(--rr-text-sm);color:rgba(11,45,107,.8)}
+  .g-wait{border-left:4px solid var(--rr-gelb);padding-left:var(--rr-space-3);font-size:var(--rr-text-sm)}
+  .g-table{border-collapse:collapse;margin:0 0 var(--rr-space-4);font-size:var(--rr-text-sm);max-width:52rem}
+  .g-table th,.g-table td{border:2px solid rgba(11,45,107,.2);padding:.5em .8em;text-align:left;vertical-align:top}
+  .g-table th{background:var(--rr-tint-cyan);color:var(--rr-blau)}
+  .g-opt{margin-left:var(--rr-space-3);font-size:var(--rr-text-xs);font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--rr-pink-ink);border:2px solid var(--rr-pink-ink);border-radius:999px;padding:.2em .7em;white-space:nowrap}
+  .g-body > ol.g-tasks{list-style:none;padding-left:0;max-width:52rem;counter-reset:task}
+  .g-tasks > li{counter-increment:task;position:relative;border-left:8px solid var(--rr-blau);background:var(--rr-tint-cyan);border-radius:var(--rr-radius-md);padding:var(--rr-space-3) var(--rr-space-4) var(--rr-space-3) var(--rr-space-5);margin:0 0 var(--rr-space-3)}
+  .g-tasks > li::before{content:counter(task);position:absolute;left:-1.2rem;top:.6rem;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--rr-blau);color:#fff;font:800 .85rem/1.7rem var(--rr-font-heading);text-align:center}
+  .g-tasks > li.g-lane-design,.g-tasks > li.g-lane-project{border-left-color:var(--rr-pink-ink);background:var(--rr-tint-pink)}
+  .g-tasks > li.g-lane-design::before,.g-tasks > li.g-lane-project::before{background:var(--rr-pink-ink)}
+  .g-tasks > li.g-lane-hand{border-left-color:var(--rr-gelb);background:var(--rr-tint-gelb)}
+  .g-tasks > li.g-lane-hand::before{background:var(--rr-gelb);color:var(--rr-ink)}
+  .g-lane{display:inline-block;font-size:var(--rr-text-xs);font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--rr-blau);margin-right:.5em}
+  .g-lane-design .g-lane,.g-lane-project .g-lane{color:var(--rr-pink-ink)}
+  .g-see-line{border-left:4px solid var(--rr-gruen);padding-left:var(--rr-space-3);font-size:var(--rr-text-sm)}
+  .g-check{background:var(--rr-tint-gruen);border:3px solid var(--rr-gruen);border-radius:var(--rr-radius-md);padding:var(--rr-space-4);margin:var(--rr-space-4) 0;max-width:46rem;font-weight:700}
+  .g-check p:last-child{margin:0}
+  .g-stuck > li{list-style:none;border:2px solid rgba(11,45,107,.25);border-radius:var(--rr-radius-sm);padding:var(--rr-space-3) var(--rr-space-4);margin:0 0 var(--rr-space-2)}
+  .g-stuck{padding-left:0 !important;max-width:52rem !important}
+  .g-code{margin:0 0 var(--rr-space-4);max-width:52rem}
+  .g-box{position:relative}
+  .g-code .g-label{font-weight:700;color:var(--rr-blau);margin-bottom:var(--rr-space-2);font-size:var(--rr-text-sm);text-transform:uppercase;letter-spacing:.1em}
+  .g-code pre{margin:0;background:var(--rr-ink);color:#E8ECF8;border-radius:var(--rr-radius-sm);padding:var(--rr-space-4);padding-right:90px;overflow:auto;font:500 .875rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+  .g-code.g-prompt pre{background:var(--rr-blau)}
+  .g-copy{position:absolute;top:var(--rr-space-2);right:var(--rr-space-2)}
+  .g-copy.rr-btn{padding:.45em .9em;font-size:var(--rr-text-xs);box-shadow:2px 2px 0 var(--rr-blau);border-width:2px}
+  code{font:500 .9em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--rr-tint-cyan);padding:.1em .35em;border-radius:4px}
+  pre code{background:none;padding:0;font:inherit}
+  .g-done{display:flex;align-items:center;gap:var(--rr-space-3);margin-top:var(--rr-space-4);font-weight:700}
+  .g-done input{width:22px;height:22px;accent-color:var(--rr-gruen)}
+  .g-plain{max-width:46rem;margin:0 0 var(--rr-space-6)}
+  .g-plain h2{font-size:var(--rr-text-lg);color:var(--rr-blau);margin:0 0 var(--rr-space-3)}
+  .g-foot{margin-top:var(--rr-space-7);font-size:var(--rr-text-sm);max-width:46rem}
+</style>
+</head>
+<body>
+<header class="rr-header"><div class="rr-container rr-header__inner">
+<img class="rr-header__logo" src="design-system/logos/rheinrausch-horizontal-light.svg" alt="RheinRausch">
+<span class="rr-badge rr-badge--flat" style="margin-left:auto"></span>
+</div></header>
+<main class="g-wrap">
+<section class="g-hero">
+<h1>Running the guides with a group</h1>
+<div class="g-intro">
+<p>For the person who stands in front of a room, a team or a training group and takes them through Guide A, and perhaps B and C. The guides are written for a reader alone; this page adds what a room needs: the rhythm, what to say per step, what to watch for, and what to prepare. It comes from a workshop with about forty people in November 2026 and keeps only what applies outside that room.</p>
+</div>
+<p class="g-nav"></p>
+</section>
+<section class="g-plain"><h2>Why the guides are built this way</h2><table class="g-table"><thead><tr><th>What</th><th>Why</th></tr></thead><tbody><tr><td>The assistant creates everything over REST and hands over only what REST cannot do (snippets, media folders)</td><td>The room sees the API&#x27;s reach and its limits on the same page</td></tr><tr><td>The rules live in the two <code>AGENTS.md</code> files; the prompts stay short</td><td>The prompts show how to ask; the rules keep every assistant inside the lines</td></tr><tr><td>Two terminals from step 4: Build and Design, each with a role prompt once; decision files are the hand-over between them</td><td>Nobody waits for a build; the person decides the next template while the last one is created</td></tr><tr><td>Fixed template names, eight in the scope of Guide A</td><td>Prompts, fragments and the solution agree; a room can compare results</td></tr><tr><td>Pre-cut fragments instead of the whole reference page</td><td>The assistant re-read a long page in every step</td></tr><tr><td>The starting project already holds the design files except the six images</td><td>Folder upload is not possible over REST; the images are enough to show the media step</td></tr><tr><td>Exceptions live in <code>WHEN-STUCK.md</code>, not in the guide</td><td>People who are stuck read a symptom list; people who are not do not read exceptions</td></tr></tbody></table></section>
+<section class="g-plain"><h2>The rhythm of a step</h2><table class="g-table"><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>Say</strong></td><td>One or two sentences: what we do and why. The lines below.</td></tr><tr><td><strong>Demo</strong></td><td>You do it live, the prompt on screen, from the HTML twin of the guide.</td></tr><tr><td><strong>Wait</strong></td><td>The room runs it. Helpers walk. You do not talk.</td></tr><tr><td><strong>Check</strong></td><td>A visible result everyone confirms: the guide&#x27;s &quot;Done when&quot;. A hand up, or a helper nods.</td></tr></tbody></table><p>Default pace: 3 minutes demo, 10 minutes room, 1 minute check. The time line of each step is the plan; the measured numbers in it tell you where the room will be slower than you.</p><p>Rules for the presenter: never fix the assistant&#x27;s output with your hands on the projector, re-prompt, the room is learning to steer. When your result differs from someone else&#x27;s, say so and carry on; that is normal. If your demo fails, say so, read the error aloud and re-prompt; a failed demo teaches more than a perfect one. The prompts are English; people may talk to their assistant in any language. Never show a password or open the connection file on the projector.</p></section>
+<section class="g-plain"><h2>Before the session</h2><p>Setup is the step where rooms lose people: at the workshop the first three steps took an hour against the planned 30 minutes, and every cause was a setup fault. So:</p><ul><li><p>Steps 1 to 3 of Guide A are homework, with <code>START-HERE.md</code> and <code>scripts/check-prerequisites.sh</code>. Begin the session with a show of hands on the &quot;Done when&quot; of step 3; a helper takes those who are not there while the room starts step 4.</p></li><li><p>Every participant needs a project to write to. Import <code>project-export/</code> once per person or team and set the rights with <code>scripts/project-rights.py</code> (its README has the order: group, project apps, rights); a fresh project without the rights answers 403 on the first global content page in step 6. Keep one spare project for a catch-up.</p></li><li><p>Projector: terminal at 18 pt, browser at 125 %. Four windows in this order: the guide&#x27;s HTML twin and the reference page, the terminal with the assistant started in <code>examples/rheinrausch</code>, the ContentCreator of your project, the ServerManager.</p></li><li><p>Your own machine passes <code>scripts/check-prerequisites.sh</code>, <code>scripts/check-skills.py</code> and <code>scripts/check-connection.py</code>.</p></li><li><p>A timer the room can see. The stop lines after steps 5 and 7 are where you end a slot that runs out.</p></li><li><p>Headless participants (Guide B) need a server with CaaS Connect and the Navigation Service; check that before you announce it.</p></li></ul></section>
+<section class="g-plain"><h2>Per step: say, check, watch for</h2><p>The &quot;Done when&quot; of each step is the check; this table has the opening line and what went wrong in the room.</p><table class="g-table"><thead><tr><th>Step</th><th>Say</th><th>Watch for</th></tr></thead><tbody><tr><td>1</td><td>&quot;Everything you need is in one repository: the rules your assistant reads, the brief, the design system. Clone it, switch on the secret scan, start your assistant in the example folder.&quot;</td><td>An assistant started in the repository root: it does not know the example&#x27;s <code>AGENTS.md</code>. A skill reported missing although installed: the install location of the assistant is not one the check knows.</td></tr><tr><td>2</td><td>&quot;Your password lives in one file that Git ignores and the assistant never reads; a script checks it and prints the project name, never a value.&quot;</td><td>A wrong project id: the check prints someone else&#x27;s project. Placeholders left in angle brackets. A comment behind a value. A <code>$</code> in the password without single quotes. The file in the wrong folder.</td></tr><tr><td>3</td><td>&quot;First your assistant learns its job: this is your Build terminal. Then the first read, the first write, and the file it uses to remember where you are.&quot;</td><td>401 from lost quotes. The assistant offers to put the password into the shell profile: decline. 403 or 404: check the id first. The rules make it run the connection check before the first write and ask for the project name; that is intended.</td></tr><tr><td>4</td><td>&quot;The design files are already in your project. You add six images and the assistant makes the stylesheets use the project&#x27;s media. While it uploads, open your second terminal, the Design terminal: it never builds, it decides, starting with the page template.&quot;</td><td>A stylesheet that is no longer a CSS file after the rewrite (the prompt checks and restores). Media moved or renamed: the prompts look files up by file name. Upload fails: the images go in by drag and drop. Two terminals confuse the order inside the step: say that the order across lanes does not matter.</td></tr><tr><td>5</td><td>&quot;Three prompts in Build give you a first page that looks like the reference: template, page, markup. Do not watch them run: in Design you get the scope, 25 lines and two questions.&quot;</td><td>The scope prompt pasted into Build. More templates than the scope. A page that does not show in the ContentCreator: the page reference is missing, read back, do not create again.</td></tr><tr><td>6</td><td>&quot;Some things are the same on every page; they live in one place. The link template comes first because the next template points at it. While it builds, you decide the hero next door.&quot;</td><td>An <code>rr_</code> prefix on a created template, page or section: the media keep it, nothing else does. Empty header or footer: the global content page is missing or its media uids are wrong; paste the template log to the assistant. 409 &quot;already exists&quot;: the project was not reset or two sessions built the same objects. 403 here: the rights of the Global Store.</td></tr><tr><td>7</td><td>&quot;A section is a reusable block with a form. The hero has the fields you just decided. Meanwhile: decide the card and the grid.&quot;</td><td>Empty image fields because the images were uploaded after the section: re-run the fill prompt.</td></tr><tr><td>8</td><td>&quot;The card repeats, the grid holds the cards. The card has to exist before the grid can list it, so we build from the inside out. A card is one choice: its line. The line fixes colour, icon and filter.&quot;</td><td>429: six cards are many requests; the role prompt waits once, then the recovery prompt in <code>WHEN-STUCK.md</code> lists what exists and creates the rest. A grid that cannot be saved (card missing). A card without colour (<code>rr-line--&lt;line&gt;</code> missing). Chip labels that are not the five of <code>site.json</code>.</td></tr><tr><td>9</td><td>Only to those who do it: &quot;Until now you decided and the assistant built. Now it decides, builds and fills three sections in one go, and you review afterwards. Notice what you lose and what you gain.&quot;</td><td>The content area restriction from step 8 refusing the new sections (the prompt says to allow them). Section order.</td></tr><tr><td>10</td><td>&quot;A template that works is not a template an editor likes. Group and order the forms without losing a field. The one thing REST cannot create, snippets, you add by hand.&quot;</td><td>A field lost in the regrouping: the prompt reads back every form. A rule whose target moved.</td></tr><tr><td>11</td><td>&quot;Fill what is still empty and release, so the page exists outside the preview. Then compare with the reference, read the log with your assistant, write down what blocked you.&quot;</td><td>A release refused by a rule: the assistant names the field; fill it, do not drop the rule. The ternary: a page that prints <code>$CMS_</code> tags, <code>if(cond, a, b)</code> fixes it.</td></tr><tr><td>12</td><td>Point at it; do not spend room time on it.</td><td></td></tr></tbody></table><p>A talk track worth two minutes, best at the end of step 5 when the first page is on screen: the assistant rewrote about fourteen paths in three stylesheets in two minutes, ten minutes of clicking by hand; folders and the &quot;Parse file&quot; flag stayed client steps, REST is beta and that is what is true today; an assistant moving files is the most expensive way to move files, a script does the upload for nothing, the assistant is worth it where judgement is needed. Ask the room where they would use the assistant, where a script, where the client.</p></section>
+<section class="g-plain"><h2>Questions the room asks</h2><ul><li><p><strong>What is a skill?</strong> A packaged set of instructions the assistant loads when the task matches; the toolkit&#x27;s skills hold FirstSpirit facts, API names and traps so the assistant does not guess.</p></li><li><p><strong>The assistant gave a different answer than my neighbour.</strong> Normal. Compare the result with the reference page, not the answers with each other.</p></li><li><p><strong>It invented a method or a REST path.</strong> It happens; the skills reduce it, they do not remove it. Ask it to check the skill, or paste the error back. That is feedback for the toolkit; the issue forms take it.</p></li><li><p><strong>It wants datasets or a table template.</strong> Steer it back to sections. The REST API does not write datasets yet, and the guide uses sections for that reason. Say openly that data would be the better model for repeated content like the cards; it is a fair point for a pitch.</p></li><li><p><strong>Which model?</strong> Whatever the assistant defaults to. No recommendation.</p></li><li><p><strong>Is my content sent anywhere?</strong> To the AI provider the person chose, as always. Nothing here collects it. No real customer data, everything in the example is fictional.</p></li><li><p><strong>Can I change the colours, the language, the images?</strong> Yes. The name, the tagline and the feeling are fixed; the page is in German because RheinRausch is a Cologne company.</p></li><li><p><strong>When does X ship, what does it cost, can we use it for our customer?</strong> Not for this room: no dates, no prices; the skills are public, a customer project is a conversation with the FirstSpirit contact first. Write the question down.</p></li><li><p><strong>If you do not know:</strong> say so, write it down, move on. Never invent a feature, a date or a promise.</p></li></ul></section>
+<section class="g-plain"><h2>The close</h2><ul><li><p>Say: &quot;That is the Must tier. A page with content, not HTML. The decision files are your hand-over to the next session: with them a page replays in minutes, without them in hours.&quot;</p></li><li><p>Collect hands: who reached the stop line after step 5, after step 7, who released in step 11.</p></li><li><p>Ask for the three things that blocked each person or took longest, and point at the session-report issue form; the logs of step 12 are optional.</p></li><li><p>Guide B and C are for a second session, or for those who go on alone; say that Guide B needs the CaaS modules and that Guide C is open-ended.</p></li></ul></section>
+<section class="g-plain"><h2>What to record for the next run</h2><p>Actual minutes per step for the presenter and for a first-timer, against the time line of the step. The prompt that worked and the one that did not, with the output. Every click in the client the guide does not describe. Every place the assistant went to datasets, invented a template tag or wrote where it should have read. What you would cut. The numbers in the guides are the workshop&#x27;s; yours replace them.</p></section>
+<p class="g-foot">Generated from <code>FACILITATOR.md</code> by <code>scripts/build-guide-html.py</code>; the Markdown is the source, edit it there and rebuild.
+Open all steps: <a href="?open=all">?open=all</a>.</p>
+</main>
+<script>
+(function () {
+  var KEY = "rr-guide-facilitator-md";
+  var done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+  function copyText(text, btn) {
+    function ok() { var o = btn.textContent; btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = o; }, 1400); }
+    function fallback() { var t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (e) {} document.body.removeChild(t); }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(ok, fallback); } else { fallback(); }
+  }
+  [].forEach.call(document.querySelectorAll('.g-box'), function (box) {
+    var pre = box.querySelector('pre'), b = document.createElement('button');
+    b.type = 'button'; b.className = 'rr-btn g-copy'; b.textContent = 'Copy';
+    b.addEventListener('click', function () { copyText(pre.textContent, b); });
+    box.appendChild(b);
+  });
+  var openAll = /[?&]open=all/.test(location.search);
+  [].forEach.call(document.querySelectorAll('details.g-step'), function (d, i) {
+    var id = d.id, cb = d.querySelector('.g-done input');
+    if (done[id]) d.classList.add('is-done');
+    if (openAll || (i === 0 && !done[id])) d.open = true;
+    if (location.hash === '#' + id) d.open = true;
+    if (cb) { cb.checked = !!done[id]; cb.addEventListener('change', function () { done[id] = cb.checked; d.classList.toggle('is-done', cb.checked); try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }); }
+  });
+  window.addEventListener('hashchange', function () { var d = document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') d.open = true; });
+})();
+</script>
+</body>
+</html>

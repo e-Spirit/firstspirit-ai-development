@@ -51,6 +51,8 @@ assistant with the connection, **Design** a second assistant that only reads and
 your browser. A prompt is pasted as it is; "See" says what the project shows afterwards. When something fails, open
 `WHEN-STUCK.md`: it is sorted by symptom and names the prompts that fix most of it. The guides hold no exceptions, on purpose.
 
+Running the guides with a group? `FACILITATOR.md` has the rhythm, what to say per step and what went wrong in a room.
+
 Each guide has an `.html` twin next to it: the same text as a page with one drop-down per step and a Copy button on every
 prompt. Open it from the file system or from GitHub, nothing to install.
 

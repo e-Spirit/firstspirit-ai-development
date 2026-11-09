@@ -60,7 +60,8 @@ the counterpart to the toolkit: the toolkit holds the knowledge (skills), this r
    paste, what you should see and when you are done; three steps are optional.
    [`GUIDE-B.md`](examples/rheinrausch/GUIDE-B.md) takes the same project headless afterwards,
    [`GUIDE-C.md`](examples/rheinrausch/GUIDE-C.md) adds your own pitch section and hands the project over, and
-   [`WHEN-STUCK.md`](examples/rheinrausch/WHEN-STUCK.md) has the symptoms and fixes for all three. Each has an `.html` twin next to
+   [`WHEN-STUCK.md`](examples/rheinrausch/WHEN-STUCK.md) has the symptoms and fixes for all three, and
+   [`FACILITATOR.md`](examples/rheinrausch/FACILITATOR.md) is for whoever runs the guides with a group. Each has an `.html` twin next to
    it: the same text as a page with one drop-down per step and a Copy button on every prompt (open the file in a browser).
    Steps 6 and 7 below are what Guide A does. The solution of Guide A is in `examples/rheinrausch/solution/`; keep it closed: the assistant opens it only when
    you say so, at the end, to compare (`AGENTS.md`, rule 7).
