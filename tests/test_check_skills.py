@@ -107,7 +107,9 @@ class Scan(unittest.TestCase):
         d = self.plugin / "skills" / "project" / "firstspirit-rest-api"
         (d / "SKILL.md").write_text(STAMPED.replace('"0.7.0"', '"0.5.0"'), encoding="utf-8")
         out = self.run_script("--lock").stdout
-        self.assertIn("WARN  firstspirit-rest-api: version 0.5.0 is older than this repository expects (0.6.0 or newer)", out)
+        # the minimum comes from the real skills.lock, so the test follows it when a release raises it
+        minimum = next(l.split(":", 1)[1].strip() for l in (HERE / "skills.lock").read_text().splitlines() if l.startswith("# toolkit:"))
+        self.assertIn("WARN  firstspirit-rest-api: version 0.5.0 is older than this repository expects (%s)" % minimum, out)
 
 
 class Versions(unittest.TestCase):
