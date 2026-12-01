@@ -59,7 +59,7 @@ prompt. Open it from the file system or from GitHub, nothing to install.
 ## What was tested, and what not
 
 The path was walked at a workshop in November 2026 by about forty people, mostly with Claude Code on macOS, with toolkit
-0.8.0 and version 0.1.0 of this repository. Since then the connect step expects the REST client the toolkit ships from 0.8.2
+0.8.0 and version 0.1.0 of this repository. Since then the connect step expects the REST client the toolkit ships from 0.9.0
 on, and the three guides took the workshop's two days apart. Other assistants and Windows have their commands here but were not
 run through the whole path. If you are the first, the session-report issue form is the place to say what broke.
 

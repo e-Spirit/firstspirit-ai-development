@@ -18,7 +18,7 @@ The version is also in `skills.lock` (`# version:`); the two are kept equal.
   guide. Each step is a goal, a few numbered tasks marked Build, Design or By hand with the prompt to paste and a "See" line,
   and a "Done when". Steps 9 (the rest of the page, the assistant decides), 10 (forms and snippets) and 12 (share your logs)
   are optional. No workshop plumbing: the start is the import of `project-export/`, the group, the project apps and
-  `scripts/project-rights.py`; the connect step uses the REST skill's shipped client (toolkit 0.8.2); the solution is opened
+  `scripts/project-rights.py`; the connect step uses the REST skill's shipped client (`scripts/fs-rest.sh`, in the toolkit since 0.9.0); the solution is opened
   only in step 11. Checked read-only against the imported starting project. Not yet walked through with an assistant.
 - `examples/rheinrausch/GUIDE-B.md`: the headless part of the workshop's second day (connect CaaS and the Navigation Service,
   a basic PWA, the preview on it, the agent builds it out with editing). Needs a server with CaaS Connect; not run here. The

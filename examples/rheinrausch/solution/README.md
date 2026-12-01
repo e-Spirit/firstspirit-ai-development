@@ -14,7 +14,7 @@ only when you ask for the comparison in words. The guide teaches by building, an
 | `templates/<name>/` | What was sent for each of the thirteen templates and read back: `gom.xml` (the form), `html.txt` (the channel source), `rules.xml`; `stylesheets/` holds the three stylesheets after step 4 rewrote their asset paths to media references |
 
 Built with toolkit 0.8.0 and REST module 0.0.25-beta against FirstSpirit 2026.11; the role prompt of today's Guide A expects
-toolkit 0.8.2, so a run of yours sends the same requests through the shipped client. Nothing was released, the snippets and the
+toolkit 0.9.0 or newer, so a run of yours sends the same requests through the shipped client. Nothing was released, the snippets and the
 form defaults were left for the client, and the preview check found one thing to fix, which is fixed here: three channel sources
 had used `cond ? a : b`, which FirstSpirit does not have; `if(cond, a, b)` is what works (the stuck page lists it). Not checked in
 the client: the link template rendered through `$CMS_VALUE(st_button)$`, the `.value` and `.isEmpty` idioms on combobox
