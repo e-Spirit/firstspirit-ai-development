@@ -4,6 +4,8 @@ The version is also in `skills.lock` (`# version:`); the two are kept equal.
 
 ## Unreleased
 
+## 0.3.0 — 2026-12-01
+
 - `scripts/project-rights.py` with `scripts/project-rights.policy.json`: gives one group the rights it needs to build in a project
   imported from an export made without permissions (plan, apply with read-back, verify), through the permissions tool of the
   `firstspirit-configuration` skill, which `skills.lock` now expects. First run on 2026-11-06 against the two DevCon 2026 projects

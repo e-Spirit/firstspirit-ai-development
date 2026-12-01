@@ -2,7 +2,7 @@
 # scripts/check-skills.py lists the FirstSpirit skills installed (version from each skill's stamp) and reports what is missing or
 # older than expected; scripts/gates.sh runs it (SKIP where no skill is installed).
 # toolkit: 0.9.0 or newer
-# version: 0.2.0
+# version: 0.3.0
 # written-against: FirstSpirit AI Toolkit 0.9.0; FirstSpirit REST API module 0.0.25-beta; FirstSpirit 5.2.261011
 # `version` is this repository's own version; a Cloud Git repository's AGENTS.md names the version it was written against.
 # `written-against` are the versions the rules and the example were last checked with; the REST module version is not
