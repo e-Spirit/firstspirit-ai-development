@@ -10,8 +10,10 @@ example one file for several clones); connection.env in the root of this reposit
 matter in which folder you start; ~/connection.env, as before. connection.env in the root is ignored by Git.
 
 Prints one line per check and never a value of the file (only set / empty). Exit 1 on any FAIL.
-The password need not be in the file: with FS_PASSWORD left out and FS_PASSWORD_SOURCE='keychain:NAME', the entry NAME of the
-account FS_USERNAME is read from the system's password store (macOS Keychain, or the Secret Service through secret-tool on Linux).
+The file is read by scripts/fs-connection.sh, the connection reader this repository shares with the scripts of the FirstSpirit AI
+Toolkit (the same file, kept identical; it needs bash): one format everywhere, and the file is never executed. The password need
+not be in the file: with FS_PASSWORD left out and FS_PASSWORD_SOURCE='keychain:NAME', the reader takes the entry NAME of the
+account FS_USERNAME from the system's password store (macOS Keychain, or the Secret Service through secret-tool on Linux).
 Checks: the four variables are set and hold no placeholder; FS_STAGE is "development"; the base URL is https and ends in
 /rest/v1; the project ID is a number; a GET on the project answers, and its name is shown so the person can confirm it.
 A WARN (not a FAIL) when the file lies in a Git working tree and is not ignored there, or is already tracked: the file holds a
@@ -24,44 +26,37 @@ REQUIRED = ("FS_REST_BASE_URL", "FS_PROJECT_ID", "FS_USERNAME", "FS_PASSWORD", "
 PLACEHOLDER = re.compile(r"<[^>]*>|YOUR[ _-]|\bTBA\b|\bxxx+\b", re.I)
 
 
-KEYCHAIN_NAME = re.compile(r"[A-Za-z0-9._][A-Za-z0-9._-]*")
-
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+READER = pathlib.Path(__file__).resolve().parent / "fs-connection.sh"
 
 
-def resolve_password(values):
-    """Fill values["FS_PASSWORD"] from the system's password store when the file names an entry instead of the password.
+def connection(path=None, env=None):
+    """The connection as the shared reader gives it: (values, problem).
 
-    Returns None when there is nothing to do or the lookup worked, else the reason as text (never a value). A non-empty
-    FS_PASSWORD wins. The name is a label, checked against a fixed pattern and passed as one argument: nothing is executed."""
-    source = values.get("FS_PASSWORD_SOURCE", "")
-    if values.get("FS_PASSWORD") or not source:
-        return None
-    if not source.startswith("keychain:"):
-        return "FS_PASSWORD_SOURCE must be keychain:NAME"
-    name = source[len("keychain:"):]
-    if not KEYCHAIN_NAME.fullmatch(name):
-        return "the name in FS_PASSWORD_SOURCE may hold letters, digits, dot, underscore and hyphen only"
-    user = values.get("FS_USERNAME", "")
-    if not user:
-        return "FS_USERNAME is empty: the password store is asked for that account"
-    if sys.platform == "darwin":
-        cmd = ["security", "find-generic-password", "-a", user, "-s", name, "-w"]
-        hint = f"security add-generic-password -a 'LOGIN' -s '{name}' -w"
-    else:
-        cmd = ["secret-tool", "lookup", "service", name, "account", user]
-        hint = f"secret-tool store --label='FirstSpirit' service '{name}' account 'LOGIN'"
+    With a path the file is the only source: FS_ variables of the environment are not handed to the reader. Without one
+    (--env) the environment is the source. The reader also fills FS_PASSWORD from the system's password store when the
+    connection names an entry (FS_PASSWORD_SOURCE). problem is None or the reason as text, never a value."""
+    base = dict(os.environ if env is None else env)
+    if path is not None:
+        base = {k: v for k, v in base.items() if not k.startswith("FS_")}
+    cmd = ["bash", str(READER), "emit"] + ([str(path)] if path is not None else [])
+    if not READER.is_file():
+        return {}, f"{READER.name} is missing: it belongs in scripts/ next to this script"
     try:
-        out = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
+        out = subprocess.run(cmd, capture_output=True, env=base, timeout=60)
     except FileNotFoundError:
-        return f"FS_PASSWORD_SOURCE needs the macOS Keychain or secret-tool, and {cmd[0]} is not installed: put FS_PASSWORD in the file instead"
+        return {}, "bash is not installed: the connection reader (scripts/fs-connection.sh) needs it"
     except (OSError, subprocess.SubprocessError):
-        return "the password store did not answer"
-    found = out.stdout.rstrip("\n") if out.returncode == 0 else ""
-    if not found:
-        return f"the password store has no entry '{name}' for the account in FS_USERNAME (or access was denied). Store it with: {hint}"
-    values["FS_PASSWORD"] = found
-    return None
+        return {}, "the connection reader did not answer"
+    if out.returncode != 0:
+        text = out.stderr.decode("utf-8", "replace").strip()
+        return {}, (text[len("fs-connection: "):] if text.startswith("fs-connection: ") else text) or "the connection reader failed"
+    values = {}
+    for pair in out.stdout.decode("utf-8", "replace").split("\0"):
+        key, sep, value = pair.partition("=")
+        if sep and re.fullmatch(r"FS_[A-Z0-9_]+", key):
+            values[key] = value
+    return values, None
 
 
 def locate(arg=None):
@@ -101,10 +96,11 @@ def git_status(path):
 
 
 def read_file(path):
-    """A plain KEY=VALUE reader: one pair per line, quotes stripped, comments on their own line only.
+    """A lint of the file, not the reader: the values the scripts use come from connection().
 
     Returns (values, trailing): trailing names the keys that have text after the value (usually a comment), which a plain
-    reader or a URL would keep as part of the value."""
+    KEY=VALUE reader of another tool would keep as part of the value. values says what the file itself holds (for example
+    whether FS_PASSWORD is in it at all)."""
     values, trailing = {}, set()
     for raw in pathlib.Path(path).read_text(encoding="utf-8").splitlines():
         line = raw.strip()
@@ -143,8 +139,8 @@ def main(argv):
         print("--path and --env do not go together")
         return 2
     if "--env" in argv:
-        values = {k: os.environ.get(k, "") for k in REQUIRED + ("FS_PASSWORD_SOURCE",)}
-        trailing = set()
+        values, problem = connection()
+        raw, trailing = dict(os.environ), set()
         source = "environment"
     else:
         args = [a for a in argv if not a.startswith("--")]
@@ -177,10 +173,10 @@ def main(argv):
                   f"Add connection.env and *.env to that repository's .gitignore")
         elif git_state == "ignored":
             print(f"PASS  C0  {path.name} is ignored by Git")
-        values, trailing = read_file(path)
+        raw, trailing = read_file(path)
+        values, problem = connection(path)
 
-    from_store = bool(values.get("FS_PASSWORD_SOURCE")) and not values.get("FS_PASSWORD")
-    problem = resolve_password(values)
+    from_store = bool(raw.get("FS_PASSWORD_SOURCE")) and not raw.get("FS_PASSWORD")
     if problem:
         report(False, "C1", problem)
         return rc

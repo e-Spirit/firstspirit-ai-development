@@ -8,8 +8,12 @@ The version is also in `skills.lock` (`# version:`); the two are kept equal.
   store (macOS Keychain, or the Secret Service through `secret-tool` on Linux; not on Windows). `scripts/check-connection.py` and
   `scripts/project-rights.py` read it; `connection.env.example` says how to store the entry; `AGENTS.md` and the deny rules in
   `.claude/settings.json` keep the assistant from running the lookup itself. The store protects the password at rest, not from a
-  process the person lets run. Tested with a stand-in for the store command and once on macOS with a throwaway entry; the Linux
-  path is not run. The REST client of the toolkit reads the same key from the release after 0.10.0.
+  process the person lets run. The REST client of the toolkit reads the same key from the release after 0.10.0.
+- `scripts/fs-connection.sh`: the connection reader of the FirstSpirit AI Toolkit, the same file byte for byte. `check-connection.py`
+  and `project-rights.py` take the connection from it and no longer parse the file or ask the password store themselves, so the
+  format and the password handling are the toolkit's. It needs bash. `read_file` stays as a lint (a comment after a value). Do not
+  edit the file here: it changes in the toolkit and is copied. Tested with the real reader and a stand-in for the store command
+  (unit tests, on macOS; the Linux branch runs in CI with the same stand-in), and once on macOS with a throwaway keychain entry.
 
 ## 0.3.0 — 2026-12-01
 

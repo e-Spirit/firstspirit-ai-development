@@ -76,50 +76,98 @@ class GitStatus(unittest.TestCase):
             self.assertIsNone(cc.git_status(f))
 
 
-class ResolvePassword(unittest.TestCase):
-    """The store command is replaced by a stand-in: no test touches a real password store."""
+FAKE_STORE = """#!/bin/sh
+# Stand-in for `security` (macOS) and `secret-tool` (Linux): knows one entry, logs every call.
+echo "$0 $*" >> "$FAKE_STORE_LOG"
+case " $* " in *" fs-dev "*) ;; *) exit 44 ;; esac
+case " $* " in *" bob "*) printf 's3cr$t "x"\\n' ;; *) exit 44 ;; esac
+"""
 
-    def run_with(self, values, returncode=0, stdout="s3cret\n", exc=None):
-        calls = []
-        def fake(cmd, **kw):
-            calls.append(cmd)
-            if exc: raise exc
-            return subprocess.CompletedProcess(cmd, returncode, stdout, "")
-        real = cc.subprocess.run
-        cc.subprocess.run = fake
-        try:
-            return cc.resolve_password(values), calls
-        finally:
-            cc.subprocess.run = real
 
-    def test_nothing_to_do(self):
-        v = {"FS_USERNAME": "u", "FS_PASSWORD": "p", "FS_PASSWORD_SOURCE": "keychain:x"}
-        problem, calls = self.run_with(v)
-        self.assertIsNone(problem); self.assertEqual(calls, []); self.assertEqual(v["FS_PASSWORD"], "p")
-        problem, calls = self.run_with({"FS_USERNAME": "u"})
-        self.assertIsNone(problem); self.assertEqual(calls, [])
+@unittest.skipUnless(shutil.which("bash"), "the connection reader needs bash")
+class Connection(unittest.TestCase):
+    """The real reader (scripts/fs-connection.sh) with a stand-in for the store command: no test touches a real password store."""
 
-    def test_lookup_fills_the_password(self):
-        v = {"FS_USERNAME": "u", "FS_PASSWORD_SOURCE": "keychain:fs-dev"}
-        problem, calls = self.run_with(v)
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        d = pathlib.Path(self.dir.name)
+        (d / "bin").mkdir()
+        for name in ("security", "secret-tool"):
+            f = d / "bin" / name
+            f.write_text(FAKE_STORE, encoding="utf-8")
+            f.chmod(0o755)
+        self.log = d / "calls.log"
+        self.env = {"PATH": str(d / "bin") + os.pathsep + os.environ["PATH"], "FAKE_STORE_LOG": str(self.log)}
+
+    def tearDown(self):
+        self.dir.cleanup()
+
+    def file(self, text):
+        f = pathlib.Path(self.dir.name) / "c.env"
+        f.write_text(text, encoding="utf-8")
+        return f
+
+    def calls(self):
+        return self.log.read_text(encoding="utf-8") if self.log.exists() else ""
+
+    def test_reader_is_the_shared_file(self):
+        self.assertTrue(cc.READER.is_file())
+
+    def test_file_values_and_nothing_executed(self):
+        marker = pathlib.Path(self.dir.name) / "ran"
+        f = self.file("FS_USERNAME='bob'\nFS_PASSWORD='p$a ss'\nexport FS_STAGE=development # note\n"
+                      f"FS_X[$(touch {marker})]=1\nOTHER=x\nFS_Y=$(touch {marker})\n")
+        values, problem = cc.connection(f, env=self.env)
         self.assertIsNone(problem)
-        self.assertEqual(v["FS_PASSWORD"], "s3cret")
-        self.assertIn("fs-dev", calls[0]); self.assertIn("u", calls[0])
+        self.assertEqual(values["FS_PASSWORD"], "p$a ss")
+        self.assertEqual(values["FS_STAGE"], "development")
+        self.assertNotIn("OTHER", values)
+        self.assertFalse(marker.exists())
+        self.assertEqual(self.calls(), "")
+
+    def test_environment_does_not_leak_into_a_file_read(self):
+        f = self.file("FS_USERNAME='bob'\n")
+        values, _ = cc.connection(f, env={**self.env, "FS_PASSWORD": "from-env", "FS_STAGE": "production"})  # secret-scan: ignore (a test value)
+        self.assertNotIn("FS_STAGE", values)
+        self.assertFalse(values.get("FS_PASSWORD"))
+
+    def test_password_from_the_store(self):
+        f = self.file("FS_USERNAME='bob'\nFS_PASSWORD_SOURCE='keychain:fs-dev'\n")
+        values, problem = cc.connection(f, env=self.env)
+        self.assertIsNone(problem)
+        self.assertEqual(values["FS_PASSWORD"], 's3cr$t "x"')
+        self.assertIn("fs-dev", self.calls())
+
+    def test_password_in_the_file_wins(self):
+        f = self.file("FS_USERNAME='bob'\nFS_PASSWORD='plain'\nFS_PASSWORD_SOURCE='keychain:fs-dev'\n")
+        values, _ = cc.connection(f, env=self.env)
+        self.assertEqual(values["FS_PASSWORD"], "plain")
+        self.assertEqual(self.calls(), "")
 
     def test_bad_names_never_reach_a_command(self):
         for source in ("cmd:echo x", "keychain:", "keychain:-w", "keychain:a b", "keychain:a;b", "keychain:$(x)"):
-            v = {"FS_USERNAME": "u", "FS_PASSWORD_SOURCE": source}
-            problem, calls = self.run_with(v)
-            self.assertTrue(problem, source); self.assertEqual(calls, [], source); self.assertNotIn("FS_PASSWORD", v)
+            f = self.file(f"FS_USERNAME='bob'\nFS_PASSWORD_SOURCE='{source}'\n")
+            values, problem = cc.connection(f, env=self.env)
+            self.assertTrue(problem, source)
+            self.assertEqual(values, {}, source)
+        self.assertEqual(self.calls(), "")
 
-    def test_missing_entry_tool_or_user(self):
-        v = {"FS_USERNAME": "u", "FS_PASSWORD_SOURCE": "keychain:x"}
-        problem, _ = self.run_with(dict(v), returncode=44, stdout="")
-        self.assertIn("no entry", problem); self.assertNotIn("s3cret", problem)
-        problem, _ = self.run_with(dict(v), exc=FileNotFoundError())
-        self.assertIn("not installed", problem)
-        problem, calls = self.run_with({"FS_PASSWORD_SOURCE": "keychain:x"})
-        self.assertIn("FS_USERNAME", problem); self.assertEqual(calls, [])
+    def test_missing_entry_and_missing_user(self):
+        values, problem = cc.connection(self.file("FS_USERNAME='bob'\nFS_PASSWORD_SOURCE='keychain:nope'\n"), env=self.env)
+        self.assertIn("no entry", problem)
+        self.assertNotIn("s3cr", problem)
+        values, problem = cc.connection(self.file("FS_PASSWORD_SOURCE='keychain:fs-dev'\n"), env=self.env)
+        self.assertIn("FS_USERNAME", problem)
+
+    def test_environment_mode(self):
+        values, problem = cc.connection(env={**self.env, "FS_USERNAME": "bob", "FS_PASSWORD_SOURCE": "keychain:fs-dev", "FS_STAGE": "development"})
+        self.assertIsNone(problem)
+        self.assertEqual(values["FS_PASSWORD"], 's3cr$t "x"')
+        self.assertEqual(values["FS_STAGE"], "development")
+
+    def test_missing_file(self):
+        values, problem = cc.connection(pathlib.Path(self.dir.name) / "nope.env", env=self.env)
+        self.assertIn("not found", problem)
 
 
 if __name__ == "__main__":
