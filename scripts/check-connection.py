@@ -10,6 +10,8 @@ example one file for several clones); connection.env in the root of this reposit
 matter in which folder you start; ~/connection.env, as before. connection.env in the root is ignored by Git.
 
 Prints one line per check and never a value of the file (only set / empty). Exit 1 on any FAIL.
+The password need not be in the file: with FS_PASSWORD left out and FS_PASSWORD_SOURCE='keychain:NAME', the entry NAME of the
+account FS_USERNAME is read from the system's password store (macOS Keychain, or the Secret Service through secret-tool on Linux).
 Checks: the four variables are set and hold no placeholder; FS_STAGE is "development"; the base URL is https and ends in
 /rest/v1; the project ID is a number; a GET on the project answers, and its name is shown so the person can confirm it.
 A WARN (not a FAIL) when the file lies in a Git working tree and is not ignored there, or is already tracked: the file holds a
@@ -22,7 +24,44 @@ REQUIRED = ("FS_REST_BASE_URL", "FS_PROJECT_ID", "FS_USERNAME", "FS_PASSWORD", "
 PLACEHOLDER = re.compile(r"<[^>]*>|YOUR[ _-]|\bTBA\b|\bxxx+\b", re.I)
 
 
+KEYCHAIN_NAME = re.compile(r"[A-Za-z0-9._][A-Za-z0-9._-]*")
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+
+def resolve_password(values):
+    """Fill values["FS_PASSWORD"] from the system's password store when the file names an entry instead of the password.
+
+    Returns None when there is nothing to do or the lookup worked, else the reason as text (never a value). A non-empty
+    FS_PASSWORD wins. The name is a label, checked against a fixed pattern and passed as one argument: nothing is executed."""
+    source = values.get("FS_PASSWORD_SOURCE", "")
+    if values.get("FS_PASSWORD") or not source:
+        return None
+    if not source.startswith("keychain:"):
+        return "FS_PASSWORD_SOURCE must be keychain:NAME"
+    name = source[len("keychain:"):]
+    if not KEYCHAIN_NAME.fullmatch(name):
+        return "the name in FS_PASSWORD_SOURCE may hold letters, digits, dot, underscore and hyphen only"
+    user = values.get("FS_USERNAME", "")
+    if not user:
+        return "FS_USERNAME is empty: the password store is asked for that account"
+    if sys.platform == "darwin":
+        cmd = ["security", "find-generic-password", "-a", user, "-s", name, "-w"]
+        hint = f"security add-generic-password -a 'LOGIN' -s '{name}' -w"
+    else:
+        cmd = ["secret-tool", "lookup", "service", name, "account", user]
+        hint = f"secret-tool store --label='FirstSpirit' service '{name}' account 'LOGIN'"
+    try:
+        out = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
+    except FileNotFoundError:
+        return f"FS_PASSWORD_SOURCE needs the macOS Keychain or secret-tool, and {cmd[0]} is not installed: put FS_PASSWORD in the file instead"
+    except (OSError, subprocess.SubprocessError):
+        return "the password store did not answer"
+    found = out.stdout.rstrip("\n") if out.returncode == 0 else ""
+    if not found:
+        return f"the password store has no entry '{name}' for the account in FS_USERNAME (or access was denied). Store it with: {hint}"
+    values["FS_PASSWORD"] = found
+    return None
 
 
 def locate(arg=None):
@@ -104,7 +143,7 @@ def main(argv):
         print("--path and --env do not go together")
         return 2
     if "--env" in argv:
-        values = {k: os.environ.get(k, "") for k in REQUIRED}
+        values = {k: os.environ.get(k, "") for k in REQUIRED + ("FS_PASSWORD_SOURCE",)}
         trailing = set()
         source = "environment"
     else:
@@ -140,9 +179,16 @@ def main(argv):
             print(f"PASS  C0  {path.name} is ignored by Git")
         values, trailing = read_file(path)
 
+    from_store = bool(values.get("FS_PASSWORD_SOURCE")) and not values.get("FS_PASSWORD")
+    problem = resolve_password(values)
+    if problem:
+        report(False, "C1", problem)
+        return rc
     for key in REQUIRED:
         value = values.get(key, "")
-        if not value:
+        if key == "FS_PASSWORD" and from_store:
+            report(True, "C1", "FS_PASSWORD read from the system's password store (FS_PASSWORD_SOURCE)")
+        elif not value:
             report(False, "C1", f"{key} empty" + (" (add FS_STAGE='development' to the file)" if key == "FS_STAGE" else ""))
         elif key in trailing:
             report(False, "C1", f"{key} has a comment after the value: move the comment to its own line")

@@ -4,6 +4,13 @@ The version is also in `skills.lock` (`# version:`); the two are kept equal.
 
 ## Unreleased
 
+- The password need not be in the connection file: `FS_PASSWORD_SOURCE='keychain:NAME'` names an entry of the system's password
+  store (macOS Keychain, or the Secret Service through `secret-tool` on Linux; not on Windows). `scripts/check-connection.py` and
+  `scripts/project-rights.py` read it; `connection.env.example` says how to store the entry; `AGENTS.md` and the deny rules in
+  `.claude/settings.json` keep the assistant from running the lookup itself. The store protects the password at rest, not from a
+  process the person lets run. Tested with a stand-in for the store command and once on macOS with a throwaway entry; the Linux
+  path is not run. The REST client of the toolkit reads the same key from the release after 0.10.0.
+
 ## 0.3.0 — 2026-12-01
 
 - `scripts/project-rights.py` with `scripts/project-rights.policy.json`: gives one group the rights it needs to build in a project

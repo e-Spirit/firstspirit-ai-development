@@ -28,7 +28,9 @@ something it should.
   confirmed the name. Do not read the connection file yourself.
 - **The connection is a file or the environment**, normally `connection.env` in the root of this repository (ignored by Git) or the file named in `FS_CONNECTION_FILE` (`scripts/check-connection.py --path` says which one is used, never a value), with `FS_REST_BASE_URL`,
   `FS_PROJECT_ID`, `FS_USERNAME`, `FS_PASSWORD`, `FS_STAGE`. Never print the password or any other value of it (say set or empty),
-  never write it to a file here, never put it on a command line you show. When a request fails, name the status code and the
+  never write it to a file here, never put it on a command line you show. The file may name an entry of the system's password
+  store instead of the password (`FS_PASSWORD_SOURCE='keychain:NAME'`, see `connection.env.example`): the scripts read it, you
+  never run the lookup (`security find-generic-password`, `secret-tool lookup`) yourself, and the person stores the entry in their own terminal. When a request fails, name the status code and the
   likely cause (401 login, 403 permission, 404 address or project ID, network) before you try anything else.
 - **Placeholders are questions.** A prompt with an unreplaced placeholder (`<...>`, `YOUR NAME HERE`): ask, do not invent.
 - **Stage explicit paths.** No `git add -A` or `git add .`. Never skip hooks, never rewrite history, never commit on `main` directly.

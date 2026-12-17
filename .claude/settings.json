@@ -11,6 +11,8 @@
       "Read(~/connection.env)",
       "Read(**/connection.env)",
       "Bash(printenv:*)",
+      "Bash(security find-generic-password:*)",
+      "Bash(secret-tool lookup:*)",
       "Bash(env)",
       "Bash(git add -A:*)",
       "Bash(git add --all:*)",

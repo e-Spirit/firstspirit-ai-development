@@ -97,6 +97,8 @@ def main(argv):
     cc = load("check-connection")
     path, _ = cc.locate(a.file)
     values, _ = cc.read_file(path)
+    problem = cc.resolve_password(values)
+    if problem: raise SystemExit(problem)
     for k in ("FS_REST_BASE_URL", "FS_PROJECT_ID", "FS_USERNAME", "FS_PASSWORD", "FS_STAGE"):
         if not values.get(k): raise SystemExit(f"{k} is empty in the connection file; scripts/check-connection.py explains")
     if values["FS_STAGE"] != "development": raise SystemExit("FS_STAGE is not 'development'; this script works on development projects only")

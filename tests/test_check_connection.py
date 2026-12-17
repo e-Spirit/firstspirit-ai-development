@@ -76,5 +76,51 @@ class GitStatus(unittest.TestCase):
             self.assertIsNone(cc.git_status(f))
 
 
+class ResolvePassword(unittest.TestCase):
+    """The store command is replaced by a stand-in: no test touches a real password store."""
+
+    def run_with(self, values, returncode=0, stdout="s3cret\n", exc=None):
+        calls = []
+        def fake(cmd, **kw):
+            calls.append(cmd)
+            if exc: raise exc
+            return subprocess.CompletedProcess(cmd, returncode, stdout, "")
+        real = cc.subprocess.run
+        cc.subprocess.run = fake
+        try:
+            return cc.resolve_password(values), calls
+        finally:
+            cc.subprocess.run = real
+
+    def test_nothing_to_do(self):
+        v = {"FS_USERNAME": "u", "FS_PASSWORD": "p", "FS_PASSWORD_SOURCE": "keychain:x"}
+        problem, calls = self.run_with(v)
+        self.assertIsNone(problem); self.assertEqual(calls, []); self.assertEqual(v["FS_PASSWORD"], "p")
+        problem, calls = self.run_with({"FS_USERNAME": "u"})
+        self.assertIsNone(problem); self.assertEqual(calls, [])
+
+    def test_lookup_fills_the_password(self):
+        v = {"FS_USERNAME": "u", "FS_PASSWORD_SOURCE": "keychain:fs-dev"}
+        problem, calls = self.run_with(v)
+        self.assertIsNone(problem)
+        self.assertEqual(v["FS_PASSWORD"], "s3cret")
+        self.assertIn("fs-dev", calls[0]); self.assertIn("u", calls[0])
+
+    def test_bad_names_never_reach_a_command(self):
+        for source in ("cmd:echo x", "keychain:", "keychain:-w", "keychain:a b", "keychain:a;b", "keychain:$(x)"):
+            v = {"FS_USERNAME": "u", "FS_PASSWORD_SOURCE": source}
+            problem, calls = self.run_with(v)
+            self.assertTrue(problem, source); self.assertEqual(calls, [], source); self.assertNotIn("FS_PASSWORD", v)
+
+    def test_missing_entry_tool_or_user(self):
+        v = {"FS_USERNAME": "u", "FS_PASSWORD_SOURCE": "keychain:x"}
+        problem, _ = self.run_with(dict(v), returncode=44, stdout="")
+        self.assertIn("no entry", problem); self.assertNotIn("s3cret", problem)
+        problem, _ = self.run_with(dict(v), exc=FileNotFoundError())
+        self.assertIn("not installed", problem)
+        problem, calls = self.run_with({"FS_PASSWORD_SOURCE": "keychain:x"})
+        self.assertIn("FS_USERNAME", problem); self.assertEqual(calls, [])
+
+
 if __name__ == "__main__":
     unittest.main()
