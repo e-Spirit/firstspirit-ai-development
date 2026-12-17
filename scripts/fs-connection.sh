@@ -60,7 +60,7 @@ fs_connection_read() {
 }
 
 fs_connection_password() {
-  local account="${1:-${FS_USERNAME:-}}" source="${FS_PASSWORD_SOURCE:-}" name hint
+  local account="${1:-${FS_USERNAME:-}}" source="${FS_PASSWORD_SOURCE:-}" name hint out line hex ch
   FSC_ERROR=""
   [ -z "${FS_PASSWORD:-}" ] && [ -n "$source" ] || return 0
   case "$source" in
@@ -70,7 +70,22 @@ fs_connection_password() {
   [[ "$name" =~ ^[A-Za-z0-9._][A-Za-z0-9._-]*$ ]] || { FSC_ERROR="the name in FS_PASSWORD_SOURCE may hold letters, digits, dot, underscore and hyphen only"; return 1; }
   [ -n "$account" ] || { FSC_ERROR="the login is empty or missing (FS_USERNAME): the password store is asked for that account"; return 1; }
   if [ "$(uname -s)" = Darwin ] && command -v security >/dev/null; then
-    FS_PASSWORD="$(security find-generic-password -a "$account" -s "$name" -w 2>/dev/null)" || FS_PASSWORD=""
+    # -g, not -w: -w prints a password that holds anything but plain printable characters (an umlaut, a quote, a
+    # backslash) as hex digits, with nothing that tells them from a password. -g marks that form with 0x.
+    out="$(security find-generic-password -a "$account" -s "$name" -g 2>&1)" || out=""
+    FS_PASSWORD=""
+    while IFS= read -r line; do
+      case "$line" in
+        'password: 0x'*)
+          hex="${line#password: 0x}"; hex="${hex%%[[:space:]]*}"
+          if [[ "$hex" =~ ^([0-9A-Fa-f][0-9A-Fa-f])+$ ]]; then
+            while [ -n "$hex" ]; do printf -v ch '%b' "\\x${hex:0:2}"; FS_PASSWORD="$FS_PASSWORD$ch"; hex="${hex:2}"; done
+          fi
+          break ;;
+        'password: "'*) line="${line#password: \"}"; FS_PASSWORD="${line%\"}"; break ;;
+      esac
+    done <<< "$out"
+    out=""
     hint="security add-generic-password -a 'LOGIN' -s '$name' -w"
   elif command -v secret-tool >/dev/null; then
     FS_PASSWORD="$(secret-tool lookup service "$name" account "$account" 2>/dev/null)" || FS_PASSWORD=""

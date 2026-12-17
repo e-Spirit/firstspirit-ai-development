@@ -80,7 +80,12 @@ FAKE_STORE = """#!/bin/sh
 # Stand-in for `security` (macOS) and `secret-tool` (Linux): knows one entry, logs every call.
 echo "$0 $*" >> "$FAKE_STORE_LOG"
 case " $* " in *" fs-dev "*) ;; *) exit 44 ;; esac
-case " $* " in *" bob "*) printf 's3cr$t "x"\\n' ;; *) exit 44 ;; esac
+case " $* " in *" bob "*) ;; *) exit 44 ;; esac
+# `security … -g` writes the password line to stderr, as hex when it holds a quote; `secret-tool` prints the value.
+case "$0" in
+  */security) echo 'keychain: "login"'; echo 'password: 0x73336372247420227822  "s3cr$t "x""' >&2 ;;  # secret-scan: ignore (a test value)
+  *) printf 's3cr$t "x"\\n' ;;
+esac
 """
 
 
